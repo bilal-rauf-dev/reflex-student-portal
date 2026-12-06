@@ -143,12 +143,13 @@ buttons, screen content, then navigation. The skip link focuses main below the s
 - **Sticky header:** on desktop it spans the content column on `--bg`, with the global search field
   at inline end and width `clamp(16rem, 30vw, 24rem)`. Below 1024 px, the header is a full-width
   `--surface-dark` strip with safe-area padding, branding at inline start and search filling the
-  remaining width. Below 420 px only the mark is visible. The header takes up space in the layout,
-  and the document reserves its measured height for focus and skip-link scrolling.
+  remaining width. Below 420 px only the mark is visible. The strip reaches both viewport edges and
+  starts at the top, including on Home and intermediate widths. The header takes up space in the
+  layout, and the document reserves its measured height for focus and skip-link scrolling.
 - **Logo** (from `docs/assets/logo.png`, the group's brand artwork; its gradient is brand art, not UI
   colour): **full logo** (R mark + "ReFlex" + "Student Portal") on light surfaces: Splash, Onboarding
   card 1, Login. **R mark** in a 40 px white tile (10 px radius) beside "ReFlex" in white Rubik 700
-  20 px on dark surfaces: the sidebar brand row and, on phone, the top of Home above the greeting
+  20 px on dark surfaces: the sidebar brand row and the header on screens below 1024 px
   (32 px tile). The R mark is also the favicon and app icon. Every logo image has alt text "ReFlex".
 - **Top of every child screen:** a labelled back link "‹ Attendance" (48 px target), then an H1. No
   floating action buttons.

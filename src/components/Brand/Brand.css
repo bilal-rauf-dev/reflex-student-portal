@@ -19,12 +19,3 @@
 .brand__tile img { display: block; inline-size: 100%; block-size: auto; }
 
 .brand-full { display: block; inline-size: min(100%, 18rem); block-size: auto; }
-
-.home-brand {
-  --brand-tile: var(--space-32);
-  padding: var(--space-8) var(--space-16);
-  margin-inline: calc(-1 * var(--space-16));
-  background: var(--surface-dark);
-}
-
-@media (min-width: 1024px) { .home-brand { display: none; } }
