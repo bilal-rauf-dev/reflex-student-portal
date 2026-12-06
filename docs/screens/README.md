@@ -32,31 +32,45 @@ the full raw record, which Design Principle 1 already places behind the derived 
 
 | # | Screen | Section | Module | Lo-fi (Phase 3) | Spec |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 1 | Splash / Launch | *(shell)* | M1 | — | ☐ |
-| 2 | Onboarding | *(shell)* | M1 | — | ☐ |
-| 3 | Login | *(shell)* | M1 | [✓](../assets/wireframes/s-03-login.svg) | ☐ |
-| 4 | Today / Dashboard | **Home** | M1 | [✓](../assets/wireframes/s-04-home.svg) [desktop](../assets/wireframes/d-04-home-desktop.svg) | ☐ |
-| 5 | Attendance List | My Progress | M2 | [✓](../assets/wireframes/s-05-attendance-list.svg) | ☐ |
-| 6 | Attendance Detail | My Progress | M2 | [✓](../assets/wireframes/s-06-attendance-detail.svg) [desktop](../assets/wireframes/d-06-attendance-detail-desktop.svg) [states](../assets/wireframes/boards/states-s-06.svg) | ☐ |
-| 7 | Marks List | My Progress | M3 | [✓](../assets/wireframes/s-07-marks-list.svg) | ☐ |
-| 8 | Marks Detail and Grade Projection | My Progress | M3 | [✓](../assets/wireframes/s-08-marks-projection.svg) [states](../assets/wireframes/boards/states-s-08.svg) | ☐ |
-| 9 | Transcript | My Progress | M4 | — | ☐ |
-| 10 | Progress and Degree Audit | My Progress | M4 | — | ☐ |
-| 11 | Registration Planner | Registration | M5 | [✓](../assets/wireframes/s-11-registration-planner.svg) [states](../assets/wireframes/boards/states-s-11.svg) | ☐ |
-| 12 | Course Search | Registration | M5 | [✓](../assets/wireframes/s-12-course-search.svg) | ☐ |
-| 13 | Finance Timeline | Fees | M6 | [✓](../assets/wireframes/s-13-finance-timeline.svg) | ☐ |
-| 14 | Payment How-To | Fees | M6 | — | ☐ |
-| 15 | Requests Inbox | Requests & Alerts | M7 | — | ☐ |
-| 16 | Request Detail and Submit | Requests & Alerts | M7 | — | ☐ |
-| 17 | Notifications | Requests & Alerts | M8 | — | ☐ |
-| 18 | Notification Settings | Requests & Alerts | M8 | [✓](../assets/wireframes/s-18-notification-settings.svg) | ☐ |
-| 19 | Profile and Privacy Controls | Settings & Help | M1 | — | ☐ |
-| 20 | Settings *(Display & Language)* | Settings & Help | M9 | — | ☐ |
-| 21 | Help and Glossary | Settings & Help | M9 | [✓](../assets/wireframes/s-21-help-glossary.svg) | ☐ |
+| 1 | Splash / Launch | *(shell)* | M1 | — | [✓](01-splash.md) |
+| 2 | Onboarding | *(shell)* | M1 | — | [✓](02-onboarding.md) |
+| 3 | Login | *(shell)* | M1 | [✓](../assets/wireframes/s-03-login.svg) | [✓](03-login.md) |
+| 4 | Today / Dashboard | **Home** | M1 | [✓](../assets/wireframes/s-04-home.svg) [desktop](../assets/wireframes/d-04-home-desktop.svg) | [✓](04-home.md) |
+| 5 | Attendance List | My Progress | M2 | [✓](../assets/wireframes/s-05-attendance-list.svg) | [✓](05-attendance-list.md) |
+| 6 | Attendance Detail | My Progress | M2 | [✓](../assets/wireframes/s-06-attendance-detail.svg) [desktop](../assets/wireframes/d-06-attendance-detail-desktop.svg) [states](../assets/wireframes/boards/states-s-06.svg) | [✓](06-attendance-detail.md) |
+| 7 | Marks List | My Progress | M3 | [✓](../assets/wireframes/s-07-marks-list.svg) | [✓](07-marks-list.md) |
+| 8 | Marks Detail and Grade Projection | My Progress | M3 | [✓](../assets/wireframes/s-08-marks-projection.svg) [states](../assets/wireframes/boards/states-s-08.svg) | [✓](08-marks-projection.md) |
+| 9 | Transcript | My Progress | M4 | — | [✓](09-transcript.md) |
+| 10 | Progress and Degree Audit | My Progress | M4 | — | [✓](10-degree-progress.md) |
+| 11 | Registration Planner | Registration | M5 | [✓](../assets/wireframes/s-11-registration-planner.svg) [states](../assets/wireframes/boards/states-s-11.svg) | [✓](11-registration-planner.md) |
+| 12 | Course Search | Registration | M5 | [✓](../assets/wireframes/s-12-course-search.svg) | [✓](12-course-search.md) |
+| 13 | Finance Timeline | Fees | M6 | [✓](../assets/wireframes/s-13-finance-timeline.svg) | [✓](13-finance-timeline.md) |
+| 14 | Payment How-To | Fees | M6 | — | [✓](14-payment-instructions.md) |
+| 15 | Requests Inbox | Requests & Alerts | M7 | — | [✓](15-requests-inbox.md) |
+| 16 | Request Detail and Submit | Requests & Alerts | M7 | — | [✓](16-request-detail.md) |
+| 17 | Notifications | Requests & Alerts | M8 | — | [✓](17-notifications.md) |
+| 18 | Notification Settings | Requests & Alerts | M8 | [✓](../assets/wireframes/s-18-notification-settings.svg) | [✓](18-alert-settings.md) |
+| 19 | Profile and Privacy Controls | Settings & Help | M1 | — | [✓](19-profile-privacy.md) |
+| 20 | Settings *(Display & Language)* | Settings & Help | M9 | — | [✓](20-display-language.md) |
+| 21 | Help and Glossary | Settings & Help | M9 | [✓](../assets/wireframes/s-21-help-glossary.svg) | [✓](21-help-glossary.md) |
 | ~~22~~ | ~~Search~~ | **Retired** | ~~M9~~ | — | — |
 
+## Demo routes and app-wide states
+
+The browser walkthrough uses `/#/` for the Launchpad and `/#/alt` for the
+three A/B comparisons. The alternatives are the priority feed, attendance course switcher, and
+marks slider. Each keeps the same records and screen-state controls.
+
+| App-wide case | Example | Message and recovery |
+| --- | --- | --- |
+| Offline | `/#/attendance/CS3001?state=offline` | “You are offline. This is the record as it was yesterday.” Loaded records remain available and countdowns are hidden. Saving a valid registration draft queues it locally. |
+| Server error | `/#/attendance/CS3001?state=server-error` | “We couldn't reach ReFlex. Your saved data is safe. Try again in a moment.” Try again or Open saved copy. |
+| Session expired | `/#/attendance/CS3001?state=session-expired` | “Your session ended for your security. Sign in again. Your draft is kept.” Login returns to the interrupted screen. |
+| Permission denied | `/#/settings/notifications?state=permission-denied` | “Notifications are blocked.” The message points to browser settings and explains access to in-app alerts. |
+| First use | `/#/splash` in a fresh browser profile | Splash advances to Onboarding. Next or Skip leads to Login. |
+
 **21 active screens.** Phase 3 wireframed the eleven that the three core tasks need; see
-[docs/wireframes](../wireframes/README.md). The rest are wireframed when Phase 4 builds them.
+[docs/wireframes](../wireframes/README.md). The index above links to the implemented Phase 4 specifications for all 21 screens.
 
  Screen 22 (Search) was retired in ADR 0003: it answered no validated need on
 its own, and the function is folded into Home and into Help & Glossary. The number is not reused.

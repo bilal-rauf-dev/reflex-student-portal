@@ -11,7 +11,8 @@ import {
 } from './attendance.js';
 import { weightedTotal, requiredScore, marksNeeded, unpublishedAssessments } from './marks.js';
 import { calculateCGPA, cgpaTrend, creditsRemaining } from './progress.js';
-import { daysUntil } from './dates.js';
+import { daysUntil, formatDate } from './dates.js';
+import { registrationWindow } from './prototype.js';
 import { ATTENDANCE_THRESHOLD, RISK, PROJECTION, AT_RISK_HEADROOM } from './constants.js';
 
 const msg = (key, values = {}) => ({ key, values });
@@ -107,7 +108,7 @@ export function buildCourseMarks(course, assessments, targetPercent = null) {
 
   return {
     code: course.code, title: course.title, isEmpty: nothingPublished,
-    totals, pending,
+    totals, pending, assessments: mine,
     pendingMessage: pending.length
       ? msg(pending.length === 1 ? 'marks.unpublished.one' : 'marks.unpublished.count', { count: pending.length })
       : null,
@@ -159,12 +160,12 @@ export function buildFinanceTimeline(challans, now) {
 
 export function buildRequestsInbox(requests) {
   const rows = (requests ?? []).map((r) => {
-    const date = r.decidedAt ?? r.submittedAt ?? r.openUntil ?? r.openFrom;
+    const date = formatDate(r.decidedAt ?? r.submittedAt ?? r.openUntil ?? r.openFrom);
     return {
       id: r.id, type: r.type, state: r.state,
       typeLabel: msg(`requests.type.${r.type}`),
       stateLabel: msg(`requests.state.${r.state}`, { date }),
-      detail: r.state === 'not-open' ? msg('requests.state.not-open.detail', { date: r.openFrom }) : null,
+      detail: r.state === 'not-open' ? msg('requests.state.not-open.detail', { date: formatDate(r.openFrom) }) : null,
       isActionable: r.state === 'open',
     };
   });
@@ -195,7 +196,7 @@ export function buildProgress(gradeRecords, creditsRequired) {
 /* ------------------------------------------------------------------- dashboard */
 
 export function buildDashboard(data, now, threshold = ATTENDANCE_THRESHOLD) {
-  const { student, courses, lectures, enrolments, challans, semesters, notifications } = data;
+  const { student, courses, lectures, enrolments, challans, semesters, notifications, gradeRecords, requests } = data;
 
   const attendance = buildAttendanceList(courses, lectures, enrolments, threshold);
   const atRisk = attendance.filter((a) => a.risk === RISK.BELOW || a.risk === RISK.AT_RISK);
@@ -204,12 +205,10 @@ export function buildDashboard(data, now, threshold = ATTENDANCE_THRESHOLD) {
   const nextDue = finance.outstanding.findLast((row) => row.daysRemaining !== null && row.daysRemaining >= 0)
     ?? finance.outstanding.at(-1) ?? null;
 
-  const current = (semesters ?? []).find((s) => s.isCurrent);
-  const window = current?.registrationWindow ?? null;
+  const window = registrationWindow(semesters ?? [], now);
   let registration = null;
   if (window) {
-    const opensIn = daysUntil(window.opens, now);
-    const closesIn = daysUntil(window.closes, now);
+    const { opensIn, closesIn } = window;
     if (opensIn > 1) registration = msg('registration.window.opensIn', { count: opensIn, date: window.opens });
     else if (opensIn === 1) registration = msg('registration.window.opensTomorrow', { date: window.opens });
     else if (opensIn === 0) registration = msg('registration.window.opensToday');
@@ -218,7 +217,7 @@ export function buildDashboard(data, now, threshold = ATTENDANCE_THRESHOLD) {
   } else {
     registration = msg('registration.window.notAnnounced');
   }
-  const registrationIsLive = window ? daysUntil(window.closes, now) >= 0 : false;
+  const registrationIsLive = Boolean(window && window.opensIn <= 0 && window.closesIn >= 0);
 
   const newMarks = (notifications ?? []).filter((n) => n.category === 'marks-published' && n.readAt === null);
 
@@ -233,6 +232,13 @@ export function buildDashboard(data, now, threshold = ATTENDANCE_THRESHOLD) {
     registration,
     registrationIsLive,
     newMarks,
+    window,
+    attendanceCounts: {
+      atRisk: attendance.filter((row) => row.risk === RISK.AT_RISK).length,
+      below: attendance.filter((row) => row.risk === RISK.BELOW).length,
+    },
+    progress: buildProgress(gradeRecords, student?.creditsRequired),
+    pendingRequests: (requests ?? []).filter(({ state }) => state === 'submitted' || state === 'under-review').length,
     newMarksLabel: newMarks.length ? msg('home.newMarks') : null,
     nothingNeedsAttention,
     nothingMessage: nothingNeedsAttention ? msg('home.nothingNeedsAttention') : null,

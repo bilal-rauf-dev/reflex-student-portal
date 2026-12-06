@@ -9,11 +9,11 @@ export const DEFAULT_PREFERENCES = {
   attendanceThreshold: 80,
   feeNoticeDays: 7,
   notifications: {
-    'attendance-threshold': true,
-    'marks-published': true,
-    'fee-due': true,
-    'registration-open': true,
-    'request-decision': true,
+    'attendance-threshold': false,
+    'marks-published': false,
+    'fee-due': false,
+    'registration-open': false,
+    'request-decision': false,
   },
   delivery: 'immediate',
 };
@@ -70,8 +70,9 @@ const getSnapshot = () => snapshot;
 
 function update(patch) {
   const next = { ...snapshot, ...patch };
-  write(next);
+  const saved = write(next);
   publish(next);
+  return saved;
 }
 
 function reset() {

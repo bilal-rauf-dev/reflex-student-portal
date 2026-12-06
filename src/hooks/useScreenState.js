@@ -2,7 +2,7 @@ import { createContext, createElement, useContext, useEffect, useMemo, useState 
 import { useLocation } from 'react-router-dom';
 import { useOnline } from './useOnline.js';
 
-const states = new Set(['default', 'loading', 'empty', 'error', 'offline', 'success', 'disabled']);
+const states = new Set(['default', 'loading', 'empty', 'error', 'offline', 'success', 'disabled', 'permission-denied', 'server-error', 'session-expired']);
 const defaultFlags = { offline: false, serverError: false };
 const DemoContext = createContext({ ...defaultFlags, setFlags: () => {} });
 
@@ -31,7 +31,7 @@ export function useScreenState({ hasRecords = true, loadVersion = 0 } = {}) {
 
   if (states.has(forced)) return forced;
   if (loaded?.pathname !== pathname || loaded?.loadVersion !== loadVersion) return 'loading';
-  if (simulation.serverError) return 'error';
+  if (simulation.serverError) return 'server-error';
   if (!online || simulation.offline) return 'offline';
   return hasRecords ? 'default' : 'empty';
 }

@@ -1,0 +1,213 @@
+[
+  {
+    "code": "CS4045",
+    "title": "Deep Learning",
+    "type": "elective",
+    "creditHours": 3,
+    "sections": [
+      {
+        "id": "BCS-6B",
+        "slots": [
+          {
+            "day": "Tue",
+            "start": "13:00",
+            "end": "14:30"
+          },
+          {
+            "day": "Thu",
+            "start": "13:00",
+            "end": "14:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CS4047",
+    "title": "Cloud Computing",
+    "type": "elective",
+    "creditHours": 3,
+    "sections": [
+      {
+        "id": "BCS-6A",
+        "slots": [
+          {
+            "day": "Mon",
+            "start": "11:30",
+            "end": "13:00"
+          },
+          {
+            "day": "Wed",
+            "start": "11:30",
+            "end": "13:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CS4061",
+    "title": "Information Security",
+    "type": "elective",
+    "creditHours": 3,
+    "sections": [
+      {
+        "id": "BCS-6A",
+        "slots": [
+          {
+            "day": "Mon",
+            "start": "08:30",
+            "end": "10:00"
+          },
+          {
+            "day": "Wed",
+            "start": "08:30",
+            "end": "10:00"
+          }
+        ]
+      },
+      {
+        "id": "BCS-6B",
+        "slots": [
+          {
+            "day": "Tue",
+            "start": "10:00",
+            "end": "11:30"
+          },
+          {
+            "day": "Thu",
+            "start": "10:00",
+            "end": "11:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CS4091",
+    "title": "Final Year Project I",
+    "type": "core",
+    "creditHours": 3,
+    "sections": [
+      {
+        "id": "BCS-6A",
+        "slots": [
+          {
+            "day": "Fri",
+            "start": "11:30",
+            "end": "13:00"
+          }
+        ]
+      }
+    ],
+    "minimumCredits": 90
+  },
+  {
+    "code": "CS3006",
+    "title": "Parallel & Distributed Computing",
+    "type": "core",
+    "creditHours": 3,
+    "sections": [
+      {
+        "id": "BCS-6A",
+        "slots": [
+          {
+            "day": "Mon",
+            "start": "08:30",
+            "end": "10:00"
+          },
+          {
+            "day": "Wed",
+            "start": "08:30",
+            "end": "10:00"
+          }
+        ]
+      }
+    ],
+    "prerequisites": [
+      "CS2001"
+    ]
+  },
+  {
+    "code": "CS4031",
+    "title": "Compiler Construction",
+    "type": "core",
+    "creditHours": 3,
+    "sections": [
+      {
+        "id": "BCS-6A",
+        "slots": [
+          {
+            "day": "Tue",
+            "start": "10:00",
+            "end": "11:30"
+          },
+          {
+            "day": "Thu",
+            "start": "10:00",
+            "end": "11:30"
+          }
+        ]
+      }
+    ],
+    "prerequisites": [
+      "CS2001"
+    ]
+  },
+  {
+    "code": "CS4035",
+    "title": "Web Programming",
+    "type": "elective",
+    "creditHours": 3,
+    "sections": [
+      {
+        "id": "BCS-6A",
+        "slots": [
+          {
+            "day": "Mon",
+            "start": "08:30",
+            "end": "10:00"
+          },
+          {
+            "day": "Wed",
+            "start": "08:30",
+            "end": "10:00"
+          }
+        ]
+      },
+      {
+        "id": "BCS-6B",
+        "slots": [
+          {
+            "day": "Mon",
+            "start": "10:00",
+            "end": "11:30"
+          },
+          {
+            "day": "Wed",
+            "start": "10:00",
+            "end": "11:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SS2007",
+    "title": "Technical Writing",
+    "type": "core",
+    "creditHours": 3,
+    "sections": [
+      {
+        "id": "BCS-6A",
+        "slots": [
+          {
+            "day": "Fri",
+            "start": "11:30",
+            "end": "13:00"
+          }
+        ]
+      }
+    ]
+  }
+]

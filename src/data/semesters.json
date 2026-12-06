@@ -41,5 +41,16 @@
       "opens": "2026-08-14",
       "closes": "2026-08-30"
     }
+  },
+  {
+    "id": "2027S",
+    "label": "Spring 2027",
+    "startDate": "2027-01-11",
+    "endDate": "2027-05-21",
+    "isCurrent": false,
+    "registrationWindow": {
+      "opens": "2026-11-01",
+      "closes": "2026-11-08"
+    }
   }
 ]

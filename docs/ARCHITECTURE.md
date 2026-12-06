@@ -15,12 +15,12 @@ flowchart LR
         UI["React UI<br/>modules and components"]
         H["Hooks<br/>state and data access"]
         L["lib/<br/>pure calculations"]
-        C["Cache layer<br/>service worker + storage"]
+        C["Browser storage<br/>local drafts and preferences"]
     end
 
     D[("Seeded JSON<br/>src/data/")]
 
-    D --> C
+    D --> H
     C --> H
     H --> UI
     L --> H
@@ -78,15 +78,12 @@ produces it.
 
 ## Offline strategy
 
-Offline is a first-class state, not a failure mode.
-
-- A service worker caches the application shell and the last synchronised attendance, marks and
-  transcript data.
-- Every cached view renders a **sync-age label**. The user always knows how old the number is.
-- **Time-sensitive countdowns are suppressed offline.** "Due in 4 days" computed from a stale record is
-  worse than no countdown, because the student may act on it. The date is shown; the countdown is not.
-- Login is unavailable offline. The cached read is offered instead.
-- Cached academic data is cleared on logout. Shared devices are a real pattern in our user base.
+- The production service worker caches the app shell and bundled records on the first online visit. A controlled app can reopen offline with the seeded attendance, marks and transcript records. Offline data views show their **sync age**.
+- Time-sensitive records show their recorded dates or a message that the countdown is hidden.
+- The login form disables sign-in offline. Server recovery can open the loaded record in the offline state.
+- The registration planner queues a valid draft in local storage while offline.
+- Signing out clears local account activity and draft changes. Language, text size and onboarding choices stay available on the device.
+- Each production build has its own precache. Activation removes older caches within the same app scope.
 
 ---
 

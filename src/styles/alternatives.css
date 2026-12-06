@@ -1,0 +1,42 @@
+a.alt-feed-dark { color: var(--text-on-dark); }
+.alt-tabs { min-inline-size: 0; }
+.alt-tabs .segmented { flex-wrap: nowrap; overflow-x: auto; }
+.alt-tabs .segmented button { flex: 0 0 auto; padding-inline: var(--space-12); }
+.attendance-ring { display: grid; place-items: center; inline-size: min(100%, 12rem); }
+.attendance-ring > * { grid-area: 1 / 1; }
+.attendance-ring svg { inline-size: 100%; overflow: visible; transform: rotate(-90deg); }
+.attendance-ring circle { fill: none; stroke-width: 8; stroke-linecap: butt; }
+.attendance-ring__track { stroke: var(--line); }
+.attendance-ring__value { stroke: var(--ink); }
+.alt-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-4);
+  text-align: center;
+}
+.alt-calendar__day { min-inline-size: 0; border-block-start: 1px solid var(--line); min-block-size: var(--touch-min); }
+.alt-calendar .classes__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-4); }
+.alt-calendar .classes__grid li { inline-size: min(100%, var(--class-square)); }
+.alt-calendar .class-square { inline-size: 100%; }
+.alt-calendar svg { inline-size: min(100%, var(--space-16)); }
+.screen-card select {
+  min-block-size: var(--touch-min);
+  max-inline-size: 100%;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.marks-slider { appearance: none; display: block; min-block-size: var(--touch-min); inline-size: 100%; margin: 0; background: transparent; }
+.marks-slider::-webkit-slider-runnable-track { block-size: var(--space-8); background: var(--line); }
+.marks-slider::-moz-range-track { block-size: var(--space-8); background: var(--line); }
+.marks-slider::-webkit-slider-thumb {
+  appearance: none; inline-size: var(--touch-min); block-size: var(--touch-min);
+  margin-block-start: calc((var(--space-8) - var(--touch-min)) / 2);
+  border-radius: var(--radius-mark); border: 2px solid var(--ink); background: var(--accent);
+}
+.marks-slider::-moz-range-thumb {
+  inline-size: var(--touch-min); block-size: var(--touch-min);
+  border-radius: var(--radius-mark); border: 2px solid var(--ink); background: var(--accent);
+}

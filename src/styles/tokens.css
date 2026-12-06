@@ -67,6 +67,12 @@
 
   --dur-fast: 160ms;
   --dur-move: 220ms;
+  --dur-slow: 420ms;
+  --route-slide: 16px;
+  --route-blur: 4px;
+  --toast-rise: 12px;
+  --updated-hold: 1600ms;
+  --press-scale: .98;
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -80,5 +86,6 @@
   :root {
     --dur-fast: 0.01ms;
     --dur-move: 0.01ms;
+    --dur-slow: 0.01ms;
   }
 }

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.png" alt="ReFlex Student Portal" width="520" />
+<img src="public/logo-full.png" alt="ReFlex Student Portal" width="520" />
 
 ### A redesigned student portal for university academic management
 
@@ -13,9 +13,9 @@
 [![Team](https://img.shields.io/badge/Team-Z--BASH-12A5D9?style=for-the-badge)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/License-MIT-17B98A?style=for-the-badge)](LICENSE)
 
-[![Phase](https://img.shields.io/badge/Phase-2%20of%205%20complete-1565E0?style=flat-square)](#-project-phases)
+[![Phase](https://img.shields.io/badge/Phase-4%20of%205-1565E0?style=flat-square)](#-project-phases)
 [![Platform](https://img.shields.io/badge/Platform-Responsive%20Web-12A5D9?style=flat-square)](#-tech-stack)
-[![Accessibility](https://img.shields.io/badge/Target-WCAG%202.1%20AA-17B98A?style=flat-square)](docs/ACCESSIBILITY.md)
+[![Accessibility](https://img.shields.io/badge/Target-WCAG%202.2%20AA-17B98A?style=flat-square)](docs/ACCESSIBILITY.md)
 [![Data](https://img.shields.io/badge/Data-Seeded%20only-6B7A99?style=flat-square)](docs/DATA_AND_PRIVACY.md)
 [![Locales](https://img.shields.io/badge/Locales-EN%20%7C%20UR-0F1E3D?style=flat-square)](docs/ACCESSIBILITY.md)
 
@@ -35,9 +35,9 @@ ReFlex inverts that relationship. **The derived answer leads. The raw record sta
 
 | Flex asks you to work it out | ReFlex tells you |
 | :--- | :--- |
-| A lecture-by-lecture attendance log and a percentage bar | *"You can miss 3 more classes in CS3001 before dropping below 80%"* |
+| A lecture-by-lecture attendance log and a percentage bar | *"You can miss 2 more classes in CS3001 before dropping below 80%"* |
 | A list of published marks | *"You need 33 of 50 in the final to reach a total of 70"* |
-| One challan row beside forty lines of bank instructions | *"Rs 194,500 due in 4 days"* |
+| One challan row beside forty lines of bank instructions | *"Rs 194,500 due in 9 days"* |
 | A red banner reading "Registration not active yet" | *"Registration opens in 6 days. Build your draft schedule now."* |
 | Course status encoded in colour with no legend | A labelled chip, with the legend on the same screen |
 
@@ -45,31 +45,15 @@ ReFlex inverts that relationship. **The derived answer leads. The raw record sta
 
 ---
 
-## 🖼️ Screens
+## Hi-fi gallery
 
-<div align="center">
-<img src="docs/assets/screens/01-login.png" alt="ReFlex sign-in screen" width="820" />
-<br /><em>Sign in</em>
-</div>
+| Launchpad Home | Computer Networks attendance |
+| --- | --- |
+| [![Home with the attendance warning and launch tiles](docs/assets/hifi/s-04-home__default.png)](docs/assets/hifi/s-04-home__full-page.png) | [![Computer Networks shows two classes of headroom](docs/assets/hifi/s-06-attendance-detail__default.png)](docs/assets/hifi/s-06-attendance-detail__full-page.png) |
+| **Operating Systems marks** | **Registration planner** |
+| [![Operating Systems needs 33 of 50 in the final to reach 70](docs/assets/hifi/s-08-marks-projection__default.png)](docs/assets/hifi/s-08-marks-projection__full-page.png) | [![Registration draft schedule and checks](docs/assets/hifi/s-11-registration-planner__default.png)](docs/assets/hifi/s-11-registration-planner__full-page.png) |
 
-<br />
-
-### Phase 3 lo-fi wireframes
-
-Greyscale wireframes, mobile-first at 360 × 800. Full set, flows, annotations and states in
-**[docs/wireframes](docs/wireframes/README.md)**. High-fidelity screens replace these in Phase 4.
-
-The [Phase 3 wireframe guide](docs/wireframes/README.md) describes Launchpad Home and its touch-first rules for target size, spacing and pinned actions.
-
-<div align="center">
-
-| Today dashboard | Attendance detail |
-| :---: | :---: |
-| <img src="docs/assets/wireframes/s-04-home.svg" alt="Home wireframe with an at-risk attendance card and a Check attendance button" width="300" /> | <img src="docs/assets/wireframes/s-06-attendance-detail.svg" alt="Attendance detail wireframe reading You can miss 2 more classes before dropping below 80%" width="300" /> |
-| **Grade projection** | **Registration planner** |
-| <img src="docs/assets/wireframes/s-08-marks-projection.svg" alt="Marks wireframe with running total, target total picker and the score needed in the final" width="300" /> | <img src="docs/assets/wireframes/s-11-registration-planner.svg" alt="Registration planner wireframe with a countdown and a draft schedule showing one clash" width="300" /> |
-
-</div>
+The [screenshot index](docs/assets/hifi/INDEX.md) includes screen states, desktop comparisons, the Urdu attendance view, the A/B pairs, and design-system frames.
 
 ---
 
@@ -117,7 +101,7 @@ flowchart TD
 | **M6 · Finance** | One chronological challan timeline. Payment instructions on request, not on every visit. |
 | **M7 · Requests** | Feedback, retake, grade change and withdrawal in one inbox, each with an explicit state. |
 | **M8 · Notifications** | Opt-in per category. This is what turns a viewer into a system. |
-| **M9 · Cross-cutting** | WCAG 2.1 AA, no colour-only status, Urdu locale, offline reads labelled with their sync time. |
+| **M9 · Cross-cutting** | WCAG 2.2 AA, no colour-only status, Urdu locale, offline reads labelled with their sync time. |
 
 </div>
 
@@ -143,46 +127,91 @@ Full reasoning, with the Nielsen, Norman and WCAG references behind each rule, i
 
 ---
 
-## 🛠️ Tech stack
+## Tech stack
 
-<div align="center">
+- React, React Router with hash routing, Vite, and CSS design tokens
+- Seeded JSON records, pure JavaScript calculations, and local browser preferences
+- Versioned service worker for production offline reads
+- Node test runner and Playwright for checks and screen captures
+- GitHub Actions for the GitHub Pages build and deployment
 
-![React](https://img.shields.io/badge/React-1565E0?style=for-the-badge&logo=react&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-0F1E3D?style=for-the-badge&logo=javascript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-12A5D9?style=for-the-badge&logo=vite&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-17B98A?style=for-the-badge&logo=css3&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-6B7A99?style=for-the-badge&logo=figma&logoColor=white)
+## Run it
 
-</div>
-
-- **Phase 3** wireframes and the first clickable walkthrough are built in **Figma**.
-- **Phase 4** implements the prototype as a responsive single-page application in **React**, over a seeded JSON data set.
-- Offline reads use the browser cache and a service worker. Charts use a JavaScript charting library.
-- **No backend.** No university API, no real authentication, no payment processing. See [Scope](#-scope).
-
----
-
-## 🚀 Getting started
+Use Node 20 or newer and npm. Sharp, the logo utility, requires Node 20.3 or later on the Node 20 line.
 
 ```bash
-git clone https://github.com/<org-or-user>/reflex-student-portal.git
+git clone https://github.com/bilal-rauf-dev/reflex-student-portal.git
 cd reflex-student-portal
-
 npm install
-npm run dev        # start the dev server
-npm run build      # production build
-npm run preview:app # serve the production build locally
-npm test            # run the pure calculation and seed tests
-npm run preview     # print the seeded storylines in the terminal
+npm run dev
 ```
 
-The Phase 4 scaffold includes the responsive shell, bilingual navigation and a component gallery
-at `/#/design-system`. The core task screens are filled in during the next implementation steps.
+Open the URL printed by Vite. Start at `/#/splash` for onboarding. Demo login uses roll number
+`00F-0001` and password `reflex-demo`. All student and university records in the demo are invented.
 
-Append `?state=loading` inside the hash (for example, `/#/attendance?state=loading`) to hold a
-screen state for review. The supported states are `default`, `loading`, `empty`, `error`, `offline`,
-`success` and `disabled`. Under **Demo controls** on Profile, simulate a lost connection or server
-error while navigating between screens. Both switches reset when the app reloads.
+If neither Google Chrome nor Playwright Chromium is installed, run `npx playwright install chromium`.
+In another terminal, run the checks and regenerate the indexed PNGs.
+
+```bash
+npm test
+npm run build
+npm run shots
+```
+
+`npm run shots` builds and serves the production preview itself. It uses an installed Google Chrome
+if Playwright Chromium is unavailable. Run `npm run check:phase4` to exercise the three core flows,
+keyboard overlays, reduced motion and offline reopening.
+
+To try production offline behavior, run `npm run preview:app`, open the printed URL once online,
+and let the service worker finish installing before going offline.
+
+[GitHub Pages URL, pending deployment](https://bilal-rauf-dev.github.io/reflex-student-portal/).
+The [workflow](.github/workflows/pages.yml) builds on pushes to `main` and supports manual runs. Make the
+repository public and choose **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+Then merge the branch through review or run the Pages workflow manually from `main`.
+
+## Try a state
+
+Put the state query inside the hash. These paths start at the application root.
+
+| State | Example path |
+| --- | --- |
+| Default | `/#/attendance/CS3001?state=default` |
+| Loading | `/#/attendance/CS3001?state=loading` |
+| Empty | `/#/marks/CS2006?state=empty` |
+| Error | `/#/registration?state=error` |
+| Offline | `/#/attendance/CS3001?state=offline` |
+| Success | `/#/registration?state=success` |
+| Disabled | `/#/login?state=disabled` |
+| Server error | `/#/?state=server-error` |
+| Session expired | `/#/attendance/CS3001?state=session-expired` |
+| Permission denied | `/#/settings/notifications?state=permission-denied` |
+| First use | `/#/splash` in a clean browser profile |
+
+Under **Demo controls** on Profile, toggle a simulated lost connection or server error. Both controls
+reset on reload. Open `/#/search` for global search, `/#/alt` for the three A/B pairs, and
+`/#/design-system` for the component gallery.
+
+## Phase 4 feature status
+
+| Feature | Status | Details |
+| --- | --- | --- |
+| Navigation, demo onboarding and login | Working | 21 routes, hash deep links, and grouped global search. |
+| Launchpad priority summary | Partly | Live tiles and the attendance attention card are implemented. The card only handles attendance. |
+| Attendance and course alerts | Working | Computer Networks shows two classes of headroom. The log and alert settings open as accessible overlays. |
+| Lecture topics across courses | Partly | Computer Networks has seeded topics. Other course records can show “Topic not recorded”. |
+| Marks projection | Working | Operating Systems needs 33 of 50 in the final to reach 70. |
+| Transcript and degree progress | Working | Stacked semester records, status legend, CGPA trend, and earned credits. |
+| Registration and course search | Working | Local drafts, clash resolution, prerequisite checks, and offline draft saving. |
+| Finance and payment instructions | Working | Seeded challans and published guidance. |
+| Requests | Partly | Validation, confirmation, and status transitions are simulated. The app stores attachment metadata locally. |
+| In-app alerts and opt-in settings | Working | Seeded alerts, local read state, and per-course attendance opt-ins. |
+| Profile and privacy | Partly | Field masking and local activity clearing work. Direct links can open bundled demo records. |
+| English, Urdu, text size, and reduced motion | Working | Shared labels and layout settings span the app. |
+| Offline reopening | Working | A production visit precaches the shell and seeded records before offline use. |
+| A/B alternatives and screenshot coverage | Working | Three comparison pairs and the indexed screen captures. |
+| University sign-in, payment processing, and live notifications | Not built | The prototype uses seeded records and local state. |
+| GitHub Pages publication | Partly | The deploy workflow is ready for repository configuration and review. |
 
 ---
 
@@ -194,8 +223,8 @@ error while navigating between screens. Both switches reset when the app reloads
 | :--- | :--- |
 | All nine modules as an interactive high-fidelity prototype | Live integration with the university's Flex database or any university API |
 | Realistic seeded data modelled on the shapes observed in the real portal | Real authentication against university credentials |
-| Light and dark themes, English and Urdu locales | Actual payment processing through KuickPay, JazzCash, EasyPaisa or any bank |
-| WCAG 2.1 AA conformance on every screen | Faculty, staff, registrar and administrator portals |
+| English and Urdu locales with scalable text | Actual payment processing through KuickPay, JazzCash, EasyPaisa or any bank |
+| WCAG 2.2 AA design target | Faculty, staff, registrar and administrator portals |
 | Offline reads labelled with their synchronisation time | Timetable generation and room allocation |
 | Usability testing with real undergraduates in Phase 5 | Any write path back to official university records |
 
@@ -215,8 +244,8 @@ gantt
     section Delivery
     P1 Proposal and problem definition  :done,   p1, 2026-08-24, 14d
     P2 User research and personas       :done,   p2, 2026-09-07, 21d
-    P3 Sketching and lo-fi wireframes   :active, p3, 2026-10-19, 28d
-    P4 High-fidelity prototype          :        p4, 2026-10-26, 21d
+    P3 Sketching and lo-fi wireframes   :done, p3, 2026-10-19, 28d
+    P4 High-fidelity prototype          :active, p4, 2026-10-26, 21d
     P5 Usability testing and iteration  :        p5, 2026-11-16, 28d
 ```
 
@@ -226,8 +255,8 @@ gantt
 | :---: | :---: | :--- | :---: |
 | **1** | 2 to 3 | Proposal and problem definition | ![](https://img.shields.io/badge/complete-17B98A?style=flat-square) |
 | **2** | 3 to 5 | Research findings, personas and information architecture | ![](https://img.shields.io/badge/complete-17B98A?style=flat-square) |
-| **3** | 10 to 13 | Sketching and lo-fi wireframes (due 15 Nov) | ![](https://img.shields.io/badge/in%20progress-1565E0?style=flat-square) |
-| **4** | 10 to 12 | High-fidelity prototype, frozen for testing | ![](https://img.shields.io/badge/planned-6B7A99?style=flat-square) |
+| **3** | 10 to 13 | Sketching and lo-fi wireframes | Complete |
+| **4** | 10 to 12 | Hi-fi prototype, browser checks and capture set | Ready for group review |
 | **5** | 13 to 16 | Usability test report and final submission | ![](https://img.shields.io/badge/planned-6B7A99?style=flat-square) |
 
 </div>
@@ -246,20 +275,27 @@ gantt
 
 ---
 
-## 👥 Team Z-BASH
+## Who built what
 
-<div align="center">
+| Member | Phase 4 contribution |
+| --- | --- |
+| Member 1 · name and roll number to add | Contribution to add |
+| Member 2 · name and roll number to add | Contribution to add |
+| Member 3 · name and roll number to add | Contribution to add |
+| Member 4 · name and roll number to add | Contribution to add |
 
-| Roll | Member | Area of responsibility |
-| :--- | :--- | :--- |
-| **24F-0508** | **Bilal Rauf** *(lead)* | Problem analysis and heuristic evaluation |
-| **24F-0736** | **M. Hassaan** | Requirements and use case modelling |
-| **24F-0531** | **M. Zain Tahir** | Information architecture and screen inventory |
-| **24F-0740** | **M. Saad Ur Rehman** | Comparative analysis and accessibility |
+Branching and ownership rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-</div>
+## Credits
 
-Branching, review and ownership rules are in **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+- Quicksand, Rubik, and Noto Nastaliq Urdu via [Google Fonts](https://fonts.google.com/) under the SIL Open Font License.
+- [Lucide](https://lucide.dev/) icons under the ISC license.
+- ReFlex logo and Phase 4 design review by Team Z-BASH.
+
+## Generative AI
+
+Code was written with OpenAI Codex under the group’s direction. The group reviewed the Phase 4
+prototype and recorded its feedback in the [design system](docs/DESIGN.md).
 
 ---
 
@@ -273,7 +309,7 @@ Branching, review and ownership rules are in **[CONTRIBUTING.md](CONTRIBUTING.md
 | [Design Principles](docs/DESIGN_PRINCIPLES.md) | The five rules, the HCI principles behind them, and the review checklist |
 | [Architecture](docs/ARCHITECTURE.md) | Folder structure, data model, state, offline strategy |
 | [Coding Standards](docs/CODING_STANDARDS.md) | Naming, components, commits, branches, pull requests |
-| [Accessibility](docs/ACCESSIBILITY.md) | WCAG 2.1 AA targets and the per-screen audit checklist |
+| [Accessibility](docs/ACCESSIBILITY.md) | WCAG 2.2 AA targets and the per-screen audit checklist |
 | [Data and Privacy](docs/DATA_AND_PRIVACY.md) | Seeded-data policy, redaction rule, research consent |
 | [Project Charter](docs/PROJECT_CHARTER.md) | Problem, objectives, users, scope, success criteria |
 | [Personas](docs/research/personas/README.md) | Ayesha, Hamza and the anti-persona, from the Phase 2 research |

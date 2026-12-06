@@ -1,4 +1,5 @@
 .segmented {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);
@@ -8,33 +9,38 @@
   background: var(--surface);
 }
 
+.segmented__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: var(--space-8);
+  background: var(--accent);
+  pointer-events: none;
+  transition: transform var(--dur-move) var(--ease);
+}
+
 .segmented button {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
   flex: 1 1 0;
   min-inline-size: var(--touch-min);
   min-block-size: var(--touch-min);
   padding: var(--space-4);
   border: 0;
+  border-radius: var(--space-8);
   background: transparent;
   color: var(--ink);
 }
 
-.segmented button[aria-pressed="true"] {
-  color: var(--accent);
+.segmented button svg { flex: none; }
+.segmented button[aria-pressed="true"]:not(:disabled) {
+  color: var(--text-on-dark);
   font-weight: var(--weight-bold);
 }
-
 .segmented button[aria-pressed="true"] .type-value { font-weight: inherit; }
-
-.segmented button[aria-pressed="true"]::after {
-  content: '';
-  position: absolute;
-  inset: auto var(--space-4) 0;
-  block-size: var(--rail-size);
-  background: currentColor;
-}
-
-.segmented button:disabled {
-  color: var(--disabled-fg);
-  background: var(--disabled-bg);
-}
+.segmented button[aria-pressed="false"]:active:not(:disabled) { background: var(--mist-blue); }
+.segmented button:disabled { color: var(--disabled-fg); background: var(--disabled-bg); }

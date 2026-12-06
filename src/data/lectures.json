@@ -129,217 +129,253 @@
     "courseId": "CS3001",
     "date": "2026-08-17",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Network models"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-17",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Network models"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-19",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Physical media"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-19",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Physical media"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-24",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Framing"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-24",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Framing"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-26",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Error detection"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-26",
     "durationHours": 0.75,
-    "present": "A"
+    "present": "A",
+    "topic": "Error detection"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-31",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Medium access"
   },
   {
     "courseId": "CS3001",
     "date": "2026-08-31",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Medium access"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-02",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Ethernet"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-02",
     "durationHours": 0.75,
-    "present": "A"
+    "present": "A",
+    "topic": "Ethernet"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-07",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Switching"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-07",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Switching"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-09",
     "durationHours": 1.5,
-    "present": "A"
+    "present": "A",
+    "topic": "IP addressing"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-14",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "IP addressing"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-14",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Subnetting"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-16",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Subnetting"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-16",
     "durationHours": 0.75,
-    "present": "A"
+    "present": "A",
+    "topic": "Routing fundamentals"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-21",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Routing fundamentals"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-21",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Distance-vector routing"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-23",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Distance-vector routing"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-23",
     "durationHours": 0.75,
-    "present": "A"
+    "present": "A",
+    "topic": "Link-state routing"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-28",
     "durationHours": 1.5,
-    "present": "A"
+    "present": "A",
+    "topic": "Link-state routing"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-30",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Transport protocols"
   },
   {
     "courseId": "CS3001",
     "date": "2026-09-30",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Transport protocols"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-05",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "TCP reliability"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-05",
     "durationHours": 0.75,
-    "present": "A"
+    "present": "A",
+    "topic": "TCP reliability"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-07",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Congestion control"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-07",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "Congestion control"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-12",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "DNS and HTTP"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-12",
     "durationHours": 0.75,
-    "present": "P"
+    "present": "P",
+    "topic": "DNS and HTTP"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-14",
     "durationHours": 1.5,
-    "present": "P"
+    "present": "P",
+    "topic": "Network security"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-19",
     "durationHours": 1.5,
-    "present": "P"
+    "present": "P",
+    "topic": "Network security"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-21",
     "durationHours": 1.5,
-    "present": "P"
+    "present": "P",
+    "topic": "Packet analysis"
   },
   {
     "courseId": "CS3001",
     "date": "2026-10-26",
     "durationHours": 1.5,
-    "present": "P"
+    "present": "P",
+    "topic": "Packet analysis"
   },
   {
     "courseId": "CL3001",

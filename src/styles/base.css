@@ -104,3 +104,16 @@ img, svg {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Shared scrollbar appearance for native panels, the page and nested lists. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb, var(--accent)) transparent;
+}
+
+.app-nav, .screen-dark, .toast { --scroll-thumb: var(--accent-on-dark); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--scroll-thumb, var(--accent)); }
+::-webkit-scrollbar-button { display: none; }

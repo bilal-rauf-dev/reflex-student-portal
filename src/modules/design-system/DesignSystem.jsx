@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CalendarDays, ClipboardList, Clock } from 'lucide-react';
+import { ActionBar } from '../../components/ActionBar/ActionBar.jsx';
 import { BottomNav, primaryNavigation } from '../../components/BottomNav/BottomNav.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { ClassGrid } from '../../components/ClassGrid/ClassGrid.jsx';
@@ -12,6 +13,7 @@ import { Input } from '../../components/Input/Input.jsx';
 import { MilestoneBar } from '../../components/MilestoneBar/MilestoneBar.jsx';
 import { NeedsAttentionCard } from '../../components/NeedsAttentionCard/NeedsAttentionCard.jsx';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner.jsx';
+import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl.jsx';
 import { Skeleton } from '../../components/Skeleton/Skeleton.jsx';
 import { Sparkline } from '../../components/Sparkline/Sparkline.jsx';
@@ -37,7 +39,7 @@ const statuses = ['safe', 'at-risk', 'below', 'new', 'draft', 'not-published', '
 
 function Frame({ name, children }) {
   const { t } = useTranslation();
-  return <section className="design-frame" aria-label={t(`design.heading.${name}`)}>
+  return <section className="design-frame" data-component-group={name} aria-label={t(`design.heading.${name}`)}>
     <h2>{t(`design.heading.${name}`)}</h2>
     {children}
   </section>;
@@ -134,6 +136,7 @@ export function DesignSystem() {
   const dashboard = buildDashboard(data, now);
   const cgpa = cgpaTrend(data.gradeRecords).filter(({ cgpa }) => cgpa !== null).map(({ cgpa }) => cgpa);
   const [target, setTarget] = useState(70);
+  const [searchSample, setSearchSample] = useState(cn.code);
   const [toggles, setToggles] = useState([true, false]);
   const [toast, setToast] = useState(null);
   const attendanceLink = { to: '/attendance/CS3001', label: t('design.sample.checkAttendance') };
@@ -171,9 +174,18 @@ export function DesignSystem() {
       </Frame>
       <Frame name="button"><Buttons /></Frame>
       <Frame name="input"><Inputs /></Frame>
+      <Frame name="search">
+        <SearchField />
+        <Sample label={t('design.state.filled')}><SearchField value={searchSample} onChange={setSearchSample} /></Sample>
+      </Frame>
       <Frame name="status">{statuses.map((status) => <StatusMark key={status} status={status} />)}</Frame>
       <Frame name="segments">
         <SegmentedControl label={t('marks.target.label')} options={targets} value={target} onChange={setTarget} />
+        <Sample label={t('settings.language')}>
+          <SegmentedControl label={t('settings.language')} value="en" options={[
+            { value: 'en', label: t('settings.language.en') }, { value: 'ur', label: t('settings.language.ur') },
+          ]} />
+        </Sample>
         <Sample label={t('design.state.disabled')}>
           <SegmentedControl label={t('marks.target.label')} options={targets} value={target} disabled />
         </Sample>
@@ -200,7 +212,15 @@ export function DesignSystem() {
         <Button variant="secondary" onClick={() => setToast('design.sample.draftSaved')}>{t('design.sample.showToast')}</Button>
         <Toast message={toast && t(toast)} onDismiss={() => setToast(null)} />
       </Frame>
-      <Frame name="dialog"><DialogSamples /></Frame>
+      <Frame name="dialog"><DialogSamples />
+        <Dialog preview open title={t('attendance.fullLog')} variant="sheet" onClose={() => {}}>
+          <p>{t('attendance.tapClass')}</p>
+        </Dialog>
+      </Frame>
+      <Frame name="actionBar"><ActionBar preview>
+        <Button variant="secondary">{t('attendance.setAlert')}</Button>
+        <Button>{t('attendance.fullLog')}</Button>
+      </ActionBar></Frame>
       <Frame name="empty">
         <EmptyState icon={Clock} title={t('design.sample.emptyMarks')}
           action={{ to: '/marks', label: t('marks.title') }}>
@@ -239,11 +259,11 @@ export function DesignSystem() {
         ))}
         <Sample label={t('design.variant.sidebar')}>
           <BottomNav preview="sidebar" active="home" section="registration" currentPath="/registration"
-            search={<Input label={t('search.title')} type="search" />} />
+            search={<SearchField />} />
         </Sample>
       </Frame>
     </div>
-    <section className="design-frame design-checklist">
+    <section className="design-frame design-checklist" data-component-group="checklist">
       <h2>{t('design.heading.checklist')}</h2>
       <ul>{checklist.map((item) => <li key={item}>
         <label><input type="checkbox" />{t(`design.checklist.${item}`)}</label>

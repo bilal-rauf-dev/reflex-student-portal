@@ -1,10 +1,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import './styles/tokens.css';
 import './styles/base.css';
-import { App } from './App.jsx';
+import { router } from './App.jsx';
 import { DataProvider } from './hooks/DataProvider.js';
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  const worker = new URL(import.meta.env.BASE_URL + 'sw.js', document.baseURI);
+  navigator.serviceWorker.register(worker, { updateViaCache: 'none' }).catch(() => {});
+}
 
 const seedFiles = import.meta.glob('./data/*.json', { eager: true, import: 'default' });
 const seed = Object.fromEntries(
@@ -14,9 +19,7 @@ const seed = Object.fromEntries(
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <DataProvider data={seed}>
-      <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <App />
-      </HashRouter>
+      <RouterProvider router={router} future={{ v7_startTransition: true }} />
     </DataProvider>
   </StrictMode>,
 );
