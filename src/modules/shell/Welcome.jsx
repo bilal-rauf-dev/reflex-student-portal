@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import logo from '../../../docs/assets/logo.png';
 import { BookOpen, Check, CloudOff } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Brand } from '../../components/Brand/Brand.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { usePreferences } from '../../hooks/usePreferences.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
@@ -23,7 +23,7 @@ export function Splash() {
   }, [navigate, next, search]);
 
   return <section className="screen-card welcome-splash">
-    <img src={logo} alt={t('common.appName')} />
+    <Brand full />
     <p className="type-h2">{t('login.tagline')}</p>
     <Button to={next} variant="text">{t('welcome.continue')}</Button>
   </section>;
@@ -44,7 +44,7 @@ export function Onboarding() {
 
   return <>
     <section className="screen-card" aria-live="polite">
-      <Icon size={24} aria-hidden="true" />
+      {step === 0 ? <Brand full /> : <Icon size={24} aria-hidden="true" />}
       <h2>{t(`welcome.${key}.title`)}</h2>
       <p>{t(`welcome.${key}.text`)}</p>
     </section>

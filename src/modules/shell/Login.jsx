@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CircleAlert } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Brand } from '../../components/Brand/Brand.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { Dialog } from '../../components/Dialog/Dialog.jsx';
 import { Input } from '../../components/Input/Input.jsx';
@@ -49,6 +50,7 @@ export function Login({ state }) {
   }, [busy, offline, roll, password, student.rollNumber, navigate, location.state, remember, update]);
 
   return <>
+    <Brand full />
     <p>{t('login.tagline')}</p>
     <form className="screen-card" onSubmit={(event) => { event.preventDefault(); if (!disabled) setBusy(true); }} noValidate>
       <Input underline label={t('login.roll')} value={roll} autoComplete="username" spellCheck="false"

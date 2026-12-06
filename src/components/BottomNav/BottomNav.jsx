@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { Bell, CalendarDays, ChartNoAxesColumn, CircleHelp, House, Inbox, ReceiptText, Search, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Brand } from '../Brand/Brand.jsx';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import './BottomNav.css';
 
@@ -77,7 +78,7 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
   return <nav ref={nav} className={`app-nav ${preview ? `app-nav--sample app-nav--${preview}` : ''}`}
     aria-label={t('component.nav.label')}>
     <div className="nav__brand">
-      <strong className="type-h1">{t('common.appName')}</strong>
+      <Brand />
     </div>
     <div className="nav__list">
       {search && <div className="nav__search">{search}</div>}

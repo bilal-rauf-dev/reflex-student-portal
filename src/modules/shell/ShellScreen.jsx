@@ -72,7 +72,9 @@ export function ShellScreen({ screen, content, alternate }) {
       }}>{t('shell.skip')}</a>
     <main className="shell__main" id="screen-content" data-screen-id={screen.id}
       data-screen-state={state} tabIndex={-1}>
-      {!showingHome && <TopBar title={title} parent={parent} />}
+      {!showingHome && (screen.id === 'S-01' && state === 'default'
+        ? <h1 className="sr-only">{title}</h1>
+        : <TopBar title={title} parent={parent} />)}
       <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
         retry={retry} openSaved={() => changeState('offline')} signInAgain={signInAgain} hasRecords={hasRecords}>
         <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} key={screen.id === 'search' ? searchParams.get('q') : undefined} />

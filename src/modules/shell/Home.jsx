@@ -1,4 +1,5 @@
 import { BookOpen, CalendarDays, CircleHelp, ClipboardList, FileText, GraduationCap, Inbox, ReceiptText } from 'lucide-react';
+import { Brand } from '../../components/Brand/Brand.jsx';
 import { NeedsAttentionCard } from '../../components/NeedsAttentionCard/NeedsAttentionCard.jsx';
 import { SyncLabel } from '../../components/SyncLabel/SyncLabel.jsx';
 import { Tile } from '../../components/Tile/Tile.jsx';
@@ -48,6 +49,7 @@ export function Home({ offline = false }) {
   };
 
   return <>
+    <Brand className="home-brand" />
     <header className="home-greeting">
       <h1>{tm(dashboard.greeting)}</h1>
       <SyncLabel />
