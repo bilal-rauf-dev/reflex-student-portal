@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { MotionLink as Link } from '../../components/Motion/MotionLink.jsx';
 import { EmptyState } from '../../components/EmptyState/EmptyState.jsx';
 import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { SyncLabel } from '../../components/SyncLabel/SyncLabel.jsx';

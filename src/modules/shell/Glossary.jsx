@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { MotionLink as Link } from '../../components/Motion/MotionLink.jsx';
 import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { LanguageControl } from './LanguageControl.jsx';

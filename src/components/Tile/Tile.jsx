@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { MotionLink as Link } from '../Motion/MotionLink.jsx';
 import { StatusMark } from '../StatusMark/StatusMark.jsx';
 import './Tile.css';
 

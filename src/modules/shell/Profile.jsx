@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useMotionNavigate as useNavigate } from '../../components/Motion/MotionLink.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { Dialog } from '../../components/Dialog/Dialog.jsx';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl.jsx';

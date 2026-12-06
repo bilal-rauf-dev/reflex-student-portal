@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react';
 import { Check, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { MotionLink as Link } from '../../components/Motion/MotionLink.jsx';
 import { ActionBar } from '../../components/ActionBar/ActionBar.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { ClassGrid } from '../../components/ClassGrid/ClassGrid.jsx';
 import { Dialog } from '../../components/Dialog/Dialog.jsx';
 import { FractionStat } from '../../components/FractionStat/FractionStat.jsx';
+import { HeroNumber } from '../../components/Motion/HeroNumber.jsx';
 import { MilestoneBar } from '../../components/MilestoneBar/MilestoneBar.jsx';
 import { StatusMark } from '../../components/StatusMark/StatusMark.jsx';
 import { SyncLabel } from '../../components/SyncLabel/SyncLabel.jsx';
@@ -53,7 +54,7 @@ export function AttendanceAnswer({ row, threshold }) {
   const { t, tm } = useTranslation();
   return <div className="screen-stack">
     <div className="screen-inline screen-hero">
-      <bdi className="type-hero">{row.misses}</bdi>
+      <HeroNumber value={row.misses} shared={row.code === 'CS3001'} />
       <p>{row.misses > 1 ? t('shell.home.headroom', { threshold }) : tm(row.headline)}</p>
     </div>
     <StatusMark status={row.risk} />

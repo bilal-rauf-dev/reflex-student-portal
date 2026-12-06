@@ -48,8 +48,6 @@
 .alert-setting p { padding-block-end: var(--space-8); color: var(--text-2); }
 .glossary-item summary { display: list-item; padding-block: var(--space-12); min-block-size: var(--touch-min); cursor: pointer; font-weight: var(--weight-bold); }
 .glossary-item[open] p { margin-block-end: var(--space-8); }
-.screen-updated { animation: screen-fade var(--dur-fast) var(--ease) both; }
-@keyframes screen-fade { from { opacity: 0; } to { opacity: 1; } }
 
 @media (min-width: 1024px) {
   .screen-card, .screen-card.screen-list { padding: var(--space-24); }

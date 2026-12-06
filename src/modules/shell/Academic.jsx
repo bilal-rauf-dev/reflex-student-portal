@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
+import { MotionLink as Link } from '../../components/Motion/MotionLink.jsx';
 import { FractionStat } from '../../components/FractionStat/FractionStat.jsx';
+import { HeroNumber } from '../../components/Motion/HeroNumber.jsx';
 import { MilestoneBar } from '../../components/MilestoneBar/MilestoneBar.jsx';
 import { Sparkline } from '../../components/Sparkline/Sparkline.jsx';
 import { StatusMark } from '../../components/StatusMark/StatusMark.jsx';
@@ -48,7 +49,7 @@ export function DegreeProgress() {
     <SyncLabel />
     {cgpa && <section className="screen-card">
       <h2>{t('progress.cgpaTitle')}</h2>
-      <bdi className="type-hero">{cgpa}</bdi>
+      <HeroNumber value={cgpa} />
       <Sparkline values={summaries.flatMap((term) => term.cgpa === null ? [] : [term.cgpa])}
         label={t('design.sample.cgpa')} />
       <ul className="screen-list">

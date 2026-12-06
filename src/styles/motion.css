@@ -1,0 +1,71 @@
+/* Route snapshots and the matching fallback use the same directional entrance. */
+:root { --route-shift: var(--route-slide); }
+html[data-route-motion="back"] { --route-shift: calc(-1 * var(--route-slide)); }
+html[data-route-motion="tab"] { --route-shift: 0px; --route-blur: 0px; }
+
+html[data-route-motion][data-route-engine="css"] .shell__main {
+  animation: route-enter var(--dur-move) var(--ease) backwards;
+}
+html[data-route-motion]::view-transition-old(root) {
+  animation: motion-exit var(--dur-fast) var(--ease) both;
+}
+html[data-route-motion]::view-transition-new(root) {
+  animation: route-enter var(--dur-move) var(--ease) both;
+}
+::view-transition-group(headroom) {
+  animation-duration: var(--dur-move);
+  animation-timing-function: var(--ease);
+}
+.headroom-transition { view-transition-name: headroom; }
+.headroom-transition-anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1em;
+  block-size: 1em;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screen-state-content { position: relative; display: grid; align-content: start; gap: var(--space-16); min-inline-size: 0; }
+.screen-state-content--enter { animation: motion-enter var(--dur-fast) var(--ease); }
+.screen-state-content__old {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  pointer-events: none;
+  animation: motion-exit var(--dur-fast) var(--ease) both;
+}
+.milestone__fill { animation: data-grow-x var(--dur-slow) var(--ease) backwards; transform-origin: left; }
+.milestone:dir(rtl) .milestone__fill { transform-origin: right; }
+.sparkline polyline, .sparkline circle { animation: data-grow-y var(--dur-slow) var(--ease) backwards; transform-origin: bottom; }
+.attendance-ring__value { animation: data-grow-y var(--dur-slow) var(--ease) backwards; transform-origin: center; }
+
+:where(button, .button, .tile, .screen-record-link, .course-row, .nav__link) {
+  transition: transform var(--dur-fast) var(--ease);
+}
+:where(button, .button, .tile, .screen-record-link, .course-row, .nav__link):active:not(:disabled, [aria-disabled]) {
+  transform: scale(var(--press-scale));
+}
+
+.screen-updated {
+  animation: marks-updated calc(var(--dur-fast) * 2 + var(--updated-hold)) linear both;
+}
+
+@keyframes route-enter {
+  from { opacity: 0; transform: translateX(var(--route-shift)); filter: blur(var(--route-blur)); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes motion-enter { from { opacity: 0; } }
+@keyframes motion-exit { to { opacity: 0; } }
+@keyframes data-grow-x { from { transform: scaleX(0); } }
+@keyframes data-grow-y { from { transform: scaleY(0); } }
+@keyframes marks-updated { 0%, 100% { opacity: 0; } 8.333%, 91.667% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .headroom-transition { view-transition-name: none; }
+  .screen-state-content__old { display: none; }
+  :where(button, .button, .tile, .screen-record-link, .course-row, .nav__link):active { transform: none; }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, Check, CloudOff } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { useMotionNavigate as useNavigate } from '../../components/Motion/MotionLink.jsx';
 import { Brand } from '../../components/Brand/Brand.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { usePreferences } from '../../hooks/usePreferences.js';

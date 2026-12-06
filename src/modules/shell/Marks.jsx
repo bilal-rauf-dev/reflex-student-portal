@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { MotionLink as Link } from '../../components/Motion/MotionLink.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { FractionStat } from '../../components/FractionStat/FractionStat.jsx';
+import { HeroNumber } from '../../components/Motion/HeroNumber.jsx';
 import { Input } from '../../components/Input/Input.jsx';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl.jsx';
 import { StatusMark } from '../../components/StatusMark/StatusMark.jsx';
@@ -51,7 +52,7 @@ export function Projection({ course, target, updated }) {
       </div>
       {points ? <>
         <div className="screen-inline screen-hero">
-          <bdi className="type-hero">{roundMark(points.needed)}</bdi>
+          <HeroNumber value={roundMark(points.needed)} />
           <p>{t(course.pending.length === 1 && course.pending[0].name === 'Final'
             ? 'marks.screen.final' : 'marks.screen.remaining', { weight: points.weight })}</p>
         </div>

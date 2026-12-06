@@ -42,7 +42,9 @@
   position: absolute;
   pointer-events: none;
   background: var(--accent-on-dark);
-  transition: inset-inline-start var(--dur-move) var(--ease), inset-block-start var(--dur-move) var(--ease);
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  transition: transform var(--dur-move) var(--ease);
 }
 
 .app-nav--sample {

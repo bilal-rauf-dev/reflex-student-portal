@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { Bell, CalendarDays, ChartNoAxesColumn, CircleHelp, House, Inbox, ReceiptText, Search, UserRound } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { MotionLink as Link } from '../Motion/MotionLink.jsx';
 import { Brand } from '../Brand/Brand.jsx';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import './BottomNav.css';
@@ -20,6 +20,7 @@ export const sectionNavigation = [
   { id: 'settings', to: '/settings/display', label: 'nav.settings', icon: CircleHelp },
 ];
 
+const previousRails = new Map();
 const desktopQuery = '(min-width: 1024px)';
 function subscribeDesktop(listener) {
   const query = window.matchMedia(desktopQuery);
@@ -41,19 +42,27 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
     const marker = rail.current;
     const shell = !preview && nav.current.closest('.shell');
     const links = [...items.querySelectorAll('[data-nav-id]')];
+    const railKey = `${dir}-${sidebar}`;
+    let firstMeasurement = true;
     function placeRail() {
       if (shell && !sidebar) shell.style.setProperty('--nav-reserve', `${nav.current.offsetHeight}px`);
       const activeId = sidebar ? section ?? active : active;
       const selected = links.find((link) => link.dataset.navId === activeId);
       if (!selected) return;
       const inlineOffset = dir === 'rtl'
-        ? items.clientWidth - selected.offsetLeft - selected.offsetWidth : selected.offsetLeft;
+        ? selected.offsetLeft + selected.offsetWidth - items.clientWidth : selected.offsetLeft;
+      const transform = sidebar ? `translateY(${selected.offsetTop}px)` : `translateX(${inlineOffset}px)`;
       Object.assign(marker.style, {
-        insetInlineStart: sidebar ? '0px' : `${inlineOffset}px`,
-        insetBlockStart: sidebar ? `${selected.offsetTop}px` : '0px',
         inlineSize: sidebar ? 'var(--rail-size)' : `${selected.offsetWidth}px`,
         blockSize: sidebar ? `${selected.offsetHeight}px` : 'var(--rail-size)',
       });
+      if (firstMeasurement && !preview && previousRails.has(railKey)) {
+        marker.style.transform = previousRails.get(railKey);
+        marker.getBoundingClientRect();
+      }
+      marker.style.transform = transform;
+      if (!preview) previousRails.set(railKey, transform);
+      firstMeasurement = false;
     }
     placeRail();
     const observer = new ResizeObserver(placeRail);

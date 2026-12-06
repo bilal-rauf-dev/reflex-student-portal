@@ -1,10 +1,12 @@
 import { useCallback, useState } from 'react';
 import { CircleAlert, X } from 'lucide-react';
-import { Link, useBlocker, useLocation, useNavigate } from 'react-router-dom';
+import { useBlocker, useLocation } from 'react-router-dom';
+import { MotionLink as Link, useMotionNavigate as useNavigate } from '../../components/Motion/MotionLink.jsx';
 import { ActionBar } from '../../components/ActionBar/ActionBar.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { Dialog } from '../../components/Dialog/Dialog.jsx';
 import { EmptyState } from '../../components/EmptyState/EmptyState.jsx';
+import { HeroNumber } from '../../components/Motion/HeroNumber.jsx';
 import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl.jsx';
 import { StatusMark } from '../../components/StatusMark/StatusMark.jsx';
@@ -86,7 +88,7 @@ export function Planner({ state, retry }) {
     <div className="screen-stack">
       {window && <p className="type-strong">{t('registration.term', { semester: window.semester })}</p>}
       {offline ? <p>{t('common.offline.countdownSuppressed')}</p> : window?.opensIn > 0 ? (
-        <div className="screen-inline screen-hero"><span className="type-hero">{window.opensIn}</span>
+        <div className="screen-inline screen-hero"><HeroNumber value={window.opensIn} />
           <p>{t('registration.daysUntil', { date: window.opens })}</p>
         </div>
       ) : window ? <p>{t(window.closesIn >= 0 ? 'registration.openThrough' : 'registration.window.closed',

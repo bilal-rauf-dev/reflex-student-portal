@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
-import { createHashRouter, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { createHashRouter, Navigate, Outlet, useLocation, useNavigationType, useViewTransitionState } from 'react-router-dom';
 import { DemoProvider } from './hooks/useScreenState.js';
+import { routeDirection } from './lib/motion.js';
 import { usePreferences } from './hooks/usePreferences.js';
 import { useTranslation } from './hooks/useTranslation.js';
 import { DesignSystem } from './modules/design-system/DesignSystem.jsx';
@@ -10,11 +11,14 @@ import { ShellScreen } from './modules/shell/ShellScreen.jsx';
 import { screenById, screens } from './modules/shell/screens.js';
 import './styles/shell.css';
 import './styles/screens.css';
+import './styles/motion.css';
 
 export function App() {
   const { locale, dir } = useTranslation();
   const { preferences } = usePreferences();
   const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+  const native = useViewTransitionState(pathname);
   const previousPath = useRef(pathname);
 
   useLayoutEffect(() => {
@@ -24,12 +28,15 @@ export function App() {
   }, [locale, dir, preferences.textScale]);
 
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
     if (previousPath.current !== pathname) {
+      const html = document.documentElement;
+      html.dataset.routeMotion = routeDirection(previousPath.current, pathname, navigationType);
+      html.dataset.routeEngine = native ? 'native' : 'css';
+      window.scrollTo(0, 0);
       document.getElementById('screen-content')?.focus({ preventScroll: true });
       previousPath.current = pathname;
     }
-  }, [pathname]);
+  }, [pathname, navigationType, native]);
 
   return (
     <DemoProvider><Outlet /></DemoProvider>

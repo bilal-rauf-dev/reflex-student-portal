@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { MotionLink as Link } from '../../components/Motion/MotionLink.jsx';
 import { useTranslation } from '../../hooks/useTranslation.js';
 
 export function Payment() {

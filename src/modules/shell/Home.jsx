@@ -55,7 +55,7 @@ export function Home({ offline = false }) {
       <SyncLabel />
     </header>
     {atRisk && <div className="home-attention">
-      <NeedsAttentionCard title={atRisk.title} value={atRisk.headroom} status={atRisk.risk}
+      <NeedsAttentionCard title={atRisk.title} value={atRisk.headroom} status={atRisk.risk} shared={atRisk.code === 'CS3001'}
         action={{ to: attendance, label: t('design.sample.checkAttendance') }}>
         {atRisk.headroom > 1
           ? t('shell.home.headroom', { threshold: atRisk.headline.values.threshold })

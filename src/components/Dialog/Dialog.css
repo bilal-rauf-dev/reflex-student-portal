@@ -80,3 +80,34 @@
   }
   .dialog--sheet:dir(rtl):not(.dialog--preview) { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
 }
+
+.dialog:not(.dialog--preview) {
+  --closed-transform: scale(var(--press-scale));
+  --dialog-duration: var(--dur-fast);
+  opacity: 0;
+  transform: var(--closed-transform);
+  transition: opacity var(--dialog-duration) var(--ease), transform var(--dialog-duration) var(--ease),
+    display var(--dialog-duration) allow-discrete, overlay var(--dialog-duration) allow-discrete;
+}
+.dialog:not(.dialog--preview)[open] {
+  opacity: 1;
+  transform: none;
+}
+.dialog--sheet:not(.dialog--preview) {
+  --closed-transform: translateY(100%);
+  --dialog-duration: var(--dur-move);
+}
+.dialog::backdrop {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease), display var(--dur-fast) allow-discrete,
+    overlay var(--dur-fast) allow-discrete;
+}
+.dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .dialog:not(.dialog--preview)[open] { opacity: 0; transform: var(--closed-transform); }
+  .dialog[open]::backdrop { opacity: 0; }
+}
+@media (min-width: 1024px) {
+  .dialog--sheet:not(.dialog--preview) { --closed-transform: translateX(100%); }
+  .dialog--sheet:dir(rtl):not(.dialog--preview) { --closed-transform: translateX(-100%); }
+}

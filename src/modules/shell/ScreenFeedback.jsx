@@ -14,13 +14,18 @@ const sources = {
 };
 const specialty = { 'S-06': 'attendance', 'S-08': 'marks' };
 
+export function screenLoadingLabel(screen, title, t) {
+  const area = specialty[screen.id];
+  const key = screen.id === 'S-11' ? 'registration.loading' : area ? `${area}.screen.loading` : 'shell.state.loading';
+  return t(key, { title });
+}
+
 export function ScreenFeedback({ screen, state, title, parent, retry, openSaved, signInAgain, hasRecords, children }) {
   const { t } = useTranslation();
   const source = t(`shell.source.${sources[screen.id] ?? 'reflex'}`);
   const back = { to: parent?.to ?? '/', label: parent
     ? t('component.backTo', { parent: parent.label }) : t('nav.home') };
   const area = specialty[screen.id];
-  const loadingKey = screen.id === 'S-11' ? 'registration.loading' : area ? `${area}.screen.loading` : null;
 
   switch (state) {
     case 'server-error':
@@ -38,7 +43,7 @@ export function ScreenFeedback({ screen, state, title, parent, retry, openSaved,
         <p>{t('shell.state.expired')}</p>
       </Dialog>;
     case 'loading':
-      return <Skeleton label={loadingKey ? t(loadingKey) : t('shell.state.loading', { title })} />;
+      return <Skeleton label={screenLoadingLabel(screen, title, t)} />;
     case 'empty':
       if (['S-11', 'S-17'].includes(screen.id)) return children;
       if (screen.id === 'S-15') return <EmptyState title={t('requests.empty')} action={back}>{t('requests.emptyDetail')}</EmptyState>;

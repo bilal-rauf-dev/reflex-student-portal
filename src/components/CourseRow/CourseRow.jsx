@@ -1,5 +1,5 @@
 import { ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { MotionLink as Link } from '../Motion/MotionLink.jsx';
 import { StatusMark } from '../StatusMark/StatusMark.jsx';
 import './CourseRow.css';
 

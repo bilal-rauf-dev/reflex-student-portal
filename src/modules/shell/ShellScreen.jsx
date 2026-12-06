@@ -1,6 +1,8 @@
-import { useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
+import { useMotionNavigate as useNavigate } from '../../components/Motion/MotionLink.jsx';
 import { BottomNav } from '../../components/BottomNav/BottomNav.jsx';
+import { Skeleton } from '../../components/Skeleton/Skeleton.jsx';
 import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { TopBar } from '../../components/TopBar/TopBar.jsx';
 import { useData } from '../../hooks/DataProvider.js';
@@ -10,7 +12,7 @@ import { useTranslation } from '../../hooks/useTranslation.js';
 import { hasScreenRecords } from '../../lib/screenRecords.js';
 import { DemoControls } from './DemoControls.jsx';
 import { implemented } from './ScreenContent.jsx';
-import { ScreenFeedback } from './ScreenFeedback.jsx';
+import { ScreenFeedback, screenLoadingLabel } from './ScreenFeedback.jsx';
 import { screenById } from './screens.js';
 
 function InlineSearch() {
@@ -43,6 +45,9 @@ export function ShellScreen({ screen, content, alternate }) {
   const hasRecords = hasScreenRecords(screen.id, data, { ...params, code });
   const state = useScreenState({ hasRecords, loadVersion });
   const Content = content ?? implemented[screen.id];
+  const previousState = useRef(state);
+  const reveal = previousState.current === 'loading' && state !== 'loading';
+  useLayoutEffect(() => { previousState.current = state; }, [state]);
   const title = alternate ? t(screen.title) : course?.title ?? t(screen.title);
   const showingHome = screen.id === 'S-04' && (state === 'default' || (state === 'offline' && hasRecords));
 
@@ -75,10 +80,17 @@ export function ShellScreen({ screen, content, alternate }) {
       {!showingHome && (screen.id === 'S-01' && state === 'default'
         ? <h1 className="sr-only">{title}</h1>
         : <TopBar title={title} parent={parent} />)}
-      <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
-        retry={retry} openSaved={() => changeState('offline')} signInAgain={signInAgain} hasRecords={hasRecords}>
-        <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} key={screen.id === 'search' ? searchParams.get('q') : undefined} />
-      </ScreenFeedback>
+      <div className={`screen-state-content ${reveal ? 'screen-state-content--enter' : ''}`}>
+        {reveal && <div className="screen-state-content__old" aria-hidden="true">
+          <Skeleton label={screenLoadingLabel(screen, title, t)} />
+        </div>}
+        {state === 'loading' && !alternate && screen.id === 'S-06' && code === 'CS3001' &&
+          <span className="type-hero headroom-transition headroom-transition-anchor" aria-hidden="true" />}
+        <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
+          retry={retry} openSaved={() => changeState('offline')} signInAgain={signInAgain} hasRecords={hasRecords}>
+          <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} key={screen.id === 'search' ? searchParams.get('q') : undefined} />
+        </ScreenFeedback>
+      </div>
       {screen.id === 'S-19' && <DemoControls />}
     </main>
     {!screen.public && <BottomNav active={screen.tab} section={screen.section} currentPath={pathname}

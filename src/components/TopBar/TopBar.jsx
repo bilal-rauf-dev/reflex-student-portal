@@ -1,5 +1,5 @@
 import { ChevronLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { MotionLink as Link } from '../Motion/MotionLink.jsx';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import './TopBar.css';
 

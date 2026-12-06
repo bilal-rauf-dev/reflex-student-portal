@@ -1,12 +1,13 @@
+import { HeroNumber } from '../Motion/HeroNumber.jsx';
 import { Button } from '../Button/Button.jsx';
 import { StatusMark } from '../StatusMark/StatusMark.jsx';
 import './NeedsAttentionCard.css';
 
-export function NeedsAttentionCard({ title, value, children, status, action }) {
+export function NeedsAttentionCard({ title, value, children, status, action, shared = false }) {
   return <section className="attention-card">
     <h2>{title}</h2>
     <div className="attention-card__answer">
-      {value != null && <bdi className="type-hero">{value}</bdi>}
+      {value != null && <HeroNumber value={value} shared={shared} />}
       <p>{children}</p>
     </div>
     {status && <StatusMark status={status} />}
