@@ -1,9 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { useMotionNavigate as useNavigate } from '../../components/Motion/MotionLink.jsx';
-import { BottomNav } from '../../components/BottomNav/BottomNav.jsx';
 import { Skeleton } from '../../components/Skeleton/Skeleton.jsx';
-import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { TopBar } from '../../components/TopBar/TopBar.jsx';
 import { useData } from '../../hooks/DataProvider.js';
 import { usePreferences } from '../../hooks/usePreferences.js';
@@ -14,19 +12,6 @@ import { DemoControls } from './DemoControls.jsx';
 import { implemented } from './ScreenContent.jsx';
 import { ScreenFeedback, screenLoadingLabel } from './ScreenFeedback.jsx';
 import { screenById } from './screens.js';
-
-function InlineSearch() {
-  const navigate = useNavigate();
-  function submit(event) {
-    event.preventDefault();
-    const query = new FormData(event.currentTarget).get('q').trim();
-    navigate({ pathname: '/search', search: query ? new URLSearchParams({ q: query }).toString() : '' });
-  }
-
-  return <form className="side-search" role="search" onSubmit={submit}>
-    <SearchField name="q" submit />
-  </form>;
-}
 
 export function ShellScreen({ screen, content, alternate }) {
   const { t } = useTranslation();
@@ -69,31 +54,21 @@ export function ShellScreen({ screen, content, alternate }) {
     navigate('/login', { replace: true, state: { returnTo: pathname + query + hash } });
   }
 
-  return <div className={`shell ${screen.public ? 'shell--public' : 'shell--signed-in'}`}>
-    <a className="shell__skip button button--primary" href="#screen-content"
-      onClick={(event) => {
-        event.preventDefault();
-        document.getElementById('screen-content').focus();
-      }}>{t('shell.skip')}</a>
-    <main className="shell__main" id="screen-content" data-screen-id={screen.id}
-      data-screen-state={state} tabIndex={-1}>
-      {!showingHome && (screen.id === 'S-01' && state === 'default'
-        ? <h1 className="sr-only">{title}</h1>
-        : <TopBar title={title} parent={parent} />)}
-      <div className={`screen-state-content ${reveal ? 'screen-state-content--enter' : ''}`}>
-        {reveal && <div className="screen-state-content__old" aria-hidden="true">
-          <Skeleton label={screenLoadingLabel(screen, title, t)} />
-        </div>}
-        {state === 'loading' && !alternate && screen.id === 'S-06' && code === 'CS3001' &&
-          <span className="type-hero headroom-transition headroom-transition-anchor" aria-hidden="true" />}
-        <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
-          retry={retry} openSaved={() => changeState('offline')} signInAgain={signInAgain} hasRecords={hasRecords}>
-          <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} key={screen.id === 'search' ? searchParams.get('q') : undefined} />
-        </ScreenFeedback>
-      </div>
-      {screen.id === 'S-19' && <DemoControls />}
-    </main>
-    {!screen.public && <BottomNav active={screen.tab} section={screen.section} currentPath={pathname}
-      search={<InlineSearch />} />}
+  return <div className="shell__screen" data-screen-id={screen.id} data-screen-state={state}>
+    {!showingHome && (screen.id === 'S-01' && state === 'default'
+      ? <h1 className="sr-only">{title}</h1>
+      : <TopBar title={title} parent={parent} />)}
+    <div className={`screen-state-content ${reveal ? 'screen-state-content--enter' : ''}`}>
+      {reveal && <div className="screen-state-content__old" aria-hidden="true">
+        <Skeleton label={screenLoadingLabel(screen, title, t)} />
+      </div>}
+      {state === 'loading' && !alternate && screen.id === 'S-06' && code === 'CS3001' &&
+        <span className="type-hero headroom-transition headroom-transition-anchor" aria-hidden="true" />}
+      <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
+        retry={retry} openSaved={() => changeState('offline')} signInAgain={signInAgain} hasRecords={hasRecords}>
+        <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} key={screen.id === 'search' ? searchParams.get('q') : undefined} />
+      </ScreenFeedback>
+    </div>
+    {screen.id === 'S-19' && <DemoControls />}
   </div>;
 }

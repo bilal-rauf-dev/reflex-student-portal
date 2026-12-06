@@ -20,7 +20,6 @@ export const sectionNavigation = [
   { id: 'settings', to: '/settings/display', label: 'nav.settings', icon: CircleHelp },
 ];
 
-const previousRails = new Map();
 const desktopQuery = '(min-width: 1024px)';
 function subscribeDesktop(listener) {
   const query = window.matchMedia(desktopQuery);
@@ -42,8 +41,6 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
     const marker = rail.current;
     const shell = !preview && nav.current.closest('.shell');
     const links = [...items.querySelectorAll('[data-nav-id]')];
-    const railKey = `${dir}-${sidebar}`;
-    let firstMeasurement = true;
     function placeRail() {
       if (shell && !sidebar) shell.style.setProperty('--nav-reserve', `${nav.current.offsetHeight}px`);
       const activeId = sidebar ? section ?? active : active;
@@ -56,13 +53,7 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
         inlineSize: sidebar ? 'var(--rail-size)' : `${selected.offsetWidth}px`,
         blockSize: sidebar ? `${selected.offsetHeight}px` : 'var(--rail-size)',
       });
-      if (firstMeasurement && !preview && previousRails.has(railKey)) {
-        marker.style.transform = previousRails.get(railKey);
-        marker.getBoundingClientRect();
-      }
       marker.style.transform = transform;
-      if (!preview) previousRails.set(railKey, transform);
-      firstMeasurement = false;
     }
     placeRail();
     const observer = new ResizeObserver(placeRail);

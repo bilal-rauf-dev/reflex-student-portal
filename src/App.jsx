@@ -7,6 +7,7 @@ import { useTranslation } from './hooks/useTranslation.js';
 import { DesignSystem } from './modules/design-system/DesignSystem.jsx';
 import { critiqueRoutes } from './modules/shell/Alternatives.jsx';
 import { GlobalSearch } from './modules/shell/GlobalSearch.jsx';
+import { AppShell } from './modules/shell/AppShell.jsx';
 import { ShellScreen } from './modules/shell/ShellScreen.jsx';
 import { screenById, screens } from './modules/shell/screens.js';
 import './styles/shell.css';
@@ -43,19 +44,32 @@ export function App() {
   );
 }
 
+function screenRoute(screen, options) {
+  return {
+    path: screen.path,
+    handle: { screen },
+    element: <ShellScreen screen={screen} {...options} />,
+  };
+}
+
+const globalSearchScreen = { id: 'search', path: '/search', title: 'search.title', parent: 'S-04', tab: 'search' };
+
 export const router = createHashRouter([{
   element: <App />,
   children: [
     { path: '/design-system', element: <DesignSystem /> },
-    { path: '/search', element: <ShellScreen screen={{ id: 'search', title: 'search.title', parent: 'S-04', tab: 'search' }} content={GlobalSearch} /> },
-    ...screens.map((screen) => ({
-      path: screen.path, element: <ShellScreen key={screen.id} screen={screen} />,
-    })),
-    ...critiqueRoutes.map(({ id, href, title, demoCode, component }) => ({
-      path: href,
-      element: <ShellScreen key={href} screen={{ ...(screenById[id] ?? { id, parent: 'S-04' }), title, demoCode }}
-        content={component} alternate />,
-    })),
+    { element: <AppShell publicScreen />, children: screens.filter((screen) => screen.public).map((screen) => screenRoute(screen)) },
+    {
+      element: <AppShell />,
+      children: [
+        screenRoute(globalSearchScreen, { content: GlobalSearch }),
+        ...screens.filter((screen) => !screen.public).map((screen) => screenRoute(screen)),
+        ...critiqueRoutes.map(({ id, href, title, demoCode, component }) => screenRoute(
+          { ...(screenById[id] ?? { id, parent: 'S-04' }), path: href, title, demoCode },
+          { content: component, alternate: true },
+        )),
+      ],
+    },
     { path: '*', element: <Navigate to="/" replace /> },
   ],
 }], { future: { v7_relativeSplatPath: true, v7_fetcherPersist: true, v7_normalizeFormMethod: true,

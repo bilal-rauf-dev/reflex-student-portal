@@ -121,6 +121,10 @@ locales. **No all-caps eyebrows.**
 
 ## 6. Navigation shell (ADR 0005 kept; TidyLine material applied)
 
+The signed-in layout stays mounted across routes. It keeps the sidebar's scroll position and search
+text while the screen content changes. Splash, onboarding, sign-in and the design-system gallery
+have separate layouts.
+
 - **Phone: four-item bottom bar** (Home, Search, Alerts, Profile) on `--surface-dark`. Inactive is
   `--text-on-dark-2`; active is white with a **3 px `--accent-on-dark` rail** across the top of the item.
   The rail **travels** between items (one shared element). Each item is ≥ 48 px tall, icon plus label.
@@ -176,7 +180,7 @@ Animate only `opacity` and `transform` (plus `filter` on route change) so phones
 
 | Moment | Motion |
 |---|---|
-| **Route change (flow between pages)** | Forward (deeper): new screen fades in from `opacity 0, translateX(16px), blur(4px)` over `--dur-move`; Back: the same from `-16px`. Home ↔ tab changes: fade only. Use the View Transitions API when available (`document.startViewTransition`), with a CSS keyframe fallback keyed on the location |
+| **Route change (flow between pages)** | Forward (deeper): new screen fades in from `opacity 0, translateX(16px), blur(4px)` over `--dur-move`; Back: the same from `-16px`. Home ↔ tab changes: fade only. Use the View Transitions API for the screen area only (`view-transition-name: screen`), with a CSS keyframe fallback on the keyed content frame. Root, header and nav snapshots have no route animation |
 | **Shared element** | The hero number on the Needs-attention card morphs into the hero number on S-06 (`view-transition-name: headroom`), so the tap visibly "opens" the answer |
 | Bottom-nav rail / sidebar rail | Travels between items, `--dur-move` |
 | Bottom sheet / side panel | Slides up (phone) or in from the right (desktop) over `--dur-move`, scrim fades `--dur-fast`; reverses on close |

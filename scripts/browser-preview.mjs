@@ -35,5 +35,5 @@ export function collectBrowserErrors(page, failures) {
 }
 
 export async function screenReady(page, id, state = 'default') {
-  await page.locator(`main[data-screen-id="${id}"][data-screen-state="${state}"]`).waitFor();
+  await page.locator(`main [data-screen-id="${id}"][data-screen-state="${state}"]`).waitFor();
 }
