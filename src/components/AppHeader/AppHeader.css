@@ -31,6 +31,8 @@
 }
 
 @media (min-width: 1024px) {
+  .app-header:not(.app-header--search-active) { display: none; }
+
   .app-header, .app-header:dir(rtl) {
     justify-content: end;
     padding-inline: var(--space-24);

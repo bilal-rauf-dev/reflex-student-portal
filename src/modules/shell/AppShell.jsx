@@ -13,6 +13,7 @@ export function AppShell({ publicScreen = false }) {
   const searchParams = new URLSearchParams(search);
   const urlQuery = pathname === '/search' ? searchParams.get('q') : null;
   const [query, setQuery] = useState(urlQuery ?? '');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   useLayoutEffect(() => {
     if (urlQuery !== null) setQuery(urlQuery);
@@ -28,7 +29,7 @@ export function AppShell({ publicScreen = false }) {
     navigate({ pathname: '/search', search: nextParams.toString() });
   }
 
-  return <div className={`shell ${publicScreen ? 'shell--public' : 'shell--signed-in'}`}>
+  return <div className={`shell ${publicScreen ? 'shell--public' : `shell--signed-in ${sidebarCollapsed ? 'shell--nav-collapsed' : ''}`}`}>
     <a className="shell__skip button button--primary" href="#screen-content"
       onClick={(event) => {
         event.preventDefault();
@@ -37,11 +38,12 @@ export function AppShell({ publicScreen = false }) {
         main.focus({ preventScroll: true });
       }}>{t('shell.skip')}</a>
     <div className="shell__column">
-      {!publicScreen && <AppHeader query={query} onChange={setQuery} onSubmit={submitSearch} />}
+      {!publicScreen && <AppHeader query={query} onChange={setQuery} onSubmit={submitSearch} searchActive={pathname === '/search'} />}
       <main className="shell__main" id="screen-content" tabIndex={-1}>
         <Outlet key={pathname} context={query} />
       </main>
     </div>
-    {!publicScreen && <BottomNav active={screen.tab} section={screen.section} currentPath={pathname} />}
+    {!publicScreen && <BottomNav active={screen.tab} section={screen.section} currentPath={pathname}
+      collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed((value) => !value)} />}
   </div>;
 }

@@ -107,6 +107,8 @@ await withPreview(async (browser, base) => {
   await screenReady(reopened, 'S-06', 'offline');
   await reopened.locator('.offline-banner').waitFor();
   assert.equal(await reopened.locator('.type-hero').innerText(), '2');
+  await reopened.locator('.app-nav [data-nav-id="search"]').click();
+  await screenReady(reopened, 'search', 'offline');
   await reopened.locator('#app-search').fill('Computer Networks');
   await reopened.locator('#app-search').press('Enter');
   await screenReady(reopened, 'search', 'offline');

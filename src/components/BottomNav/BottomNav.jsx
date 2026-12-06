@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
-import { Bell, CalendarDays, ChartNoAxesColumn, CircleHelp, House, Inbox, ReceiptText, Search, UserRound } from 'lucide-react';
+import { Bell, CalendarDays, ChartNoAxesColumn, ChevronLeft, ChevronRight, CircleHelp, House, Inbox, ReceiptText, Search, UserRound } from 'lucide-react';
 import { MotionLink as Link } from '../Motion/MotionLink.jsx';
 import { Brand } from '../Brand/Brand.jsx';
 import { useTranslation } from '../../hooks/useTranslation.js';
@@ -28,10 +28,13 @@ function subscribeDesktop(listener) {
 }
 const isDesktop = () => window.matchMedia(desktopQuery).matches;
 
-export function BottomNav({ active = 'home', section, currentPath, preview }) {
+export function BottomNav({ active = 'home', section, currentPath, preview, collapsed = false, onToggleCollapse }) {
   const { t, dir } = useTranslation();
   const desktop = useSyncExternalStore(subscribeDesktop, isDesktop);
   const sidebar = preview ? preview === 'sidebar' : desktop;
+  const CollapseIcon = collapsed
+    ? (dir === 'rtl' ? ChevronLeft : ChevronRight)
+    : (dir === 'rtl' ? ChevronRight : ChevronLeft);
   const list = useRef(null);
   const nav = useRef(null);
   const rail = useRef(null);
@@ -70,17 +73,26 @@ export function BottomNav({ active = 'home', section, currentPath, preview }) {
     const current = isSection ? sidebar && id === section : id === active && !(sidebar && section);
     return <Link to={to} state={id === 'search' && !preview ? { focusSearch: true } : undefined} className={`nav__link ${current ? 'nav__link--active' : ''}`}
       key={id} data-nav-id={id}
+      aria-label={t(label)} title={collapsed && sidebar ? t(label) : undefined}
       aria-current={current ? (to === currentPath ? 'page' : 'location') : undefined}>
       <Icon size={24} strokeWidth={current ? 2.5 : 2} aria-hidden="true" /><span>{t(label)}</span>
     </Link>;
   }
 
-  return <nav ref={nav} className={`app-nav ${preview ? `app-nav--sample app-nav--${preview}` : ''}`}
+  return <nav ref={nav} className={`app-nav ${sidebar && collapsed && !preview ? 'app-nav--collapsed' : ''} ${preview ? `app-nav--sample app-nav--${preview}` : ''}`}
     aria-label={t('component.nav.label')}>
     <div className="nav__brand">
-      <Brand />
+      <div className="nav__brand-row">
+        <Brand />
+        {!preview && <button type="button" className="nav__collapse" onClick={onToggleCollapse}
+          aria-label={t(collapsed ? 'component.nav.expand' : 'component.nav.collapse')}
+          title={t(collapsed ? 'component.nav.expand' : 'component.nav.collapse')} aria-expanded={!collapsed}
+          aria-controls="main-navigation-items">
+          <CollapseIcon size={20} aria-hidden="true" />
+        </button>}
+      </div>
     </div>
-    <div className="nav__list">
+    <div className="nav__list" id="main-navigation-items">
       <div className="nav__items" ref={list}>
         <span className="nav__rail" ref={rail} aria-hidden="true" />
         <div className="nav__primary">{primaryNavigation.map((item) => renderLink(item, false))}</div>

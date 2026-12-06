@@ -5,7 +5,7 @@ import './AppHeader.css';
 
 export const appSearchId = 'app-search';
 
-export function AppHeader({ query, onChange, onSubmit }) {
+export function AppHeader({ query, onChange, onSubmit, searchActive = false }) {
   const header = useRef(null);
 
   useLayoutEffect(() => {
@@ -21,7 +21,7 @@ export function AppHeader({ query, onChange, onSubmit }) {
     };
   }, []);
 
-  return <header className="app-header" ref={header}>
+  return <header className={`app-header ${searchActive ? 'app-header--search-active' : ''}`} ref={header}>
     <Brand className="app-header__brand" />
     <form className="app-header__search" role="search" onSubmit={onSubmit}>
       <SearchField id={appSearchId} name="q" value={query} onChange={onChange} submit />
