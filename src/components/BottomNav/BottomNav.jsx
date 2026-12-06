@@ -71,7 +71,7 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
     return <Link to={to} className={`nav__link ${current ? 'nav__link--active' : ''}`}
       key={id} data-nav-id={id}
       aria-current={current ? (to === currentPath ? 'page' : 'location') : undefined}>
-      <Icon size={24} aria-hidden="true" /><span>{t(label)}</span>
+      <Icon size={24} strokeWidth={current ? 2.5 : 2} aria-hidden="true" /><span>{t(label)}</span>
     </Link>;
   }
 

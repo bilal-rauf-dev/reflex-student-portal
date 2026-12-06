@@ -240,6 +240,7 @@
   "design.colour.surface-dark": "Anchor card, navigation and toast",
   "design.colour.accent": "Primary action, selection and focus",
   "design.colour.accent-on-dark": "Active rail on a dark surface",
+  "design.colour.nav-active-fill": "Selected navigation tile: white text, cyan rail, and dark surround",
   "design.colour.ink": "Main text, numbers and chart fill",
   "design.colour.text-2": "Supporting text and outlines",
   "design.colour.text-on-dark": "Active labels on dark surfaces",
