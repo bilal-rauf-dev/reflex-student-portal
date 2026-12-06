@@ -9,6 +9,7 @@ function keepFocusInside(event) {
     'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]',
   )].filter((control) => control.tabIndex >= 0 && control.getClientRects().length > 0);
   const first = controls[0];
+  if (!first) return;
   const last = controls.at(-1);
   if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
@@ -20,7 +21,7 @@ function keepFocusInside(event) {
 }
 
 export function Dialog({
-  open, title, children, onClose, onConfirm, confirmLabel, variant = 'confirm', preview = false,
+  open, title, children, onClose, onConfirm, confirmLabel, cancelLabel, variant = 'confirm', preview = false,
 }) {
   const dialog = useRef(null);
   const id = useId();
@@ -39,17 +40,17 @@ export function Dialog({
   }, [open, preview]);
 
   return (
-    <dialog ref={dialog} className={`dialog ${preview ? 'dialog--preview' : ''}`}
+    <dialog ref={dialog} className={`dialog ${preview ? 'dialog--preview' : ''} ${variant === 'sheet' ? 'dialog--sheet' : ''}`}
       open={preview && open ? true : undefined} aria-labelledby={id}
       onKeyDown={preview ? undefined : keepFocusInside}
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
       <h2 id={id}>{title}</h2>
       <div className="dialog__body">{children}</div>
       <div className="dialog__actions">
-        <Button variant="secondary" data-dialog-cancel onClick={onClose}>{t('common.cancel')}</Button>
-        <Button variant={variant === 'destructive' ? 'danger' : 'primary'} onClick={onConfirm}>
+        <Button variant="secondary" data-dialog-cancel onClick={onClose}>{cancelLabel ?? t(onConfirm ? 'common.cancel' : 'common.close')}</Button>
+        {onConfirm && <Button variant={variant === 'destructive' ? 'danger' : 'primary'} onClick={onConfirm}>
           {confirmLabel ?? t('common.confirm')}
-        </Button>
+        </Button>}
       </div>
     </dialog>
   );

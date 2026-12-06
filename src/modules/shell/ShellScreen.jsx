@@ -11,7 +11,7 @@ import { useTranslation } from '../../hooks/useTranslation.js';
 import { hasScreenRecords } from '../../lib/screenRecords.js';
 import { DemoControls } from './DemoControls.jsx';
 import { ScreenFeedback } from './ScreenFeedback.jsx';
-import { Home } from './Home.jsx';
+import { implemented } from './ScreenContent.jsx';
 import { LanguageControl } from './LanguageControl.jsx';
 import { screenById } from './screens.js';
 
@@ -61,6 +61,7 @@ export function ShellScreen({ screen }) {
   const hasRecords = hasScreenRecords(screen.id, data, params);
   const state = useScreenState({ hasRecords, loadVersion });
   const title = course?.title ?? t(screen.title);
+  const Content = implemented[screen.id];
   const isHome = screen.id === 'S-04';
   const showingHome = state === 'default' || (state === 'offline' && hasRecords);
 
@@ -80,10 +81,10 @@ export function ShellScreen({ screen }) {
       }}>{t('shell.skip')}</a>
     <main className="shell__main" id="screen-content" data-screen-id={screen.id} data-screen-state={state} tabIndex={-1}>
       {!(isHome && showingHome) && <TopBar title={title} parent={parent} />}
-      {screen.public && <LanguageControl />}
+      {screen.public && !Content && <LanguageControl />}
       <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
         retry={retry} hasRecords={hasRecords}>
-        {isHome ? <Home offline={state === 'offline'} /> : <section className="shell__card">
+        {Content ? <Content state={state} offline={state === 'offline'} retry={retry} {...params} /> : <section className="shell__card">
           <p>{t('shell.placeholder')}</p>
           {screen.id === 'S-12' && <Input underline type="search" label={t('search.title')} key={query}
             defaultValue={query} />}

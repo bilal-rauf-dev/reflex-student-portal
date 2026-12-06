@@ -2,7 +2,7 @@ import { createContext, createElement, useContext, useEffect, useMemo, useState 
 import { useLocation } from 'react-router-dom';
 import { useOnline } from './useOnline.js';
 
-const states = new Set(['default', 'loading', 'empty', 'error', 'offline', 'success', 'disabled']);
+const states = new Set(['default', 'loading', 'empty', 'error', 'offline', 'success', 'disabled', 'permission-denied']);
 const defaultFlags = { offline: false, serverError: false };
 const DemoContext = createContext({ ...defaultFlags, setFlags: () => {} });
 

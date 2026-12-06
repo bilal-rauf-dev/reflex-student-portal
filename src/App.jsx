@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { createHashRouter, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { DemoProvider } from './hooks/useScreenState.js';
 import { useTranslation } from './hooks/useTranslation.js';
 import { DesignSystem } from './modules/design-system/DesignSystem.jsx';
 import { ShellScreen } from './modules/shell/ShellScreen.jsx';
 import { screens } from './modules/shell/screens.js';
 import './styles/shell.css';
+import './styles/screens.css';
 
 export function App() {
   const { locale, dir } = useTranslation();
@@ -26,14 +27,18 @@ export function App() {
   }, [pathname]);
 
   return (
-    <DemoProvider>
-      <Routes>
-        <Route path="/design-system" element={<DesignSystem />} />
-        {screens.map((screen) => (
-          <Route key={screen.id} path={screen.path} element={<ShellScreen key={screen.id} screen={screen} />} />
-        ))}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </DemoProvider>
+    <DemoProvider><Outlet /></DemoProvider>
   );
 }
+
+export const router = createHashRouter([{
+  element: <App />,
+  children: [
+    { path: '/design-system', element: <DesignSystem /> },
+    ...screens.map((screen) => ({
+      path: screen.path, element: <ShellScreen key={screen.id} screen={screen} />,
+    })),
+    { path: '*', element: <Navigate to="/" replace /> },
+  ],
+}], { future: { v7_relativeSplatPath: true, v7_fetcherPersist: true, v7_normalizeFormMethod: true,
+  v7_partialHydration: true, v7_skipActionErrorRevalidation: true } });
