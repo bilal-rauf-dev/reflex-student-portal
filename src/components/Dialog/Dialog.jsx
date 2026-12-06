@@ -32,7 +32,7 @@ export function Dialog({
     const element = dialog.current;
     const previous = document.activeElement;
     element.showModal();
-    element.querySelector('[data-dialog-cancel]').focus();
+    element.querySelector('[data-dialog-initial], [data-dialog-cancel]')?.focus();
     return () => {
       element.close();
       previous?.focus();

@@ -40,7 +40,7 @@
 .screen-pin {
   position: sticky;
   z-index: 1;
-  inset-block-end: var(--nav-height);
+  inset-block-end: var(--nav-reserve, var(--nav-height));
   display: flex;
   gap: var(--space-8);
   flex-wrap: wrap;
@@ -69,3 +69,10 @@
   .attendance-term { display: block; }
   .screen-pin { inset-block-end: 0; }
 }
+
+.welcome-splash { justify-items: center; padding-block: var(--space-48); }
+.welcome-splash img { inline-size: min(100%, 18rem); block-size: auto; }
+.screen-app-error { align-content: center; min-block-size: min(50dvb, 30rem); }
+.payment-steps { padding-inline-start: var(--space-24); }
+.payment-steps li + li { margin-block-start: var(--space-8); }
+.field input[type="file"] { inline-size: 100%; }

@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { Button } from '../../components/Button/Button.jsx';
 import { Toast } from '../../components/Toast/Toast.jsx';
 import { Toggle } from '../../components/Toggle/Toggle.jsx';
+import { AT_RISK_HEADROOM } from '../../lib/constants.js';
 import { usePreferences } from '../../hooks/usePreferences.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 
@@ -38,7 +39,7 @@ export function AlertsSettings({ state }) {
           <Toggle label={t(category === 'attendance-threshold' ? 'notifications.attendanceRisk' : `notifications.category.${category}`)}
             checked={Boolean(values[category])}
             onChange={(checked) => setValues((current) => ({ ...current, [category]: checked }))} />
-          <p className="type-caption">{t(`notifications.row.${category}`, { threshold: 2, days: preferences.feeNoticeDays })}</p>
+          <p className="type-caption">{t(`notifications.row.${category}`, { threshold: AT_RISK_HEADROOM, days: preferences.feeNoticeDays })}</p>
         </div>
       ))}
     </section>

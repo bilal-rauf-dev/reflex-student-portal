@@ -1,5 +1,6 @@
 import { Check, CircleAlert } from 'lucide-react';
 import { Button } from '../../components/Button/Button.jsx';
+import { Dialog } from '../../components/Dialog/Dialog.jsx';
 import { EmptyState } from '../../components/EmptyState/EmptyState.jsx';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner.jsx';
 import { Skeleton } from '../../components/Skeleton/Skeleton.jsx';
@@ -13,7 +14,7 @@ const sources = {
 };
 const specialty = { 'S-06': 'attendance', 'S-08': 'marks' };
 
-export function ScreenFeedback({ screen, state, title, parent, retry, hasRecords, children }) {
+export function ScreenFeedback({ screen, state, title, parent, retry, openSaved, signInAgain, hasRecords, children }) {
   const { t } = useTranslation();
   const source = t(`shell.source.${sources[screen.id] ?? 'reflex'}`);
   const back = { to: parent?.to ?? '/', label: parent
@@ -22,12 +23,27 @@ export function ScreenFeedback({ screen, state, title, parent, retry, hasRecords
   const loadingKey = screen.id === 'S-11' ? 'registration.loading' : area ? `${area}.screen.loading` : null;
 
   switch (state) {
+    case 'server-error':
+      return <section className="screen-card screen-app-error" role="alert">
+        <CircleAlert size={24} aria-hidden="true" />
+        <h2>{t('shell.state.errorTitle')}</h2>
+        <p>{t('shell.state.serverError')}</p>
+        <div className="screen-inline">
+          <Button onClick={retry}>{t('common.retry')}</Button>
+          <Button variant="secondary" onClick={openSaved}>{t('shell.state.openSaved')}</Button>
+        </div>
+      </section>;
+    case 'session-expired':
+      return <Dialog open title={t('shell.state.expiredTitle')} cancelLabel={t('shell.login')} onClose={signInAgain}>
+        <p>{t('shell.state.expired')}</p>
+      </Dialog>;
     case 'loading':
       return <Skeleton label={loadingKey ? t(loadingKey) : t('shell.state.loading', { title })}>
         {t('shell.state.loadingDetail', { source })}
       </Skeleton>;
     case 'empty':
-      if (screen.id === 'S-11') return children;
+      if (['S-11', 'S-17'].includes(screen.id)) return children;
+      if (screen.id === 'S-15') return <EmptyState title={t('requests.empty')} action={back}>{t('requests.emptyDetail')}</EmptyState>;
       if (area) return <>
         <EmptyState title={t(`${area}.screen.emptyTitle`)} action={back}>{t(`${area}.screen.emptyDetail`)}</EmptyState>
         {area === 'marks' && <Button variant="secondary" to="/settings/notifications">{t('marks.screen.alert')}</Button>}

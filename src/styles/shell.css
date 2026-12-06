@@ -3,7 +3,7 @@
 }
 
 .shell--signed-in {
-  padding-block-end: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  padding-block-end: var(--nav-reserve, calc(var(--nav-height) + env(safe-area-inset-bottom)));
 }
 .shell--signed-in:lang(ur) { --nav-height: 80px; }
 

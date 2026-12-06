@@ -13,7 +13,7 @@ import { LanguageControl } from './LanguageControl.jsx';
 export function Login({ state }) {
   const { t } = useTranslation();
   const { student } = useData();
-  const { update } = usePreferences();
+  const { preferences, update } = usePreferences();
   const location = useLocation();
   const navigate = useNavigate();
   const [roll, setRoll] = useState('');
@@ -28,6 +28,11 @@ export function Login({ state }) {
   const offline = state === 'offline';
   const disabled = offline || state === 'disabled' || !valid.roll || !valid.password || !attempts;
   const wrongPassword = failures > 0 && attempts > 0;
+
+  useEffect(() => {
+    if (preferences.rememberedDemo && state === 'default' && !location.state?.returnTo
+        && !new URLSearchParams(location.search).has('state')) navigate('/', { replace: true });
+  }, [preferences.rememberedDemo, state, navigate, location.state, location.search]);
 
   useEffect(() => {
     if (!busy || offline) return;

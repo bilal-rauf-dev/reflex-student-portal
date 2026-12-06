@@ -27,18 +27,21 @@ function subscribeDesktop(listener) {
 }
 const isDesktop = () => window.matchMedia(desktopQuery).matches;
 
-export function BottomNav({ active = 'home', section, currentPath, search, preview }) {
+export function BottomNav({ active = 'home', section, currentPath, search, onSearch, preview }) {
   const { t, dir } = useTranslation();
   const desktop = useSyncExternalStore(subscribeDesktop, isDesktop);
   const sidebar = preview ? preview === 'sidebar' : desktop;
   const list = useRef(null);
+  const nav = useRef(null);
   const rail = useRef(null);
 
   useLayoutEffect(() => {
     const items = list.current;
     const marker = rail.current;
+    const shell = !preview && nav.current.closest('.shell');
     const links = [...items.querySelectorAll('[data-nav-id]')];
     function placeRail() {
+      if (shell && !sidebar) shell.style.setProperty('--nav-reserve', `${nav.current.offsetHeight}px`);
       const activeId = sidebar ? section ?? active : active;
       const selected = links.find((link) => link.dataset.navId === activeId);
       if (!selected) return;
@@ -54,19 +57,24 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
     placeRail();
     const observer = new ResizeObserver(placeRail);
     observer.observe(items);
+    if (shell && !sidebar) observer.observe(nav.current);
     links.forEach((link) => observer.observe(link));
-    return () => observer.disconnect();
-  }, [active, section, dir, sidebar]);
+    return () => {
+      observer.disconnect();
+      if (shell) shell.style.removeProperty('--nav-reserve');
+    };
+  }, [active, section, dir, sidebar, preview]);
 
   function renderLink({ id, to, label, icon: Icon }, isSection) {
     const current = isSection ? sidebar && id === section : id === active && !(sidebar && section);
     return <Link to={to} className={`nav__link ${current ? 'nav__link--active' : ''}`}
-      key={id} data-nav-id={id} aria-current={current ? (to === currentPath ? 'page' : 'location') : undefined}>
+      key={id} data-nav-id={id}
+      onClick={id === 'search' && onSearch ? (event) => { event.preventDefault(); onSearch(); } : undefined} aria-current={current ? (to === currentPath ? 'page' : 'location') : undefined}>
       <Icon size={24} aria-hidden="true" /><span>{t(label)}</span>
     </Link>;
   }
 
-  return <nav className={`app-nav ${preview ? `app-nav--sample app-nav--${preview}` : ''}`}
+  return <nav ref={nav} className={`app-nav ${preview ? `app-nav--sample app-nav--${preview}` : ''}`}
     aria-label={t('component.nav.label')}>
     <div className="nav__brand">
       <strong className="type-h1">{t('common.appName')}</strong>
