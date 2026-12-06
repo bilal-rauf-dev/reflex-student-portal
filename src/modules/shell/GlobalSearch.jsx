@@ -1,8 +1,6 @@
-import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
 import { MotionLink as Link } from '../../components/Motion/MotionLink.jsx';
 import { EmptyState } from '../../components/EmptyState/EmptyState.jsx';
-import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { SyncLabel } from '../../components/SyncLabel/SyncLabel.jsx';
 import { useData } from '../../hooks/DataProvider.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
@@ -13,8 +11,7 @@ import { glossary } from './Glossary.jsx';
 export function GlobalSearch({ offline }) {
   const { t } = useTranslation();
   const { courses, challans, requests } = useData();
-  const [searchParams] = useSearchParams();
-  const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
+  const query = useOutletContext();
   const groups = [
     ['search.group.courses', courses.map(({ code, title }) => ({
       id: code, title, to: `/attendance/${code}`, terms: [code, title],
@@ -34,7 +31,6 @@ export function GlobalSearch({ offline }) {
   ].map(([label, rows]) => [label, findMatches(rows, query)]);
 
   return <div className="screen-stack">
-      <SearchField value={query} onChange={setQuery} />
       {offline && <><p>{t('search.offline')}</p><SyncLabel /></>}
       {query.trim() && !groups.some(([, rows]) => rows.length)
         ? <EmptyState title={t('search.empty')}>{t('search.noResultsAction')}</EmptyState>

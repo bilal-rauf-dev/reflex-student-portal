@@ -81,7 +81,7 @@ await withPreview(async (browser, base) => {
 
     await open('/search');
     await screenReady(page, 'search');
-    const query = named(page.getByRole('main'), 'searchbox', 'Search courses, fees, terms');
+    const query = named(page.getByRole('banner'), 'searchbox', 'Search courses, fees, terms');
     await query.fill('Computer Networks');
     await named(page, 'link', 'Computer Networks').waitFor();
     await named(page, 'button', 'Clear search').click();

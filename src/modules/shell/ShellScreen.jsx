@@ -66,7 +66,7 @@ export function ShellScreen({ screen, content, alternate }) {
         <span className="type-hero headroom-transition headroom-transition-anchor" aria-hidden="true" />}
       <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
         retry={retry} openSaved={() => changeState('offline')} signInAgain={signInAgain} hasRecords={hasRecords}>
-        <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} key={screen.id === 'search' ? searchParams.get('q') : undefined} />
+        <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} />
       </ScreenFeedback>
     </div>
     {screen.id === 'S-19' && <DemoControls />}

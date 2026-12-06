@@ -1,38 +1,47 @@
+import { useLayoutEffect, useState } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router-dom';
+import { AppHeader } from '../../components/AppHeader/AppHeader.jsx';
 import { BottomNav } from '../../components/BottomNav/BottomNav.jsx';
-import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { useMotionNavigate } from '../../components/Motion/MotionLink.jsx';
 import { useTranslation } from '../../hooks/useTranslation.js';
 
-function InlineSearch() {
-  const navigate = useMotionNavigate();
-
-  function submit(event) {
-    event.preventDefault();
-    const query = new FormData(event.currentTarget).get('q').trim();
-    navigate({ pathname: '/search', search: query ? new URLSearchParams({ q: query }).toString() : '' });
-  }
-
-  return <form role="search" onSubmit={submit}>
-    <SearchField name="q" submit />
-  </form>;
-}
-
 export function AppShell({ publicScreen = false }) {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { screen } = useMatches().at(-1).handle;
+  const navigate = useMotionNavigate();
+  const searchParams = new URLSearchParams(search);
+  const urlQuery = pathname === '/search' ? searchParams.get('q') : null;
+  const [query, setQuery] = useState(urlQuery ?? '');
+
+  useLayoutEffect(() => {
+    if (urlQuery !== null) setQuery(urlQuery);
+  }, [urlQuery]);
+
+  function submitSearch(event) {
+    event.preventDefault();
+    const nextQuery = query.trim();
+    const nextParams = pathname === '/search' ? searchParams : new URLSearchParams();
+    if (nextQuery) nextParams.set('q', nextQuery);
+    else nextParams.delete('q');
+    setQuery(nextQuery);
+    navigate({ pathname: '/search', search: nextParams.toString() });
+  }
 
   return <div className={`shell ${publicScreen ? 'shell--public' : 'shell--signed-in'}`}>
     <a className="shell__skip button button--primary" href="#screen-content"
       onClick={(event) => {
         event.preventDefault();
-        document.getElementById('screen-content').focus();
+        const main = document.getElementById('screen-content');
+        main.scrollIntoView({ block: 'start' });
+        main.focus({ preventScroll: true });
       }}>{t('shell.skip')}</a>
-    <main className="shell__main" id="screen-content" tabIndex={-1}>
-      <Outlet key={pathname} />
-    </main>
-    {!publicScreen && <BottomNav active={screen.tab} section={screen.section} currentPath={pathname}
-      search={<InlineSearch />} />}
+    <div className="shell__column">
+      {!publicScreen && <AppHeader query={query} onChange={setQuery} onSubmit={submitSearch} />}
+      <main className="shell__main" id="screen-content" tabIndex={-1}>
+        <Outlet key={pathname} context={query} />
+      </main>
+    </div>
+    {!publicScreen && <BottomNav active={screen.tab} section={screen.section} currentPath={pathname} />}
   </div>;
 }

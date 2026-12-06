@@ -7,6 +7,6 @@ export function Brand({ full = false, className = '' }) {
 
   return <div className={`brand ${className}`}>
     <span className="brand__tile"><img src={url} width="512" height="512" alt="ReFlex" /></span>
-    <span aria-hidden="true">ReFlex</span>
+    <span className="brand__word" aria-hidden="true">ReFlex</span>
   </div>;
 }

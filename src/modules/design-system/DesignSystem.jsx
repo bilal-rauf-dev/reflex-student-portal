@@ -258,8 +258,7 @@ export function DesignSystem() {
           <Sample key={id} label={t(label)}><BottomNav preview="mobile" active={id} currentPath={to} /></Sample>
         ))}
         <Sample label={t('design.variant.sidebar')}>
-          <BottomNav preview="sidebar" active="home" section="registration" currentPath="/registration"
-            search={<SearchField />} />
+          <BottomNav preview="sidebar" active="home" section="registration" currentPath="/registration" />
         </Sample>
       </Frame>
     </div>

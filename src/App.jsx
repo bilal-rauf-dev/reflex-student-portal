@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { createHashRouter, Navigate, Outlet, useLocation, useNavigationType, useViewTransitionState } from 'react-router-dom';
+import { appSearchId } from './components/AppHeader/AppHeader.jsx';
 import { DemoProvider } from './hooks/useScreenState.js';
 import { routeDirection } from './lib/motion.js';
 import { usePreferences } from './hooks/usePreferences.js';
@@ -17,7 +18,7 @@ import './styles/motion.css';
 export function App() {
   const { locale, dir } = useTranslation();
   const { preferences } = usePreferences();
-  const { pathname } = useLocation();
+  const { pathname, key, state } = useLocation();
   const navigationType = useNavigationType();
   const native = useViewTransitionState(pathname);
   const previousPath = useRef(pathname);
@@ -34,10 +35,16 @@ export function App() {
       html.dataset.routeMotion = routeDirection(previousPath.current, pathname, navigationType);
       html.dataset.routeEngine = native ? 'native' : 'css';
       window.scrollTo(0, 0);
-      document.getElementById('screen-content')?.focus({ preventScroll: true });
+      if (!state?.focusSearch) document.getElementById('screen-content')?.focus({ preventScroll: true });
       previousPath.current = pathname;
     }
-  }, [pathname, navigationType, native]);
+  }, [pathname, navigationType, native, state]);
+
+  useLayoutEffect(() => {
+    if (pathname === '/search' && state?.focusSearch) {
+      document.getElementById(appSearchId)?.focus({ preventScroll: true });
+    }
+  }, [key, pathname, state]);
 
   return (
     <DemoProvider><Outlet /></DemoProvider>

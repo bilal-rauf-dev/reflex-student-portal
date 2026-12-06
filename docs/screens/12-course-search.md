@@ -69,7 +69,7 @@ Example screen `/#/registration/search`. Append `?state=` and the state name for
 
 | Element | Type | What it does | Rules / validation | Feedback to user |
 | --- | --- | --- | --- | --- |
-| Search by course name or code | Boxed search field | Filters by title or code as you type | Case-insensitive. An empty query shows the catalog | A visible result count updates |
+| Search the course catalogue by name or code | Boxed search field | Filters by title or code as you type | Case-insensitive. An empty query shows the catalog | A visible result count updates |
 | All / Electives | Segmented buttons | Filters course type | All is the default | Results update |
 | Fits my timetable | Checkbox | Keeps courses with a fitting section | The fitting section is used when adding | Results and slot labels update |
 | Add / Added / Locked | Button | Adds the course and returns to the planner | Disabled for an already-added or ineligible course | Planner shows the change or the row gives its lock reason |
@@ -81,7 +81,7 @@ Example screen `/#/registration/search`. Append `?state=` and the state name for
 | Search | Navigation link | Opens /search with grouped global results | Separate from the registration catalog | Global search opens |
 | Alerts | Navigation link | Opens in-app alerts | On mobile bar and desktop sidebar | Active rail moves to Alerts |
 | Profile | Navigation link | Opens privacy and preferences | On mobile bar and desktop sidebar | Active rail moves to Profile |
-| Sidebar search field / Search button | Search form | Opens /search with the current query | Available at 1024 px and wider | Matching results render by group |
+| Header search field / Search button | Search form | Opens /search with the current query | Available on every signed-in screen | Matching results render by group |
 | My Progress / Registration / Fees / Requests & Alerts / Settings & Help | Desktop sidebar links | Open Degree progress, Planner, Finance, Requests or Display and Language | Available at 1024 px and wider | Active rail follows the selected section |
 | Try again | State action | Retries the current screen | Visible in the error state | Loading skeleton, then content or feedback |
 | Try again / Open saved copy | App-wide recovery buttons | Retry the current request or open its offline state | Visible when the server-error state is active | The route reloads or shows the offline banner |
