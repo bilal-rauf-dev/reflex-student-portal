@@ -157,7 +157,7 @@ Full reasoning, with the Nielsen, Norman and WCAG references behind each rule, i
 
 - **Phase 3** wireframes and the first clickable walkthrough are built in **Figma**.
 - **Phase 4** implements the prototype as a responsive single-page application in **React**, over a seeded JSON data set.
-- The loaded app can display seeded records offline, and the browser stores registration drafts and preferences locally.
+- The production app can reopen offline after the service worker installs. The browser stores registration drafts and preferences locally.
 - **No backend.** No university API, no real authentication, no payment processing. See [Scope](#-scope).
 
 ---

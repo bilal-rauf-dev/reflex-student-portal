@@ -43,7 +43,7 @@ Example screen `/#/marks`. Append `?state=` and the state name for the forced va
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Marks. They come from the course instructor.” |
 | Loading | 600 ms first-load skeleton or forced loading | “Loading Marks…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Marks from the course instructor. Try loading it again.” |
-| Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
+| Offline | Offline banner with records available after reopening a precached production build | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Marks is ready.” |
 | Disabled | Unavailable control and next step | “The action for Marks is unavailable. Wait for the record from the course instructor.” |
 

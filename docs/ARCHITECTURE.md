@@ -78,12 +78,12 @@ produces it.
 
 ## Offline strategy
 
-- The loaded app keeps the seeded attendance, marks and transcript records available when the connection drops. Offline data views show the seeded **sync age**.
+- The production service worker caches the app shell and bundled records on the first online visit. A controlled app can reopen offline with the seeded attendance, marks and transcript records. Offline data views show their **sync age**.
 - Time-sensitive records show their recorded dates or a message that the countdown is hidden.
 - The login form disables sign-in offline. Server recovery can open the loaded record in the offline state.
 - The registration planner queues a valid draft in local storage while offline.
 - Signing out clears local account activity and draft changes. Language, text size and onboarding choices stay available on the device.
-- Reopening an offline app is a future service-worker capability.
+- Each production build has its own precache. Activation removes older caches within the same app scope.
 
 ---
 

@@ -43,7 +43,7 @@ Example screen `/#/marks/CS2006`. Append `?state=` and the state name for the fo
 | Empty | Named empty state and a way forward | “No marks published yet” · “The target calculator opens once your instructor publishes the first assessment for this course.” |
 | Loading | 600 ms first-load skeleton or forced loading | “Loading marks…” |
 | Error | Try again and Saved marks | “Couldn't load marks” · “We couldn’t load Operating Systems from the course instructor. Try loading it again.” |
-| Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
+| Offline | Offline banner with records available after reopening a precached production build | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Operating Systems is ready.” |
 | Disabled | Unavailable control and next step | “The action for Operating Systems is unavailable. Wait for the record from the course instructor.” |
 

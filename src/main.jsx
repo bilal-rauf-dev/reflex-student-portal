@@ -6,6 +6,11 @@ import './styles/base.css';
 import { router } from './App.jsx';
 import { DataProvider } from './hooks/DataProvider.js';
 
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  const worker = new URL(import.meta.env.BASE_URL + 'sw.js', document.baseURI);
+  navigator.serviceWorker.register(worker, { updateViaCache: 'none' }).catch(() => {});
+}
+
 const seedFiles = import.meta.glob('./data/*.json', { eager: true, import: 'default' });
 const seed = Object.fromEntries(
   Object.entries(seedFiles).map(([path, records]) => [path.split('/').at(-1).replace('.json', ''), records]),

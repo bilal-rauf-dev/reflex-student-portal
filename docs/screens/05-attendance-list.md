@@ -43,7 +43,7 @@ Example screen `/#/attendance`. Append `?state=` and the state name for the forc
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Attendance. They come from the course instructor.” |
 | Loading | 600 ms first-load skeleton or forced loading | “Loading Attendance…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Attendance from the course instructor. Try loading it again.” |
-| Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
+| Offline | Offline banner with records available after reopening a precached production build | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Attendance is ready.” |
 | Disabled | Unavailable control and next step | “The action for Attendance is unavailable. Wait for the record from the course instructor.” |
 
