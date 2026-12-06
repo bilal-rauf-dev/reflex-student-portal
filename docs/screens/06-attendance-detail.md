@@ -23,7 +23,7 @@ The milestone has an 80% tick. The fraction is 29/36 with “12 classes still to
 
 | Arrives from | Primary action | Where it can go |
 | --- | --- | --- |
-| Home’s Check attendance action, an Attendance row, an in-app alert, or search. | Full log opens the lecture-level record. | Full log sheet, attendance-specific Alert settings, Attendance list, and the official portal. |
+| Home’s Check attendance action, an Attendance row, an in-app alert, or search. | Full log opens the lecture-level record. | Full log and Set alert overlays, All alert settings, Attendance list, and the official portal. |
 
 ## Layout
 
@@ -71,7 +71,10 @@ Example screen `/#/attendance/CS3001`. Append `?state=` and the state name for t
 | Held-class square | Icon button | Shows the date and topic in a toast | The accessible name gives the class number and presence state. Upcoming squares are static | Date and topic or Topic not recorded |
 | Full log | Pinned primary button | Opens the complete held-class sheet | Escape or Close dismisses it | All held dates, topics, and statuses appear |
 | Close | Sheet button | Dismisses the full log | Restores focus to Full log | Previous view resumes |
-| Set alert | Pinned secondary link | Opens /settings/notifications#attendance-at-risk | Anchors to the attendance row | The row is highlighted and its switch receives focus |
+| Set alert | Action-bar button | Opens a per-course attendance alert sheet | The initial switch value comes from saved preferences | Course and alert threshold are visible |
+| Attendance at risk | Switch | Changes the selected course’s alert preference | Save persists the change | On or Off is visible |
+| Save | Primary button in sheet | Persists the selected course’s setting | Reads the same preferences as S-18 | Alert set for Computer Networks |
+| All alert settings | Text link in sheet | Opens /settings/notifications#attendance-at-risk | The attendance category aggregates saved course opt-ins | The attendance row is highlighted |
 | View the official record | Text link | Opens the official student portal | Next to the Estimate label | Official portal opens |
 | Toast dismiss | Icon button | Dismisses the selected class details | The toast also dismisses after five seconds | Grid remains in view |
 | Skip to content | Keyboard link | Moves focus into the main region | Appears on focus | Main content receives focus |
@@ -130,6 +133,8 @@ Example screen `/#/attendance/CS3001`. Append `?state=` and the state name for t
 
 ## Accessibility notes
 
+- Both overlays trap focus and return it to the opening button when closed with Escape, the close button, or the scrim. On desktop each opens as a 420 px side panel.
+- The action bar reserves space below the content so the final card can scroll clear of the overlay.
 - Visible focus and labelled controls follow the main content in reading order. Input errors are associated with their fields. Dialogs trap focus and close with Escape.
 - The design tokens specify ink on surface at 16.49:1 and secondary text on surface at 7.10:1. Icons and words carry status together. Interactive targets are at least 48 px by design.
 - Labels are available in English and Urdu. Urdu uses right-to-left layout and Noto Nastaliq Urdu. Institutional codes and numeric values remain readable in their original form.

@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react';
+import { Check, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ActionBar } from '../../components/ActionBar/ActionBar.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { ClassGrid } from '../../components/ClassGrid/ClassGrid.jsx';
 import { Dialog } from '../../components/Dialog/Dialog.jsx';
@@ -7,10 +9,13 @@ import { FractionStat } from '../../components/FractionStat/FractionStat.jsx';
 import { MilestoneBar } from '../../components/MilestoneBar/MilestoneBar.jsx';
 import { StatusMark } from '../../components/StatusMark/StatusMark.jsx';
 import { SyncLabel } from '../../components/SyncLabel/SyncLabel.jsx';
+import { Toggle } from '../../components/Toggle/Toggle.jsx';
 import { Toast } from '../../components/Toast/Toast.jsx';
 import { useAttendanceHeadroom, useAttendanceList } from '../../hooks/useAttendance.js';
 import { usePreferences } from '../../hooks/usePreferences.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
+import { attendanceAlertEnabled, courseAttendanceAlertPatch } from '../../lib/alertPreferences.js';
+import { AT_RISK_HEADROOM } from '../../lib/constants.js';
 import { attendancePresentation } from '../../lib/prototype.js';
 
 export function AttendanceList() {
@@ -62,13 +67,14 @@ export function AttendanceAnswer({ row, threshold }) {
 
 export function AttendanceDetail({ code }) {
   const { t } = useTranslation();
-  const { preferences } = usePreferences();
+  const { preferences, update } = usePreferences();
   const row = attendancePresentation(useAttendanceHeadroom(code));
-  const [sheet, setSheet] = useState(false);
-  const [selected, setSelected] = useState(null);
-  const dismiss = useCallback(() => setSelected(null), []);
+  const [sheet, setSheet] = useState(null);
+  const [enabled, setEnabled] = useState(false);
+  const [toast, setToast] = useState(null);
+  const dismiss = useCallback(() => setToast(null), []);
   if (!row || row.isEmpty) return null;
-  const select = (record) => setSelected(record);
+  const select = (record) => setToast({ key: 'attendance.classToast', values: { date: record.date, topic: record.topic ?? t('attendance.noTopic') } });
 
   return <>
     <div className="screen-inline type-caption"><bdi>{row.code}</bdi><SyncLabel /></div>
@@ -82,20 +88,36 @@ export function AttendanceDetail({ code }) {
         <p className="type-caption">{t('attendance.tapClass')}</p>
       </section>
     </div>
-    <div className="screen-pin">
-      <Button variant="secondary" to="/settings/notifications#attendance-at-risk">{t('attendance.setAlert')}</Button>
-      <Button onClick={() => setSheet(true)} className="button--pinned">{t('attendance.fullLog')}</Button>
-    </div>
-    <Dialog variant="sheet" open={sheet} title={t('attendance.fullLog')} onClose={() => setSheet(false)}>
+    <ActionBar>
+      <Button variant="secondary" onClick={() => { setEnabled(attendanceAlertEnabled(preferences, code)); setSheet('alert'); }}>
+        {t('attendance.setAlert')}
+      </Button>
+      <Button onClick={() => setSheet('log')} className="button--pinned">{t('attendance.fullLog')}</Button>
+    </ActionBar>
+    <Dialog variant="sheet" open={sheet === 'log'} title={t('attendance.fullLog')} onClose={() => setSheet(null)}>
       <ul className="screen-list">
         {row.records.map((record) => <li key={record.id} className="screen-record">
           <span className="type-value">{record.date}</span>
           <span>{record.topic ?? t('attendance.noTopic')}</span>
-          <span>{t(`attendance.log.${record.status}`)}</span>
+          <span className="screen-inline">{record.status === 'present' ? <Check size={20} aria-hidden="true" /> : <X size={20} aria-hidden="true" />}
+            {t(`attendance.log.${record.status}`)}</span>
         </li>)}
       </ul>
     </Dialog>
-    <Toast message={selected && t('attendance.classToast', { date: selected.date, topic: selected.topic ?? t('attendance.noTopic') })}
-      onDismiss={dismiss} />
+    <Dialog variant="sheet" open={sheet === 'alert'} title={t('attendance.setAlert')}
+      onClose={() => setSheet(null)} confirmLabel={t('common.save')} onConfirm={() => {
+        const saved = update(courseAttendanceAlertPatch(preferences, code, enabled));
+        setToast({ key: saved ? (enabled ? 'attendance.alertSet' : 'attendance.alertCleared') : 'notifications.saveIssue',
+          values: { course: row.title } });
+        setSheet(null);
+      }}>
+      <div className="screen-stack">
+        <p className="type-strong">{row.title}</p>
+        <Toggle label={t('notifications.attendanceRisk')} checked={enabled} onChange={setEnabled} />
+        <p>{t('attendance.alertThreshold', { count: AT_RISK_HEADROOM })}</p>
+        <Button variant="text" to="/settings/notifications#attendance-at-risk">{t('attendance.allAlertSettings')}</Button>
+      </div>
+    </Dialog>
+    <Toast message={toast && t(toast.key, toast.values)} onDismiss={dismiss} />
   </>;
 }

@@ -1,0 +1,29 @@
+.action-bar {
+  position: fixed;
+  z-index: 2;
+  inset-inline: 0;
+  inset-block-end: var(--nav-reserve, var(--nav-height));
+  padding: var(--space-12) var(--space-16);
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.action-bar__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+}
+
+.action-bar--preview { position: static; }
+
+.action-bar__items > .button { flex: 1 1 8rem; inline-size: auto; }
+
+@media (min-width: 1024px) {
+  .action-bar {
+    inset-inline-start: var(--sidebar-width);
+    inset-block-end: 0;
+    padding-inline: var(--space-24);
+  }
+}

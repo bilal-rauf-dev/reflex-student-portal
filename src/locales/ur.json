@@ -594,5 +594,12 @@
   "search.field.global": "کورسز، فیس اور اصطلاحات تلاش کریں",
   "search.field.registration": "کورس کے نام یا کوڈ سے تلاش کریں",
   "search.field.clear": "تلاش صاف کریں",
-  "design.heading.search": "تلاش کا خانہ"
+  "design.heading.search": "تلاش کا خانہ",
+
+  "attendance.alertThreshold": "جب {count} یا کم کلاسیں باقی ہوں تو مجھے اطلاع دیں",
+  "attendance.alertSet": "{course} کی اطلاع مقرر ہو گئی",
+  "attendance.alertCleared": "{course} کی اطلاع بند ہے",
+  "attendance.allAlertSettings": "اطلاعات کی تمام ترتیبات",
+
+  "design.heading.actionBar": "کارروائی کی پٹی"
 }

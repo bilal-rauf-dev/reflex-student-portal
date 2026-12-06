@@ -594,5 +594,12 @@
   "search.field.global": "Search courses, fees, terms",
   "search.field.registration": "Search by course name or code",
   "search.field.clear": "Clear search",
-  "design.heading.search": "Search field"
+  "design.heading.search": "Search field",
+
+  "attendance.alertThreshold": "Alert me when {count} or fewer classes are left",
+  "attendance.alertSet": "Alert set for {course}",
+  "attendance.alertCleared": "Alert turned off for {course}",
+  "attendance.allAlertSettings": "All alert settings",
+
+  "design.heading.actionBar": "Action bar"
 }

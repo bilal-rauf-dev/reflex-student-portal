@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CalendarDays, ClipboardList, Clock } from 'lucide-react';
+import { ActionBar } from '../../components/ActionBar/ActionBar.jsx';
 import { BottomNav, primaryNavigation } from '../../components/BottomNav/BottomNav.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { ClassGrid } from '../../components/ClassGrid/ClassGrid.jsx';
@@ -202,7 +203,15 @@ export function DesignSystem() {
         <Button variant="secondary" onClick={() => setToast('design.sample.draftSaved')}>{t('design.sample.showToast')}</Button>
         <Toast message={toast && t(toast)} onDismiss={() => setToast(null)} />
       </Frame>
-      <Frame name="dialog"><DialogSamples /></Frame>
+      <Frame name="dialog"><DialogSamples />
+        <Dialog preview open title={t('attendance.fullLog')} variant="sheet" onClose={() => {}}>
+          <p>{t('attendance.tapClass')}</p>
+        </Dialog>
+      </Frame>
+      <Frame name="actionBar"><ActionBar preview>
+        <Button variant="secondary">{t('attendance.setAlert')}</Button>
+        <Button>{t('attendance.fullLog')}</Button>
+      </ActionBar></Frame>
       <Frame name="empty">
         <EmptyState icon={Clock} title={t('design.sample.emptyMarks')}
           action={{ to: '/marks', label: t('marks.title') }}>

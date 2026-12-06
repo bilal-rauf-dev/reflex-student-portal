@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 2;
   inset-inline-start: 50%;
-  inset-block-end: calc(var(--nav-reserve, var(--nav-height)) + var(--space-16));
+  inset-block-end: calc(var(--nav-reserve, var(--nav-height)) + var(--action-reserve, 0px) + var(--space-16));
   translate: -50%;
   inline-size: min(26rem, calc(100% - 2 * var(--space-16)));
   display: flex;
@@ -33,5 +33,5 @@
 .toast__action { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 1024px) {
-  .toast { inset-block-end: var(--space-24); }
+  .toast { inset-block-end: calc(var(--action-reserve, 0px) + var(--space-24)); }
 }

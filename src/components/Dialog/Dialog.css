@@ -8,6 +8,7 @@
   color: var(--ink);
   inset-inline: 0;
 }
+.dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
 
 .dialog::backdrop {
   background: color-mix(in srgb, var(--surface-dark) 45%, transparent);
@@ -21,25 +22,61 @@
   margin: 0;
 }
 
-.dialog h2 {
-  position: sticky;
-  inset-block-start: 0;
+.dialog__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
   padding: var(--space-16) var(--space-16) var(--space-8);
   background: var(--surface);
 }
 
-.dialog__body { padding: var(--space-8) var(--space-16) var(--space-16); }
+.dialog__handle {
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: var(--space-32);
+  block-size: var(--space-4);
+  border-radius: var(--space-4);
+  background: var(--control-line);
+}
+
+.dialog__body {
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: var(--space-8) var(--space-16) var(--space-16);
+}
 .dialog__actions {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-8);
-  padding: 0 var(--space-16) var(--space-16);
+  padding: var(--space-8) var(--space-16) var(--space-16);
 }
 
 .dialog--sheet {
+  inline-size: min(100%, 34rem);
   margin-block: auto 0;
   max-block-size: 85dvb;
   border-end-start-radius: 0;
   border-end-end-radius: 0;
+}
+
+.dialog--sheet .dialog__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block-start: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .dialog--sheet:not(.dialog--preview) {
+    inline-size: 420px;
+    block-size: 85dvb;
+    inset-inline: auto 0;
+    margin-inline: auto 0;
+    margin-block: auto;
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
+  }
+  .dialog--sheet:dir(rtl):not(.dialog--preview) { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
 }

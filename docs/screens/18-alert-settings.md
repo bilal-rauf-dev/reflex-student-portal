@@ -23,7 +23,7 @@ Five opt-in rows have On/Off words. A deep link highlights Attendance at risk. B
 
 | Arrives from | Primary action | Where it can go |
 | --- | --- | --- |
-| Alerts, Profile, the Marks empty-state action, or Attendance detail’s Set alert. | Save the selected categories. | Alerts via the labelled back link. |
+| Alerts, Profile, the Marks empty-state action, or All alert settings inside the Attendance detail’s Set alert sheet. | Save the selected categories. | Alerts via the labelled back link. |
 
 ## Layout
 
@@ -70,7 +70,7 @@ Example screen `/#/settings/notifications`. Append `?state=` and the state name 
 
 | Element | Type | What it does | Rules / validation | Feedback to user |
 | --- | --- | --- | --- | --- |
-| Attendance at risk | Switch | Enables this category | Off by default and reachable at #attendance-at-risk | On or Off word updates |
+| Attendance at risk | Switch | Controls the attendance category and reflects saved per-course opt-ins | Changing this switch explicitly replaces course overrides. Reachable at #attendance-at-risk | On or Off word updates |
 | Marks published | Switch | Enables marks alerts | Off by default | On or Off word updates |
 | Fee due | Switch | Enables fee alerts | Off by default | On or Off word updates |
 | Registration opening | Switch | Enables window alerts | Off by default | On or Off word updates |

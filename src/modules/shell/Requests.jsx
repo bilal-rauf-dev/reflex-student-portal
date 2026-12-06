@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ActionBar } from '../../components/ActionBar/ActionBar.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { Dialog } from '../../components/Dialog/Dialog.jsx';
 import { Input } from '../../components/Input/Input.jsx';
@@ -84,7 +85,7 @@ export function RequestDetail({ id, state }) {
           setFileError(issue);
           setAttachment(file && !issue ? { name: file.name, sizeBytes: file.size, mimeType: file.type } : null);
         }} />
-      <Button type="submit" className="button--pinned" disabled={Boolean(fileError) || offline}>{t('requests.submit')}</Button>
+      <ActionBar><Button type="submit" className="button--pinned" disabled={Boolean(fileError) || offline}>{t('requests.submit')}</Button></ActionBar>
     </form>}
     {canWithdraw && <Button variant="text" disabled={offline} onClick={() => setConfirm('withdraw')}>{t('requests.withdraw')}</Button>}
     <Dialog open={Boolean(confirm)} variant={confirm === 'withdraw' ? 'destructive' : 'confirm'}

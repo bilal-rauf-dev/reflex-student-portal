@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { Button } from '../../components/Button/Button.jsx';
 import { Toast } from '../../components/Toast/Toast.jsx';
 import { Toggle } from '../../components/Toggle/Toggle.jsx';
+import { attendanceAlertEnabled, notificationSettingsPatch } from '../../lib/alertPreferences.js';
 import { AT_RISK_HEADROOM } from '../../lib/constants.js';
 import { usePreferences } from '../../hooks/usePreferences.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
@@ -14,7 +15,8 @@ export function AlertsSettings({ state }) {
   const { t } = useTranslation();
   const { preferences, update } = usePreferences();
   const { hash } = useLocation();
-  const [values, setValues] = useState(preferences.notifications);
+  const [values, setValues] = useState(() => ({ ...preferences.notifications, 'attendance-threshold': attendanceAlertEnabled(preferences) }));
+  const [attendanceEdited, setAttendanceEdited] = useState(false);
   const [toast, setToast] = useState(null);
   const attendanceHash = hash === '#attendance-at-risk';
   const denied = state === 'permission-denied' || globalThis.Notification?.permission === 'denied';
@@ -38,13 +40,16 @@ export function AlertsSettings({ state }) {
           data-highlight={category === 'attendance-threshold' && attendanceHash || undefined} key={category}>
           <Toggle label={t(category === 'attendance-threshold' ? 'notifications.attendanceRisk' : `notifications.category.${category}`)}
             checked={Boolean(values[category])}
-            onChange={(checked) => setValues((current) => ({ ...current, [category]: checked }))} />
+            onChange={(checked) => {
+              if (category === 'attendance-threshold') setAttendanceEdited(true);
+              setValues((current) => ({ ...current, [category]: checked }));
+            }} />
           <p className="type-caption">{t(`notifications.row.${category}`, { threshold: AT_RISK_HEADROOM, days: preferences.feeNoticeDays })}</p>
         </div>
       ))}
     </section>
     <Button className="button--pinned" onClick={() => {
-      setToast(update({ notifications: values }) ? 'notifications.saved' : 'notifications.saveIssue');
+      setToast(update(notificationSettingsPatch(preferences, values, attendanceEdited)) ? 'notifications.saved' : 'notifications.saveIssue');
     }}>{t('common.save')}</Button>
     <Toast message={toast && t(toast)} onDismiss={() => setToast(null)} />
   </>;

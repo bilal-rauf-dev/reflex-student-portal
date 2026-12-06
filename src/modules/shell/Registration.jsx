@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { CircleAlert, X } from 'lucide-react';
 import { Link, useBlocker, useLocation, useNavigate } from 'react-router-dom';
+import { ActionBar } from '../../components/ActionBar/ActionBar.jsx';
 import { Button } from '../../components/Button/Button.jsx';
 import { Dialog } from '../../components/Dialog/Dialog.jsx';
 import { EmptyState } from '../../components/EmptyState/EmptyState.jsx';
@@ -138,12 +139,12 @@ export function Planner({ state, retry }) {
     </section>}
     {queued && <p role="status">{t('registration.save.queued')}</p>}
     <p>{t('registration.save.hint')}</p>
-    <div className="screen-pin">
+    <ActionBar>
       {!empty && <Button variant="secondary" to={adding} disabled={!canEdit}>{t('registration.add')}</Button>}
       <Button className="button--pinned" onClick={saveDraft} disabled={empty || !canEdit || !canSave}>
         {t('registration.draft.save')}
       </Button>
-    </div>
+    </ActionBar>
     <Dialog variant="sheet" open={Boolean(section)} title={t('registration.otherSections')} onClose={() => setSection(null)}>
       {section?.alternatives.length ? <ul className="screen-list">
         {section.alternatives.map((option) => <li className="screen-record" key={option.id}>
