@@ -5,22 +5,22 @@ import { BottomNav } from '../../components/BottomNav/BottomNav.jsx';
 import { Input } from '../../components/Input/Input.jsx';
 import { TopBar } from '../../components/TopBar/TopBar.jsx';
 import { useData } from '../../hooks/DataProvider.js';
-import { useOfflineData } from '../../hooks/useOfflineData.js';
 import { usePreferences } from '../../hooks/usePreferences.js';
 import { useScreenState } from '../../hooks/useScreenState.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { hasScreenRecords } from '../../lib/screenRecords.js';
 import { DemoControls } from './DemoControls.jsx';
-import { PortalSearch } from './PortalSearch.jsx';
 import { implemented } from './ScreenContent.jsx';
 import { ScreenFeedback } from './ScreenFeedback.jsx';
 import { screenById } from './screens.js';
 
-function InlineSearch({ openSearch }) {
+function InlineSearch() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   function submit(event) {
     event.preventDefault();
-    openSearch(new FormData(event.currentTarget).get('q').trim());
+    const query = new FormData(event.currentTarget).get('q').trim();
+    navigate({ pathname: '/search', search: query ? new URLSearchParams({ q: query }).toString() : '' });
   }
 
   return <form className="side-search" role="search" onSubmit={submit}>
@@ -38,7 +38,6 @@ export function ShellScreen({ screen, content, alternate }) {
   const code = params.code ?? (alternate ? screen.demoCode : undefined);
   const navigate = useNavigate();
   const { update } = usePreferences();
-  const offlineStatus = useOfflineData();
   const { pathname, search, hash } = useLocation();
   const course = data.courses.find((item) => item.code === code);
   const parentScreen = screenById[screen.parent];
@@ -46,7 +45,6 @@ export function ShellScreen({ screen, content, alternate }) {
     : parentScreen && { to: parentScreen.path, label: t(parentScreen.title) };
   const searchParams = new URLSearchParams(search);
   const [loadVersion, setLoadVersion] = useState(0);
-  const [portalQuery, setPortalQuery] = useState(null);
   const hasRecords = hasScreenRecords(screen.id, data, { ...params, code });
   const state = useScreenState({ hasRecords, loadVersion });
   const Content = content ?? implemented[screen.id];
@@ -82,13 +80,11 @@ export function ShellScreen({ screen, content, alternate }) {
       {!showingHome && <TopBar title={title} parent={parent} />}
       <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
         retry={retry} openSaved={() => changeState('offline')} signInAgain={signInAgain} hasRecords={hasRecords}>
-        <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} />
+        <Content state={state} offline={state === 'offline'} retry={retry} {...params} code={code} key={screen.id === 'search' ? searchParams.get('q') : undefined} />
       </ScreenFeedback>
       {screen.id === 'S-19' && <DemoControls />}
     </main>
     {!screen.public && <BottomNav active={screen.tab} section={screen.section} currentPath={pathname}
-      onSearch={() => setPortalQuery('')} search={<InlineSearch openSearch={setPortalQuery} />} />}
-    {portalQuery !== null && <PortalSearch firstQuery={portalQuery} offline={state === 'offline' || offlineStatus.isStale}
-      close={() => setPortalQuery(null)} />}
+      search={<InlineSearch />} />}
   </div>;
 }

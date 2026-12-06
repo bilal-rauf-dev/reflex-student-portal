@@ -11,7 +11,7 @@ export const screens = [
   { id: 'S-09', path: '/transcript', title: 'shell.transcript', parent: 'S-04', section: 'progress' },
   { id: 'S-10', path: '/progress', title: 'shell.degreeProgress', parent: 'S-04', section: 'progress' },
   { id: 'S-11', path: '/registration', title: 'nav.registration', parent: 'S-04', section: 'registration' },
-  { id: 'S-12', path: '/registration/search', title: 'registration.addTitle', parent: 'S-11', tab: 'search' },
+  { id: 'S-12', path: '/registration/search', title: 'registration.addTitle', parent: 'S-11', section: 'registration' },
   { id: 'S-13', path: '/fees', title: 'fees.title', parent: 'S-04', section: 'fees' },
   { id: 'S-14', path: '/fees/how-to-pay', title: 'fees.howToPay', parent: 'S-13', section: 'fees' },
   { id: 'S-15', path: '/requests', title: 'requests.title', parent: 'S-04', section: 'requests' },

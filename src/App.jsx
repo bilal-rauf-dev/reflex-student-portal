@@ -5,6 +5,7 @@ import { usePreferences } from './hooks/usePreferences.js';
 import { useTranslation } from './hooks/useTranslation.js';
 import { DesignSystem } from './modules/design-system/DesignSystem.jsx';
 import { critiqueRoutes } from './modules/shell/Alternatives.jsx';
+import { GlobalSearch } from './modules/shell/GlobalSearch.jsx';
 import { ShellScreen } from './modules/shell/ShellScreen.jsx';
 import { screenById, screens } from './modules/shell/screens.js';
 import './styles/shell.css';
@@ -39,6 +40,7 @@ export const router = createHashRouter([{
   element: <App />,
   children: [
     { path: '/design-system', element: <DesignSystem /> },
+    { path: '/search', element: <ShellScreen screen={{ id: 'search', title: 'search.title', parent: 'S-04', tab: 'search' }} content={GlobalSearch} /> },
     ...screens.map((screen) => ({
       path: screen.path, element: <ShellScreen key={screen.id} screen={screen} />,
     })),

@@ -6,7 +6,7 @@ import './BottomNav.css';
 
 export const primaryNavigation = [
   { id: 'home', to: '/', label: 'nav.home', icon: House },
-  { id: 'search', to: '/registration/search', label: 'search.title', icon: Search },
+  { id: 'search', to: '/search', label: 'search.title', icon: Search },
   { id: 'alerts', to: '/alerts', label: 'component.nav.alerts', icon: Bell },
   { id: 'profile', to: '/profile', label: 'component.nav.profile', icon: UserRound },
 ];
@@ -27,7 +27,7 @@ function subscribeDesktop(listener) {
 }
 const isDesktop = () => window.matchMedia(desktopQuery).matches;
 
-export function BottomNav({ active = 'home', section, currentPath, search, onSearch, preview }) {
+export function BottomNav({ active = 'home', section, currentPath, search, preview }) {
   const { t, dir } = useTranslation();
   const desktop = useSyncExternalStore(subscribeDesktop, isDesktop);
   const sidebar = preview ? preview === 'sidebar' : desktop;
@@ -69,7 +69,7 @@ export function BottomNav({ active = 'home', section, currentPath, search, onSea
     const current = isSection ? sidebar && id === section : id === active && !(sidebar && section);
     return <Link to={to} className={`nav__link ${current ? 'nav__link--active' : ''}`}
       key={id} data-nav-id={id}
-      onClick={id === 'search' && onSearch ? (event) => { event.preventDefault(); onSearch(); } : undefined} aria-current={current ? (to === currentPath ? 'page' : 'location') : undefined}>
+      aria-current={current ? (to === currentPath ? 'page' : 'location') : undefined}>
       <Icon size={24} aria-hidden="true" /><span>{t(label)}</span>
     </Link>;
   }
