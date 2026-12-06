@@ -305,13 +305,6 @@ gantt
 
 ## Who built what
 
-| Member | Phase 4 contribution |
-| --- | --- |
-| Member 1 · name and roll number to add | Contribution to add |
-| Member 2 · name and roll number to add | Contribution to add |
-| Member 3 · name and roll number to add | Contribution to add |
-| Member 4 · name and roll number to add | Contribution to add |
-
 Branching and ownership rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
