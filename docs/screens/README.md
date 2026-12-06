@@ -23,8 +23,9 @@ Home (root)
 └─ Settings & Help ──── Profile & Privacy · Display & Language · Help & Glossary
 ```
 
-No menu is longer than five items. The deepest path is three levels, and the third level is only ever
-the full raw record, which Design Principle 1 already places behind the derived answer.
+The mobile bar has four destinations. At 1024 px and wider the sidebar adds five section shortcuts.
+The header search field is shared across signed-in routes. Search results and alerts can link directly
+to a record, and numbered detail screens keep a labelled parent link.
 
 ---
 
@@ -55,7 +56,12 @@ the full raw record, which Design Principle 1 already places behind the derived 
 | 21 | Help and Glossary | Settings & Help | M9 | [✓](../assets/wireframes/s-21-help-glossary.svg) | [✓](21-help-glossary.md) |
 | ~~22~~ | ~~Search~~ | **Retired** | ~~M9~~ | — | — |
 
-## Demo routes and app-wide states
+## Global search, demo routes and app-wide states
+
+The Search navigation item opens `/#/search` and focuses the shared header field. On the results
+page, typing filters courses, fees, requests and glossary entries. Submitting writes the query into
+a shareable URL such as `/#/search?q=systems`. The search field stays usable with the offline copy.
+S-12's catalogue search filters courses for registration.
 
 The browser walkthrough uses `/#/` for the Launchpad and `/#/alt` for the
 three A/B comparisons. The alternatives are the priority feed, attendance course switcher, and
@@ -72,8 +78,8 @@ marks slider. Each keeps the same records and screen-state controls.
 **21 active screens.** Phase 3 wireframed the eleven that the three core tasks need; see
 [docs/wireframes](../wireframes/README.md). The index above links to the implemented Phase 4 specifications for all 21 screens.
 
- Screen 22 (Search) was retired in ADR 0003: it answered no validated need on
-its own, and the function is folded into Home and into Help & Glossary. The number is not reused.
+The original S-22 was retired in ADR 0003. The Phase 4 global search route is an unnumbered
+utility in the shared shell. S-12 and S-21 also have scope-specific search fields.
 
 **Consequence for the proposal:** FR-38 (text scalable to 200%) is traced to "screens 1 to 22" in
 Table 8. It now applies to screens 1 to 21. The requirement itself is unchanged.

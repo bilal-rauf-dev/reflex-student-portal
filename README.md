@@ -19,6 +19,10 @@
 [![Data](https://img.shields.io/badge/Data-Seeded%20only-6B7A99?style=flat-square)](docs/DATA_AND_PRIVACY.md)
 [![Locales](https://img.shields.io/badge/Locales-EN%20%7C%20UR-0F1E3D?style=flat-square)](docs/ACCESSIBILITY.md)
 
+**[Open the live app](https://bilal-rauf-dev.github.io/reflex-student-portal/)** ·
+**[Watch the 3-minute demo](https://drive.google.com/file/d/1hA0L6eYyem3WRPUO-7BrSa6FHx-l2i7m/view?usp=sharing)** ·
+demo login `00F-0001` / `reflex-demo`
+
 </div>
 
 ---
@@ -137,12 +141,12 @@ Full reasoning, with the Nielsen, Norman and WCAG references behind each rule, i
 
 ## Run it
 
-Use Node 20 or newer and npm. Sharp, the logo utility, requires Node 20.3 or later on the Node 20 line.
+Use Node 22 and npm, matching the GitHub Pages workflow.
 
 ```bash
 git clone https://github.com/bilal-rauf-dev/reflex-student-portal.git
 cd reflex-student-portal
-npm install
+npm ci
 npm run dev
 ```
 
@@ -162,13 +166,16 @@ npm run shots
 if Playwright Chromium is unavailable. Run `npm run check:phase4` to exercise the three core flows,
 keyboard overlays, persistent navigation, narrow headers, Urdu layout, reduced motion and offline reopening.
 
-To try production offline behavior, run `npm run preview:app`, open the printed URL once online,
-and let the service worker finish installing before going offline.
+After `npm run build`, run `npm run preview:app` and open `/reflex-student-portal/` on the preview
+server. For an offline check, load that URL online first and let the service worker finish installing.
+A direct link such as `/reflex-student-portal/#/attendance/CS3001` can then reopen offline.
 
-[GitHub Pages URL, pending deployment](https://bilal-rauf-dev.github.io/reflex-student-portal/).
-The [workflow](.github/workflows/pages.yml) builds on pushes to `main` and supports manual runs. Make the
-repository public and choose **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-Then merge the branch through review or run the Pages workflow manually from `main`.
+The app is live at **https://bilal-rauf-dev.github.io/reflex-student-portal/**. The
+[Pages workflow](.github/workflows/pages.yml) runs the tests, builds and deploys on every push to `main`,
+and can also be run manually. Pages uses **GitHub Actions** as its source (Settings → Pages). A fork
+needs that setting before its first deploy, otherwise the "Configure Pages" step fails with "Not Found".
+The Vercel configuration redirects `/` to `/reflex-student-portal/` and serves the build under that
+same prefix, so the base path and offline cache work on either host.
 
 ## Try a state
 
@@ -189,7 +196,8 @@ Put the state query inside the hash. These paths start at the application root.
 | First use | `/#/splash` in a clean browser profile |
 
 Under **Demo controls** on Profile, toggle a simulated lost connection or server error. Both controls
-reset on reload. Open `/#/search` for global search, `/#/alt` for the three A/B pairs, and
+reset on reload. The header search groups courses, fees, requests and glossary terms, and the Search
+nav item opens `/#/search` with the field focused. Open `/#/alt` for the three A/B pairs or
 `/#/design-system` for the component gallery.
 
 ## Phase 4 feature status
@@ -211,9 +219,14 @@ reset on reload. Open `/#/search` for global search, `/#/alt` for the three A/B 
 | Offline reopening | Working | A production visit precaches the shell and seeded records before offline use. |
 | A/B alternatives and screenshot coverage | Working | Three comparison pairs and the indexed screen captures. |
 | University sign-in, payment processing, and live notifications | Not built | The prototype uses seeded records and local state. |
-| GitHub Pages publication | Partly | The deploy workflow is ready for repository configuration and review. |
+| Hosted publication | Working | Live on GitHub Pages, deployed from `main` by GitHub Actions. A Vercel configuration is also included. |
+| Demo video | Working | [3 min 40 s walkthrough](https://drive.google.com/file/d/1hA0L6eYyem3WRPUO-7BrSa6FHx-l2i7m/view?usp=sharing) of T1–T3, error, empty, offline and Urdu states, narrated by all four members. |
 
 ---
+
+All 129 unit tests passed. A separate Chromium pass rendered 261 route and state combinations
+across the 21 numbered screens and the utility routes, with no page-level horizontal overflow or
+browser errors. The browser checks also covered offline reopening. [Browser verification and limits](docs/phase4/PLAN.md#7-implementation-and-browser-verification)
 
 ## Critique-driven changes
 

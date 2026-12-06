@@ -17,7 +17,7 @@ Which profile fields can someone looking at my screen see?
 
 ## Below the answer
 
-Only the requested field is revealed. Profile links to display and alert settings and contains the two demo switches.
+Only the requested field is revealed. Profile links to display and alert settings and contains the two demo switches. Signing out clears local demo activity and opens Login. The bundled demo records remain available through direct links.
 
 ## Navigation
 

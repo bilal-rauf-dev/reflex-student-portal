@@ -1,104 +1,53 @@
 # Accessibility
 
-ReFlex targets **WCAG 2.1 Level AA** on every screen. This is not an aspiration attached to the end of
-the project. It is the reason a specific group of students can use the product at all.
-
-The existing Flex grade report encodes course status in coloured cells with no legend anywhere on the
-page. A student with a colour vision deficiency cannot read that screen. For them ReFlex is not a
-convenience improvement, it is access to information the interface currently withholds.
-
----
+ReFlex targets **WCAG 2.2 Level AA**. The project also aims for 48 × 48 CSS px targets and
+8 px spacing between adjacent touch targets. See the design tokens and the standard.
+[ReFlex design system](DESIGN.md) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
 ## Targets
 
-| ID | Target | How it is verified |
+| ID | Target | How to verify |
 | :--- | :--- | :--- |
-| **A1** | Contrast of 4.5:1 for normal text, 3:1 for large text and interface components | Automated audit on all 22 screens, zero failures |
-| **A2** | No information conveyed by colour alone (SC 1.4.1) | Manual review of every status indicator, zero colour-only indicators |
-| **A3** | Text scalable to 200% without loss of content or function | Browser zoom to 200% on every screen |
-| **A4** | No horizontal scrolling from 320px to 1920px | Checked at 320, 768 and 1920 |
-| **A5** | Every data table programmatically labelled | `caption` plus `th` with `scope` on every table |
-| **A6** | Full keyboard operability with a visible focus indicator | Keyboard-only walkthrough of every flow |
-| **A7** | Full Urdu locale for all interface text | Every string present in `ur.json` |
+| A1 | 4.5:1 for normal text and 3:1 for large text and meaningful interface graphics | Check each foreground and background pair in use, including focus and selected states. |
+| A2 | Status and selection are readable without colour | Read status text, icons, patterns, and active navigation in greyscale. Check that legends are on the same screen as the records they explain. |
+| A3 | Text scales to 200% without loss of content or function | Use Display & Language for the app setting. Check browser zoom separately. |
+| A4 | No page-level horizontal scrolling from 320 to 1920 CSS px | Resize at 320, 768 and 1920 px. Check any deliberately scrollable component separately. |
+| A5 | Data tables have captions and scoped headers | Inspect table semantics. Check that stacked records expose each field with its label. |
+| A6 | Keyboard operation with visible focus | Verify the skip link, header search, content and nav order. Check focus visibility around the sticky header, action bar and dialogs. |
+| A7 | English and Urdu interface text | Check locale-key parity and read representative screens using the Urdu locale right to left. |
 
----
+## Status and selection
 
-## The colour rule, stated precisely
-
-Colour may **reinforce** a state. It may never **encode** one.
-
-| ❌ Wrong | ✅ Right |
-| :--- | :--- |
-| A blue cell containing `I` | A chip reading `In progress`, tinted blue |
-| Red text for an overdue challan | `Overdue` label with an icon, in red |
-| A green attendance bar | `Safe · 4 classes of headroom`, bar tinted green |
-| A legend on a separate help page | A legend on the same screen as the codes |
-
-If the screen were printed in greyscale, every state must still be readable. That is the test.
-
----
-
-## Palette
-
-Brand colours, with their accessible pairings. Contrast values are against white unless stated.
-
-| Token | Hex | Contrast | Use |
-| :--- | :--- | :---: | :--- |
-| `--navy-900` | `#0F1E3D` | 14.8:1 | Body text, headings, primary surfaces |
-| `--blue-600` | `#1565E0` | 5.1:1 | Primary actions, links, active navigation |
-| `--cyan-500` | `#12A5D9` | 2.9:1 | **Decorative only.** Fails on white for text. Use on navy. |
-| `--teal-500` | `#17B98A` | 2.3:1 | **Decorative only.** For a safe-state label use `--teal-700`. |
-| `--teal-700` | `#0E7A5C` | 4.6:1 | Safe-state text and icons |
-| `--amber-700` | `#9A5B00` | 4.7:1 | At-risk text and icons |
-| `--red-700` | `#B3261E` | 5.9:1 | Below-threshold and overdue text |
-| `--slate-500` | `#6B7A99` | 3.6:1 | **Large text and borders only.** Not for body copy. |
-
-The two brand accents, cyan and teal, are the ones most likely to be misused. Neither is legible as
-text on white. Use the darker paired token whenever the colour carries meaning rather than decoration.
-
----
+Status marks pair an icon with text. Attendance cells use fill patterns and glyphs with a text legend.
+The active navigation item uses a rail, bold label, heavier icon and `aria-current`. Its white label
+has 8.59:1 contrast on the fill and the rail has 3.03:1. See the token table for other pairings.
+[Design system colours](DESIGN.md#2-colour-light-theme-all-ratios-computed)
 
 ## Per-screen audit
 
-Run before each phase deadline. All 22 screens, all rows.
-
 | Check | Pass condition |
 | :--- | :--- |
-| Contrast | Automated audit returns zero failures |
-| Colour independence | Screen readable in greyscale |
-| Keyboard | Every action reachable; focus order matches visual order; focus always visible |
-| Zoom | 200% with no clipping and no loss of function |
-| Reflow | No horizontal scroll at 320px |
-| Tables | `caption` and scoped `th` present |
-| Images | Meaningful images have alt text; decorative images have `alt=""` |
-| Forms | Every input has a visible, associated label; errors named in text |
-| Motion | No animation over 3 seconds; `prefers-reduced-motion` respected |
-| Language | `lang` attribute correct; Urdu strings present and rendering right-to-left where required |
-
----
+| Contrast and colour independence | Required pairs meet the contrast targets. Every state remains understandable in greyscale. |
+| Keyboard and motion | Every action is reachable. Focus stays visible and follows the reading order. Escape closes overlays and focus returns to the action that opened them. Reduced motion suppresses route and component animations. |
+| Resize and reflow | Text scales to 200%. Content stays readable and operable at 320 CSS px. |
+| Tables and images | Tables have captions and scoped headers. Meaningful images have alt text, and decorative images use empty alt text or are hidden from assistive technology. |
+| Forms | Controls have associated names and errors are explained in text. The boxed search input uses a visually hidden label, a visible search icon and a placeholder. |
+| Language | `lang` and `dir` follow the selected locale. Translated labels fit and meaningful numbers and course codes remain readable. |
 
 ## Urdu locale
 
-Urdu is a comprehension need for part of our user base, not a decoration.
+Add new interface strings to both `en.json` and `ur.json` in the same commit. Keep numbers, dates
+and institutional codes such as `CS3001` in Latin script. Use logical CSS properties so directional
+layout mirrors for Urdu. Check text wrapping and input labels at mobile widths.
 
-- Every user-facing string ships in `en.json` and `ur.json` **in the same commit**. A pull request
-  that adds an English string without its Urdu counterpart is incomplete.
-- Numbers, dates and course codes stay in Latin script. Institutional codes such as `CS3001` are not
-  transliterated.
-- Layout must survive longer strings. Urdu renderings frequently run longer than the English; nothing
-  may be fixed-width where text goes.
-- Right-to-left rendering is handled with logical CSS properties (`margin-inline-start`, not
-  `margin-left`).
+## Phase 4 verification
 
----
+Run `npm test` for locale and calculation tests and `npm run check:phase4` for the keyboard,
+navigation, reduced-motion, reflow and offline smoke checks. The December 6 production pass
+recorded no page-level horizontal scrolling at the tested widths and checked both locales at the
+app’s 200% text setting. The 320 px Urdu attendance view has wrapped navigation labels and a clipped
+search placeholder at 200%. The search input still has its associated label.
 
-## Tooling
-
-```bash
-npm run a11y          # automated audit across all screens
-npm run a11y -- --screen=attendance-detail
-```
-
-Automated tools catch roughly a third of real accessibility problems. They will not tell you that a
-status is encoded in colour, that a focus order makes no sense, or that an empty state says nothing
-useful. The manual checks in the table above are the ones that matter, and a human runs them.
+The results cover Chromium and selected manual visual checks. Full screen-reader, browser-zoom,
+contrast and touch-target conformance reviews across the site are still open.
+[Phase 4 verification scope](phase4/PLAN.md#7-implementation-and-browser-verification)

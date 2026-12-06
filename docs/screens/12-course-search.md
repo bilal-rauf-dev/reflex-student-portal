@@ -92,7 +92,7 @@ Example screen `/#/registration/search`. Append `?state=` and the state name for
 | Key | English | Urdu |
 | --- | --- | --- |
 | `registration.addTitle` | Add a course | کورس شامل کریں |
-| `registration.query` | Course name or code | کورس کا نام یا کوڈ |
+| `search.field.registration` | Search the course catalogue by name or code | کورس کی فہرست میں نام یا کوڈ سے تلاش کریں |
 | `registration.all` | All | تمام |
 | `registration.electives` | Electives | اختیاری |
 | `registration.fits` | Fits my timetable | میرے ٹائم ٹیبل میں شامل ہو سکتا ہے |
