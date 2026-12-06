@@ -311,5 +311,23 @@
   "design.checklist.colourAlone": "صرف رنگ سے حالت دکھانا",
   "design.checklist.placeholder": "صرف پلیس ہولڈر کو لیبل بنانا",
   "design.checklist.smallCopy": "16 پکسل سے چھوٹا عام متن",
-  "design.checklist.inventedData": "سیڈ ریکارڈ سے باہر بنائے گئے اعداد"
+  "design.checklist.inventedData": "سیڈ ریکارڈ سے باہر بنائے گئے اعداد",
+
+  "shell.skip": "مواد پر جائیں",
+  "shell.placeholder": "اسکرین کا پیش منظر۔ پروٹوٹائپ تیار ہونے پر کام کے کنٹرول یہاں دکھائی دیں گے۔",
+  "shell.onboarding": "شروع کریں",
+  "shell.login": "سائن ان کریں",
+  "shell.openDemo": "ری فلیکس ڈیمو کھولیں",
+  "shell.attendanceDetail": "حاضری کی تفصیل",
+  "shell.marksDetail": "نمبر اور تخمینہ",
+  "shell.transcript": "ٹرانسکرپٹ",
+  "shell.degreeProgress": "ڈگری کی پیش رفت",
+  "shell.courseSearch": "کورس تلاش کریں",
+  "shell.requestDetail": "درخواست کی تفصیل",
+  "shell.notificationSettings": "اطلاعات کی ترتیبات",
+  "shell.displaySettings": "ڈسپلے اور زبان",
+  "shell.computerNetworks": "کمپیوٹر نیٹ ورکس",
+  "shell.operatingSystems": "آپریٹنگ سسٹمز",
+  "shell.home.attendance": "{course} میں اپنی حاضری دیکھیں۔",
+  "shell.home.recordedDueDate": "ریکارڈ میں آخری تاریخ: {date}۔"
 }

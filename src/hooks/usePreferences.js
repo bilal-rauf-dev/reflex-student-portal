@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 const KEY = 'reflex.preferences';
 
@@ -44,28 +44,43 @@ function write(value) {
   }
 }
 
+// One snapshot per browser tab keeps every mounted screen and translation hook in step.
+let snapshot = read();
+const listeners = new Set();
+
+function publish(value) {
+  snapshot = value;
+  listeners.forEach((listener) => listener());
+}
+
+function onStorage(event) {
+  if (event.key === KEY || event.key === null) publish(read());
+}
+
+function subscribe(listener) {
+  if (listeners.size === 0) window.addEventListener('storage', onStorage);
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0) window.removeEventListener('storage', onStorage);
+  };
+}
+
+const getSnapshot = () => snapshot;
+
+function update(patch) {
+  const next = { ...snapshot, ...patch };
+  write(next);
+  publish(next);
+}
+
+function reset() {
+  try { window.localStorage.removeItem(KEY); } catch { /* storage unavailable */ }
+  publish(DEFAULT_PREFERENCES);
+}
+
 export function usePreferences() {
-  const [preferences, setPreferences] = useState(read);
-
-  const update = useCallback((patch) => {
-    setPreferences((current) => {
-      const next = { ...current, ...patch };
-      write(next);
-      return next;
-    });
-  }, []);
-
-  const reset = useCallback(() => {
-    try { window.localStorage.removeItem(KEY); } catch { /* storage unavailable */ }
-    setPreferences(DEFAULT_PREFERENCES);
-  }, []);
-
-  // Keep tabs in step when the same person changes a setting in another one.
-  useEffect(() => {
-    const onStorage = (e) => { if (e.key === KEY) setPreferences(read()); };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
+  const preferences = useSyncExternalStore(subscribe, getSnapshot);
 
   return { preferences, update, reset };
 }

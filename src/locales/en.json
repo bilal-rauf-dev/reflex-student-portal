@@ -311,5 +311,23 @@
   "design.checklist.colourAlone": "Colour-only status",
   "design.checklist.placeholder": "Placeholder-only labels",
   "design.checklist.smallCopy": "Body text under 16 px",
-  "design.checklist.inventedData": "Invented figures outside the seed data"
+  "design.checklist.inventedData": "Invented figures outside the seed data",
+
+  "shell.skip": "Skip to content",
+  "shell.placeholder": "Screen preview. Task controls will appear here as the prototype is built.",
+  "shell.onboarding": "Get started",
+  "shell.login": "Sign in",
+  "shell.openDemo": "Open ReFlex demo",
+  "shell.attendanceDetail": "Attendance detail",
+  "shell.marksDetail": "Marks and projection",
+  "shell.transcript": "Transcript",
+  "shell.degreeProgress": "Degree progress",
+  "shell.courseSearch": "Course search",
+  "shell.requestDetail": "Request detail",
+  "shell.notificationSettings": "Notification settings",
+  "shell.displaySettings": "Display and language",
+  "shell.computerNetworks": "Computer Networks",
+  "shell.operatingSystems": "Operating Systems",
+  "shell.home.attendance": "Check your attendance in {course}.",
+  "shell.home.recordedDueDate": "Recorded due date: {date}."
 }
