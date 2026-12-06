@@ -1,0 +1,4 @@
+{
+  "redirects": [{ "source": "/", "destination": "/reflex-student-portal/", "permanent": false }],
+  "rewrites": [{ "source": "/reflex-student-portal/:path*", "destination": "/:path*" }]
+}
