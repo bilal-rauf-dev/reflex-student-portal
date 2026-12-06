@@ -179,6 +179,11 @@ npm run preview     # print the seeded storylines in the terminal
 The Phase 4 scaffold includes the responsive shell, bilingual navigation and a component gallery
 at `/#/design-system`. The core task screens are filled in during the next implementation steps.
 
+Append `?state=loading` inside the hash (for example, `/#/attendance?state=loading`) to hold a
+screen state for review. The supported states are `default`, `loading`, `empty`, `error`, `offline`,
+`success` and `disabled`. Under **Demo controls** on Profile, simulate a lost connection or server
+error while navigating between screens. Both switches reset when the app reloads.
+
 ---
 
 ## 🔒 Scope

@@ -23,13 +23,15 @@ export function Home({ offline = false }) {
   const dashboard = useDashboard();
   const atRisk = dashboard.atRisk.find((course) => course.code === 'CS3001');
   const attendance = '/attendance/CS3001';
+  const { nextDue } = dashboard;
+  const dueDate = nextDue && formatDate(nextDue.dueDate);
 
   const details = {
     'S-05': atRisk && t('shell.home.attendance', { course: atRisk.code }),
     'S-11': offline ? t('common.offline.countdownSuppressed') : tm(dashboard.registration),
-    'S-13': offline && dashboard.nextDue
-      ? t('shell.home.recordedDueDate', { date: formatDate(dashboard.nextDue.dueDate) })
-      : tm(dashboard.nextDue?.message),
+    'S-13': nextDue && (offline
+      ? t('shell.home.recordedDueDate', { date: dueDate })
+      : t(nextDue.message.key, { ...nextDue.message.values, amount: nextDue.amount.toLocaleString('en-PK'), date: dueDate })),
   };
 
   return <>
@@ -40,7 +42,9 @@ export function Home({ offline = false }) {
     {atRisk && <div className="home-attention">
       <NeedsAttentionCard title={atRisk.title} value={atRisk.headroom} status={atRisk.risk}
         action={{ to: attendance, label: t('design.sample.checkAttendance') }}>
-        {tm(atRisk.headline)}
+        {atRisk.headroom > 1
+          ? t('shell.home.headroom', { threshold: atRisk.headline.values.threshold })
+          : tm(atRisk.headline)}
       </NeedsAttentionCard>
       <p className="type-caption">{t('common.estimate')} · <a href="https://flexstudent.nu.edu.pk/">{t('common.viewRecord')}</a></p>
     </div>}

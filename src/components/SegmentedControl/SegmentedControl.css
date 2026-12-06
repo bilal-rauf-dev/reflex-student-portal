@@ -24,6 +24,8 @@
   font-weight: var(--weight-bold);
 }
 
+.segmented button[aria-pressed="true"] .type-value { font-weight: inherit; }
+
 .segmented button[aria-pressed="true"]::after {
   content: '';
   position: absolute;

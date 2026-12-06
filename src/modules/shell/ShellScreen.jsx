@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BottomNav } from '../../components/BottomNav/BottomNav.jsx';
@@ -5,7 +6,11 @@ import { Button } from '../../components/Button/Button.jsx';
 import { Input } from '../../components/Input/Input.jsx';
 import { TopBar } from '../../components/TopBar/TopBar.jsx';
 import { useData } from '../../hooks/DataProvider.js';
+import { useScreenState } from '../../hooks/useScreenState.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
+import { hasScreenRecords } from '../../lib/screenRecords.js';
+import { DemoControls } from './DemoControls.jsx';
+import { ScreenFeedback } from './ScreenFeedback.jsx';
 import { Home } from './Home.jsx';
 import { LanguageControl } from './LanguageControl.jsx';
 import { screenById } from './screens.js';
@@ -40,14 +45,32 @@ function InlineSearch() {
 
 export function ShellScreen({ screen }) {
   const { t } = useTranslation();
-  const { courses } = useData();
-  const { code } = useParams();
+  const data = useData();
+  const { courses } = data;
+  const params = useParams();
+  const { code } = params;
+  const navigate = useNavigate();
   const { pathname, search } = useLocation();
   const course = courses.find((item) => item.code === code);
   const parentScreen = screenById[screen.parent];
   const parent = parentScreen && { to: parentScreen.path, label: t(parentScreen.title) };
   const next = screenById[screen.next];
-  const query = new URLSearchParams(search).get('q') ?? '';
+  const searchParams = new URLSearchParams(search);
+  const query = searchParams.get('q') ?? '';
+  const [loadVersion, setLoadVersion] = useState(0);
+  const hasRecords = hasScreenRecords(screen.id, data, params);
+  const state = useScreenState({ hasRecords, loadVersion });
+  const title = course?.title ?? t(screen.title);
+  const isHome = screen.id === 'S-04';
+  const showingHome = state === 'default' || (state === 'offline' && hasRecords);
+
+  function retry() {
+    if (searchParams.has('state')) {
+      searchParams.delete('state');
+      navigate({ pathname, search: searchParams.toString() }, { replace: true });
+    }
+    setLoadVersion((version) => version + 1);
+  }
 
   return <div className={`shell ${screen.public ? 'shell--public' : 'shell--signed-in'}`}>
     <a className="shell__skip button button--primary" href="#screen-content"
@@ -55,11 +78,12 @@ export function ShellScreen({ screen }) {
         event.preventDefault();
         document.getElementById('screen-content').focus();
       }}>{t('shell.skip')}</a>
-    <main className="shell__main" id="screen-content" data-screen-id={screen.id} tabIndex={-1}>
-      {screen.id === 'S-04' ? <Home /> : <>
-        <TopBar title={course?.title ?? t(screen.title)} parent={parent} />
-        {screen.public && <LanguageControl />}
-        <section className="shell__card">
+    <main className="shell__main" id="screen-content" data-screen-id={screen.id} data-screen-state={state} tabIndex={-1}>
+      {!(isHome && showingHome) && <TopBar title={title} parent={parent} />}
+      {screen.public && <LanguageControl />}
+      <ScreenFeedback screen={screen} state={state} title={title} parent={parent}
+        retry={retry} hasRecords={hasRecords}>
+        {isHome ? <Home offline={state === 'offline'} /> : <section className="shell__card">
           <p>{t('shell.placeholder')}</p>
           {screen.id === 'S-12' && <Input underline type="search" label={t('search.title')} key={query}
             defaultValue={query} />}
@@ -70,8 +94,9 @@ export function ShellScreen({ screen }) {
               {t(label ?? screenById[id].title)}
             </Button>
           ))}
-        </section>
-      </>}
+        </section>}
+      </ScreenFeedback>
+      {screen.id === 'S-19' && <DemoControls />}
     </main>
     {!screen.public && <BottomNav active={screen.tab} section={screen.section} currentPath={pathname}
       search={<InlineSearch />} />}

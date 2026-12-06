@@ -9,7 +9,7 @@ import {
   summariseLectures, calculateHeadroom, classifyRisk, attendancePercentage,
   projectIfAllRemainingAttended,
 } from './attendance.js';
-import { weightedTotal, requiredScore, unpublishedAssessments } from './marks.js';
+import { weightedTotal, requiredScore, marksNeeded, unpublishedAssessments } from './marks.js';
 import { calculateCGPA, cgpaTrend, creditsRemaining } from './progress.js';
 import { daysUntil } from './dates.js';
 import { ATTENDANCE_THRESHOLD, RISK, PROJECTION, AT_RISK_HEADROOM } from './constants.js';
@@ -89,6 +89,7 @@ export function buildCourseMarks(course, assessments, targetPercent = null) {
       projection = {
         status: r.status,
         requiredPercent: round1(r.requiredPercent),
+        marksNeeded: marksNeeded(r.requiredPercent, totals.totalWeight - totals.publishedWeight),
         message: r.requiredPercent === 0
           ? msg('marks.projection.ok.secured', { target: targetPercent })
           : msg('marks.projection.ok', { required: round1(r.requiredPercent), target: targetPercent }),
@@ -200,7 +201,8 @@ export function buildDashboard(data, now, threshold = ATTENDANCE_THRESHOLD) {
   const atRisk = attendance.filter((a) => a.risk === RISK.BELOW || a.risk === RISK.AT_RISK);
 
   const finance = buildFinanceTimeline(challans, now);
-  const nextDue = finance.outstanding[finance.outstanding.length - 1] ?? null;
+  const nextDue = finance.outstanding.findLast((row) => row.daysRemaining !== null && row.daysRemaining >= 0)
+    ?? finance.outstanding.at(-1) ?? null;
 
   const current = (semesters ?? []).find((s) => s.isCurrent);
   const window = current?.registrationWindow ?? null;

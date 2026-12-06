@@ -32,6 +32,22 @@
 }
 
 .shell__card > :is(.field, .segmented) { inline-size: 100%; }
+.demo-controls__switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-inline-size: var(--touch-min);
+  min-block-size: var(--touch-min);
+  cursor: pointer;
+}
+
+.demo-controls__switch input {
+  inline-size: var(--space-24);
+  block-size: var(--space-24);
+  margin: 0;
+  border-radius: 0;
+  accent-color: var(--accent);
+}
 
 .shell__skip {
   position: fixed;

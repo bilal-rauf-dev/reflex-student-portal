@@ -57,7 +57,10 @@ for (const e of enrolments) {
 
   console.log(`\n[${t(`attendance.risk.${risk}`)}]  ${course.code} ${course.title}`);
   console.log(`  ${sentence}`);
-  console.log(`  ${t('attendance.percentage', { percent: round(attendancePercentage(attended, held) ?? 0), held })}`);
+  console.log(`  ${t('attendance.heldSummary', { attended, held, total: e.totalScheduledLectures })}`);
+  const percent = attendancePercentage(attended, held);
+  console.log(`  ${percent === null ? t('attendance.empty.course', { course: course.code })
+    : t('attendance.percentage', { percent: round(percent), held })}`);
   if (risk === 'below-threshold') console.log(`  ${t('attendance.belowThreshold.nextStep')}`);
 }
 
@@ -71,6 +74,7 @@ for (const e of enrolments) {
   if (totals.percentOfPublished === null) {
     console.log(`  ${t('marks.empty.course', { course: course.code })}`);
   } else {
+    console.log(`  ${t('marks.weightedPublished', { earned: round(totals.earnedWeight), weight: totals.publishedWeight })}`);
     console.log(`  ${t('marks.runningTotal', { score: round(totals.percentOfPublished), weight: totals.publishedWeight })}`);
     const pending = unpublishedAssessments(mine);
     if (pending.length) {

@@ -66,7 +66,7 @@
   "marks.unpublished.count": "{count} اسیسمنٹس ابھی شائع ہونا باقی ہیں",
   "marks.unpublished.one": "1 اسیسمنٹ ابھی شائع ہونا باقی ہے",
   "marks.classAverage": "ترمیم شدہ کلاس اوسط: {average}%",
-  "marks.target.label": "مطلوبہ گریڈ",
+  "marks.target.label": "ہدف کے کل نمبر",
   "marks.projection.ok": "{target}% تک پہنچنے کے لیے آپ کو باقی اسیسمنٹس میں {required}% چاہیے۔",
   "marks.projection.weighted": "کل {target} نمبر حاصل کرنے کے لیے باقی {weight} نمبروں میں سے {needed} درکار ہیں۔",
   "marks.projection.ok.secured": "باقی اسیسمنٹس میں کچھ بھی ہو، {target}% آپ پہلے ہی حاصل کر چکے ہیں۔",
@@ -286,7 +286,6 @@
   "design.sample.query": "کورس کوڈ",
   "design.sample.searchError": "CS3001 جیسا کورس کوڈ درج کریں۔",
   "design.sample.passwordError": "کم از کم 8 حروف استعمال کریں۔",
-  "design.sample.target": "ہدف کے کل نمبر",
   "design.sample.other": "دیگر",
   "design.sample.dialogTitle": "مسودہ ہٹائیں؟",
   "design.sample.dialogBody": "اس سے اس آلے پر محفوظ مسودہ مٹ جائے گا۔",
@@ -329,5 +328,30 @@
   "shell.computerNetworks": "کمپیوٹر نیٹ ورکس",
   "shell.operatingSystems": "آپریٹنگ سسٹمز",
   "shell.home.attendance": "{course} میں اپنی حاضری دیکھیں۔",
-  "shell.home.recordedDueDate": "ریکارڈ میں آخری تاریخ: {date}۔"
+  "shell.home.recordedDueDate": "ریکارڈ میں آخری تاریخ: {date}۔",
+
+  "shell.demo.title": "ڈیمو کنٹرولز",
+  "shell.demo.offline": "آف لائن حالت دکھائیں",
+  "shell.demo.error": "سرور کی خرابی دکھائیں",
+  "shell.source.instructor": "کورس کے استاد",
+  "shell.source.registrar": "اکیڈمک آفس",
+  "shell.source.accounts": "اکاؤنٹس آفس",
+  "shell.source.student": "طالب علم",
+  "shell.source.reflex": "ری فلیکس",
+  "shell.state.loading": "{title} لوڈ ہو رہا ہے…",
+  "shell.state.loadingDetail": "ریکارڈ کے لیے {source} کا انتظار ہے۔",
+  "shell.state.emptyTitle": "دکھانے کے لیے ریکارڈ موجود نہیں",
+  "shell.state.empty": "{title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔",
+  "shell.state.errorTitle": "ری فلیکس سے رابطہ نہیں ہو سکا",
+  "shell.state.error": "{title} کا ریکارڈ {source} سے لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+  "shell.state.offlineEmpty": "{title} کا ریکارڈ {source} سے اس آلے پر محفوظ نہیں۔ اسے لوڈ کرنے کے لیے دوبارہ انٹرنیٹ سے جڑیں۔",
+  "shell.state.cached": "محفوظ ریکارڈ کھولیں",
+  "shell.state.success": "{title} تیار ہے۔",
+  "shell.state.disabledDetail": "{title} کا عمل دستیاب نہیں۔ {source} سے ریکارڈ آنے کا انتظار کریں۔",
+  "shell.state.disabledAction": "آگے بڑھیں",
+
+  "attendance.heldSummary": "منعقدہ {held} کلاسوں میں سے {attended} میں حاضری۔ کل {total} طے ہیں۔",
+  "marks.weightedPublished": "اب تک شائع شدہ {weight} نمبروں میں سے {earned} حاصل کیے۔",
+
+  "shell.home.headroom": "مزید کلاسیں آپ {threshold}% سے نیچے جانے سے پہلے چھوڑ سکتے ہیں"
 }

@@ -66,7 +66,7 @@
   "marks.unpublished.count": "{count} assessments still to be published",
   "marks.unpublished.one": "1 assessment still to be published",
   "marks.classAverage": "Modified class average: {average}%",
-  "marks.target.label": "Target grade",
+  "marks.target.label": "Target total",
   "marks.projection.ok": "You need {required}% across the remaining assessments to reach {target}%.",
   "marks.projection.weighted": "You need {needed} of {weight} remaining marks to reach a total of {target}.",
   "marks.projection.ok.secured": "You have already secured {target}%, whatever happens in the remaining assessments.",
@@ -286,7 +286,6 @@
   "design.sample.query": "Course code",
   "design.sample.searchError": "Enter a course code such as CS3001.",
   "design.sample.passwordError": "Use at least 8 characters.",
-  "design.sample.target": "Target total",
   "design.sample.other": "Other",
   "design.sample.dialogTitle": "Remove draft?",
   "design.sample.dialogBody": "This will clear the saved draft from this device.",
@@ -329,5 +328,30 @@
   "shell.computerNetworks": "Computer Networks",
   "shell.operatingSystems": "Operating Systems",
   "shell.home.attendance": "Check your attendance in {course}.",
-  "shell.home.recordedDueDate": "Recorded due date: {date}."
+  "shell.home.recordedDueDate": "Recorded due date: {date}.",
+
+  "shell.demo.title": "Demo controls",
+  "shell.demo.offline": "Simulate offline",
+  "shell.demo.error": "Simulate server error",
+  "shell.source.instructor": "the course instructor",
+  "shell.source.registrar": "the academic office",
+  "shell.source.accounts": "the accounts office",
+  "shell.source.student": "the student",
+  "shell.source.reflex": "ReFlex",
+  "shell.state.loading": "Loading {title}…",
+  "shell.state.loadingDetail": "Waiting for records from {source}.",
+  "shell.state.emptyTitle": "No records to show",
+  "shell.state.empty": "No records are available for {title}. They come from {source}.",
+  "shell.state.errorTitle": "Couldn’t reach ReFlex",
+  "shell.state.error": "We couldn’t load {title} from {source}. Try loading it again.",
+  "shell.state.offlineEmpty": "A copy of {title} from {source} has not been saved to this device. Reconnect to load it.",
+  "shell.state.cached": "Open saved records",
+  "shell.state.success": "{title} is ready.",
+  "shell.state.disabledDetail": "The action for {title} is unavailable. Wait for the record from {source}.",
+  "shell.state.disabledAction": "Continue",
+
+  "attendance.heldSummary": "Attended {attended} of {held} classes held. {total} are scheduled.",
+  "marks.weightedPublished": "{earned} of {weight} marks published so far.",
+
+  "shell.home.headroom": "more classes you can miss before dropping below {threshold}%"
 }

@@ -102,7 +102,7 @@ function Inputs() {
         error={t('design.sample.passwordError')} />
     </Sample>
     <Sample label={t('design.variant.number')}>
-      <Input type="number" label={t('design.sample.target')} defaultValue={70} />
+      <Input type="number" label={t('marks.target.label')} defaultValue={70} />
     </Sample>
   </>;
 }
@@ -130,7 +130,7 @@ export function DesignSystem() {
   const data = useData();
   const now = useNow();
   const cn = useAttendanceHeadroom('CS3001');
-  const os = useCourseMarks('CS2006');
+  const os = useCourseMarks('CS2006', 70);
   const dashboard = buildDashboard(data, now);
   const cgpa = cgpaTrend(data.gradeRecords).filter(({ cgpa }) => cgpa !== null).map(({ cgpa }) => cgpa);
   const [target, setTarget] = useState(70);
@@ -154,7 +154,9 @@ export function DesignSystem() {
       <Frame name="type">
         {typeStyles.map(([style, scale, kind]) => (
           <Sample key={style} label={scale}>
-            <p className={`type-${style}`}>{kind === 'number' ? cn.attended : t(`design.type.${style}`)}</p>
+            <p className={`type-${style}`}>{kind === 'number'
+              ? (style === 'hero' ? os.projection.marksNeeded.needed : cn.attended)
+              : t(`design.type.${style}`)}</p>
           </Sample>
         ))}
         <Sample label={t('design.type.urdu')}>
@@ -171,9 +173,9 @@ export function DesignSystem() {
       <Frame name="input"><Inputs /></Frame>
       <Frame name="status">{statuses.map((status) => <StatusMark key={status} status={status} />)}</Frame>
       <Frame name="segments">
-        <SegmentedControl label={t('design.sample.target')} options={targets} value={target} onChange={setTarget} />
+        <SegmentedControl label={t('marks.target.label')} options={targets} value={target} onChange={setTarget} />
         <Sample label={t('design.state.disabled')}>
-          <SegmentedControl label={t('design.sample.target')} options={targets} value={target} disabled />
+          <SegmentedControl label={t('marks.target.label')} options={targets} value={target} disabled />
         </Sample>
       </Frame>
       <Frame name="milestone">

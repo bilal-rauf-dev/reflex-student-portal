@@ -8,6 +8,12 @@
   color: var(--text-on-dark);
 }
 
+.attention-card__answer {
+  display: flex;
+  align-items: end;
+  gap: var(--space-12);
+}
+
 .attention-card p { color: var(--text-on-dark-2); }
 .attention-card .button { margin-block-start: var(--space-8); }
 
