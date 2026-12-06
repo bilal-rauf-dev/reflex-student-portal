@@ -157,7 +157,7 @@ Full reasoning, with the Nielsen, Norman and WCAG references behind each rule, i
 
 - **Phase 3** wireframes and the first clickable walkthrough are built in **Figma**.
 - **Phase 4** implements the prototype as a responsive single-page application in **React**, over a seeded JSON data set.
-- Offline reads use the browser cache and a service worker. Charts use a JavaScript charting library.
+- The loaded app can display seeded records offline, and the browser stores registration drafts and preferences locally.
 - **No backend.** No university API, no real authentication, no payment processing. See [Scope](#-scope).
 
 ---
@@ -176,13 +176,15 @@ npm test            # run the pure calculation and seed tests
 npm run preview     # print the seeded storylines in the terminal
 ```
 
-The Phase 4 scaffold includes the responsive shell, bilingual navigation and a component gallery
-at `/#/design-system`. The core task screens are filled in during the next implementation steps.
+Browse all 21 Phase 4 screens through the Launchpad or open the [screen index](docs/screens/README.md).
+Start at `/#/splash` to try onboarding. The invented demo login is `00F-0001` with password
+`reflex-demo`. The component gallery is at `/#/design-system`, and `/#/alt` lists the three A/B comparisons.
 
 Append `?state=loading` inside the hash (for example, `/#/attendance?state=loading`) to hold a
 screen state for review. The supported states are `default`, `loading`, `empty`, `error`, `offline`,
-`success` and `disabled`. Under **Demo controls** on Profile, simulate a lost connection or server
-error while navigating between screens. Both switches reset when the app reloads.
+`success` and `disabled`. Use `server-error` or `session-expired` for app-wide recovery and
+`permission-denied` on Alert settings. Under **Demo controls** on Profile, simulate a lost connection
+or server error while navigating between screens. Both switches reset when the app reloads.
 
 ---
 
