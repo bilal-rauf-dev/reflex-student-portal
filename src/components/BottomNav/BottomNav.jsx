@@ -78,12 +78,14 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
     aria-label={t('component.nav.label')}>
     <div className="nav__brand">
       <strong className="type-h1">{t('common.appName')}</strong>
-      {search}
     </div>
-    <div className="nav__items" ref={list}>
-      <span className="nav__rail" ref={rail} aria-hidden="true" />
-      <div className="nav__primary">{primaryNavigation.map((item) => renderLink(item, false))}</div>
-      <div className="nav__sections">{sectionNavigation.map((item) => renderLink(item, true))}</div>
+    <div className="nav__list">
+      {search && <div className="nav__search">{search}</div>}
+      <div className="nav__items" ref={list}>
+        <span className="nav__rail" ref={rail} aria-hidden="true" />
+        <div className="nav__primary">{primaryNavigation.map((item) => renderLink(item, false))}</div>
+        <div className="nav__sections">{sectionNavigation.map((item) => renderLink(item, true))}</div>
+      </div>
     </div>
   </nav>;
 }
