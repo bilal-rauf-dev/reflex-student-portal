@@ -177,6 +177,11 @@ export function DesignSystem() {
       <Frame name="status">{statuses.map((status) => <StatusMark key={status} status={status} />)}</Frame>
       <Frame name="segments">
         <SegmentedControl label={t('marks.target.label')} options={targets} value={target} onChange={setTarget} />
+        <Sample label={t('settings.language')}>
+          <SegmentedControl label={t('settings.language')} value="en" options={[
+            { value: 'en', label: t('settings.language.en') }, { value: 'ur', label: t('settings.language.ur') },
+          ]} />
+        </Sample>
         <Sample label={t('design.state.disabled')}>
           <SegmentedControl label={t('marks.target.label')} options={targets} value={target} disabled />
         </Sample>
