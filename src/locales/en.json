@@ -205,6 +205,8 @@
   "component.nav.alerts": "Alerts",
   "component.nav.profile": "Profile",
   "component.nav.label": "Main navigation",
+  "component.nav.collapse": "Collapse sidebar",
+  "component.nav.expand": "Expand sidebar",
 
   "design.title": "Design system",
   "design.intro": "ReFlex colours, type and components at the 360 px reference width.",

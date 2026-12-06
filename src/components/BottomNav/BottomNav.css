@@ -9,6 +9,8 @@
 }
 
 .nav__brand, .nav__sections { display: none; }
+.nav__brand-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.nav__collapse { display: none; }
 
 .nav__items { position: relative; }
 
@@ -98,6 +100,7 @@
     block-size: 100dvb;
     inline-size: var(--sidebar-width);
     padding: 0;
+    transition: inline-size var(--dur-move) var(--ease);
   }
 
   .app-nav:not(.app-nav--sample) .nav__list {
@@ -116,12 +119,51 @@
   }
 
   .app-nav:not(.app-nav--sample) .nav__brand { padding: var(--space-16); }
+  .app-nav:not(.app-nav--sample) .nav__collapse {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--touch-min);
+    block-size: var(--touch-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-btn);
+    background: transparent;
+    color: var(--text-on-dark-2);
+    cursor: pointer;
+  }
+  .app-nav:not(.app-nav--sample) .nav__collapse:hover { background: var(--nav-active-fill); color: var(--text-on-dark); }
+  .app-nav:not(.app-nav--sample) .nav__collapse:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 2px; }
   .app-nav:not(.app-nav--sample) .nav__sections { margin-block-start: var(--space-16); }
   .app-nav:not(.app-nav--sample) .nav__link {
-    flex-direction: row;
-    justify-content: start;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    justify-content: initial;
     gap: var(--space-12);
     padding-inline: var(--space-16);
     text-align: start;
+    transition: grid-template-columns var(--dur-move) var(--ease), gap var(--dur-move) var(--ease),
+      padding-inline var(--dur-move) var(--ease);
   }
+
+  .app-nav--collapsed:not(.app-nav--sample) { inline-size: var(--sidebar-width-collapsed); }
+  .app-nav--collapsed:not(.app-nav--sample) .nav__brand { padding: var(--space-8); }
+  .app-nav--collapsed:not(.app-nav--sample) .nav__brand-row { justify-content: center; }
+  .app-nav--collapsed:not(.app-nav--sample) .brand { display: none; }
+  .app-nav--collapsed:not(.app-nav--sample) .nav__collapse { flex: none; }
+  .app-nav--collapsed:not(.app-nav--sample) .nav__link {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0fr);
+    gap: 0;
+    padding-inline: 0;
+  }
+  .app-nav--collapsed:not(.app-nav--sample) .nav__link svg { justify-self: center; }
+  .app-nav--collapsed:not(.app-nav--sample) .nav__link span {
+    min-inline-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(4px);
+    white-space: nowrap;
+  }
+  .app-nav:not(.app-nav--sample) .nav__link span { transition: opacity var(--dur-fast) var(--ease), transform var(--dur-move) var(--ease); }
 }

@@ -205,6 +205,8 @@
   "component.nav.alerts": "اطلاعات",
   "component.nav.profile": "پروفائل",
   "component.nav.label": "مرکزی نیویگیشن",
+  "component.nav.collapse": "سائیڈ بار سکیڑیں",
+  "component.nav.expand": "سائیڈ بار پھیلائیں",
 
   "design.title": "ڈیزائن سسٹم",
   "design.intro": "ری فلیکس کے رنگ، خط اور اجزا 360 پکسل کی حوالہ جاتی چوڑائی پر۔",

@@ -26,6 +26,30 @@ export async function checkPersistentChrome(browser, base, failures, width) {
     await page.goto(base + '#/');
     await screenReady(page, 'S-04');
 
+    if (width >= 1024) {
+      assert.equal(await headerQuery(page).isVisible(), false);
+      await page.locator('.app-nav [data-nav-id="search"]').click();
+      await screenReady(page, 'search');
+      assert.equal(await headerQuery(page).isVisible(), true);
+      assert.equal(await headerQuery(page).evaluate((field) => field === document.activeElement), true);
+      await headerQuery(page).fill('Computer Networks');
+      await page.locator('.app-nav [data-nav-id="home"]').click();
+      await screenReady(page, 'S-04');
+      assert.equal(await headerQuery(page).isVisible(), false);
+
+      const collapse = page.getByRole('button', { name: 'Collapse sidebar', exact: true });
+      await collapse.focus();
+      await collapse.press('Enter');
+      await page.waitForFunction(() => document.querySelector('.app-nav').getBoundingClientRect().width === 96);
+      assert.equal(await page.locator('.app-nav--collapsed .nav__brand .brand').isVisible(), false);
+      assert.equal(await page.locator('.app-nav--collapsed [data-nav-id="home"] span').evaluate((label) => getComputedStyle(label).opacity), '0');
+      const expand = page.getByRole('button', { name: 'Expand sidebar', exact: true });
+      await expand.focus();
+      await expand.press('Enter');
+      await page.waitForFunction(() => document.querySelector('.app-nav').getBoundingClientRect().width === 264);
+    } else {
+      await headerQuery(page).fill('Computer Networks');
+    }
     const scroll = await page.evaluate(() => {
       const header = document.querySelector('.app-header');
       const nav = document.querySelector('.app-nav');
@@ -35,7 +59,6 @@ export async function checkPersistentChrome(browser, base, failures, width) {
       return list.scrollTop;
     });
     if (width >= 1024) assert.ok(scroll > 0);
-    await headerQuery(page).fill('Computer Networks');
 
     const clickThrough = async (path, id) => {
       await mainLink(page, path).click();
@@ -193,16 +216,20 @@ export async function checkResponsiveShell(browser, base, failures) {
     assert.ok(mobile.x < brand.x);
     await page.setViewportSize({ width: 1280, height: 750 });
     await page.waitForFunction(() => document.querySelector('[data-nav-id="settings"]').getAttribute('aria-current') === 'page');
-    const rtl = await page.locator('.app-header').evaluate((element) => {
-      const field = element.querySelector('form').getBoundingClientRect();
-      const nav = document.querySelector('.app-nav').getBoundingClientRect();
+    const rtlNav = await page.locator('.app-nav').evaluate((element) => {
+      const nav = element.getBoundingClientRect();
       const rail = document.querySelector('.nav__rail').getBoundingClientRect();
       const link = document.querySelector('[data-nav-id="settings"]').getBoundingClientRect();
-      return { fieldGap: field.left - element.getBoundingClientRect().left, navRight: nav.right, railRight: rail.right, linkRight: link.right };
+      return { navRight: nav.right, railRight: rail.right, linkRight: link.right };
     });
-    assert.equal(rtl.fieldGap, 24);
-    assert.equal(rtl.navRight, 1280);
-    assert.equal(rtl.railRight, rtl.linkRight);
+    assert.equal(rtlNav.navRight, 1280);
+    assert.equal(rtlNav.railRight, rtlNav.linkRight);
+    await page.locator('.app-nav [data-nav-id="search"]').click();
+    await screenReady(page, 'search');
+    assert.equal(await headerQuery(page).isVisible(), true);
+    const fieldGap = await page.locator('.app-header').evaluate((element) =>
+      element.querySelector('form').getBoundingClientRect().left - element.getBoundingClientRect().left);
+    assert.equal(fieldGap, 24);
 
     await page.goto(base + '#/login');
     await screenReady(page, 'S-03');

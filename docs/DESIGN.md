@@ -128,24 +128,28 @@ locales. **No all-caps eyebrows.**
 
 The signed-in layout stays mounted across routes. It keeps the sidebar's scroll position and search
 text across signed-in routes. Entering a public screen resets the search text. Splash, onboarding, sign-in and the design-system gallery
-have separate layouts. The signed-in keyboard order is skip link, header search field and its
-buttons, screen content, then navigation. The skip link focuses main below the sticky header.
+have separate layouts. On desktop the header search is shown on `/search`; the sidebar Search link
+opens that route and focuses the field. On phone, the header search remains visible. The signed-in
+keyboard order is skip link, visible header controls, screen content, then navigation. The skip link
+focuses main below any visible sticky header.
 
 - **Phone: four-item bottom bar** (Home, Search, Alerts, Profile) on `--surface-dark`. The travelling
   3 px `--accent-on-dark` rail sits on the selected item's top edge. Each item is ≥ 48 px tall,
   with an icon and a label.
-- **Desktop: dark sidebar at inline start**, 264 px, full viewport height (`position: sticky; top: 0; height:
-  100dvh`) as a flex column with a **fixed brand row** and a **scrollable nav list** using a blue-on-dark
-  scrollbar. The list holds the four destinations plus the five sections (My Progress, Registration,
+- **Desktop: dark sidebar at inline start**, 264 px expanded or 96 px collapsed, full viewport height
+  (`position: sticky; top: 0; height: 100dvh`) as a flex column with a fixed brand row and a
+  **scrollable nav list** using a blue-on-dark scrollbar. The arrow beside the logo collapses the
+  sidebar; in the collapsed state the arrow takes the logo's place and the navigation is an icon rail.
+  The list holds the four destinations plus the five sections (My Progress, Registration,
   Fees, Requests & Alerts, Settings & Help). The rail sits on the selected row's inline-start edge,
   mirrored in Urdu. Both layouts set `aria-current="page"` at the destination and
   `aria-current="location"` on related screens, such as Marks under Home on phone.
-- **Sticky header:** on desktop it spans the content column on `--bg`, with the global search field
-  at inline end and width `clamp(16rem, 30vw, 24rem)`. Below 1024 px, the header is a full-width
+- **Sticky header:** on desktop it spans the content column on `--bg` only on `/search`, with the global
+  search field at inline end and width `clamp(16rem, 30vw, 24rem)`. Below 1024 px, the header is a full-width
   `--surface-dark` strip with safe-area padding, branding at inline start and search filling the
   remaining width. Below 420 px only the mark is visible. The strip reaches both viewport edges and
-  starts at the top, including on Home and intermediate widths. The header takes up space in the
-  layout, and the document reserves its measured height for focus and skip-link scrolling.
+  starts at the top, including on Home and intermediate widths. The document reserves the visible
+  header's measured height for focus and skip-link scrolling.
 - **Logo** (from `docs/assets/logo.png`, the group's brand artwork; its gradient is brand art, not UI
   colour): **full logo** (R mark + "ReFlex" + "Student Portal") on light surfaces: Splash, Onboarding
   card 1, Login. The transparent **R mark** sits directly on the dark surface, at 40 px in the
@@ -163,7 +167,7 @@ buttons, screen content, then navigation. The skip link focuses main below the s
 | **Button** | Primary: `--accent` fill, white text. Secondary: `--surface` with 1 px `--control-line` border, `--ink` text. Text: underlined `--accent`. All 10 px radius, ≥ 48 px. States: default, pressed (darken 8%), disabled, loading (spinner + `aria-busy`, label kept) |
 | **Input** | Label above (Body strong), 1 px `--control-line` border, 10 px radius, 48 px. Focus: 2 px `--accent`. Error: 2 px `--error` border plus icon and message below. **Underline field** for the single most important input on a form (roll number on Login): no box, 1 px rule thickening to 2 px `--accent` on focus |
 | **Search field** | The one exception to "label above": a boxed 52 px field (surface fill, 1 px `--control-line`, 10 px radius) with the **magnifier at inline start**, placeholder "Search courses, fees, terms" (S-12: "Search the course catalogue by name or code"), and a clear (×) button at inline end once text is typed. Focus: 2 px `--accent` on light and `--accent-on-dark` on the dark header. A visually hidden `<label>` gives the field its accessible name. The header field is the single global input, including on /search, and the Search tab opens /search and focuses it. The S-12 and S-21 filters are scoped to their own content |
-| **App header** | Keeps global search visible on every signed-in route. Search accepts a URL query on /search, keeps its typed text through other signed-in navigation, and can search saved data offline. Chrome remains static during screen changes. |
+| **App header** | On desktop, global search appears on /search; the sidebar Search link opens and focuses it. On smaller screens, the header field stays visible. Search accepts a URL query on /search, keeps typed text through signed-in navigation, and can search saved data offline. Chrome remains static during screen changes. |
 | **Navigation item** | Inactive label: Rubik 500 and `--text-on-dark-2`; Urdu uses the locale font. Inactive hover or focus: white label and a faint fill. Selected: rectangular `--nav-active-fill` with square corners, white 700 label, 2.5 px icon stroke, 3 px cyan rail. Focus adds a 2 px cyan outline inside the target. |
 | **Status mark** | Flat rectangle, 6 px radius, 1 px semantic border, tint fill, **line icon + word**: Safe (check), At risk (triangle), Below threshold (octagon-x), New (dot), Draft (pencil), Not published (clock). Never a pill |
 | **Segmented control** | One style everywhere (S-08 targets, S-20 language and text size, A/B tabs). Track: `--surface` with 1 px `--control-line` border, 10 px radius, 4 px inner padding. Segments ≥ 48 px tall, Rubik 500 `--ink`. **Active segment = filled `--accent` tile (8 px radius) with white Rubik 700 text** (5.29:1) and a check icon for selection that doesn't rely on colour; the fill slides between segments over `--dur-move`. Pressed inactive segment: `--mist-blue` fill. Not a pill |
