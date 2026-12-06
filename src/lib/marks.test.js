@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { weightedTotal, requiredScore, unpublishedAssessments } from './marks.js';
+import { weightedTotal, requiredScore, marksNeeded, unpublishedAssessments } from './marks.js';
 import { PROJECTION } from './constants.js';
 
 const published = (name, weight, obtained, max) =>
@@ -74,6 +74,24 @@ describe('requiredScore', () => {
 
   test('a nonsense target is refused, not clamped', () => {
     assert.equal(requiredScore([pending('Final', 100, 100)], 150).status, PROJECTION.INSUFFICIENT_DATA);
+  });
+});
+
+describe('marksNeeded', () => {
+  test('converts the required percentage to points of remaining weight', () => {
+    assert.deepEqual(marksNeeded(66, 50), { needed: 33, weight: 50 });
+    assert.deepEqual(marksNeeded(50, 12.5), { needed: 6.25, weight: 12.5 });
+  });
+
+  test('preserves valid boundary scores', () => {
+    assert.deepEqual(marksNeeded(0, 50), { needed: 0, weight: 50 });
+    assert.deepEqual(marksNeeded(100, 50), { needed: 50, weight: 50 });
+  });
+
+  test('will not produce a figure from missing or invalid inputs', () => {
+    for (const [percent, weight] of [[null, 50], [NaN, 50], [101, 50], [-1, 50], [66, 0], [66, Infinity]]) {
+      assert.equal(marksNeeded(percent, weight), null);
+    }
   });
 });
 

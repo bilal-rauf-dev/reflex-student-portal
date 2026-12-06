@@ -41,6 +41,16 @@ export function unpublishedAssessments(assessments) {
 }
 
 /**
+ * Converts a valid projection percentage into points of the remaining course weight.
+ * A zero requirement is meaningful. Missing or invalid inputs produce no figure.
+ */
+export function marksNeeded(requiredPercent, remainingWeight) {
+  if (!Number.isFinite(requiredPercent) || requiredPercent < 0 || requiredPercent > 100 ||
+      !Number.isFinite(remainingWeight) || remainingWeight <= 0) return null;
+  return { needed: (requiredPercent / 100) * remainingWeight, weight: remainingWeight };
+}
+
+/**
  * The minimum average score, as a percentage, still needed across the unpublished
  * assessments to reach a target percentage for the course.
  *

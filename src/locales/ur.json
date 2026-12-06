@@ -68,6 +68,7 @@
   "marks.classAverage": "ترمیم شدہ کلاس اوسط: {average}%",
   "marks.target.label": "مطلوبہ گریڈ",
   "marks.projection.ok": "{target}% تک پہنچنے کے لیے آپ کو باقی اسیسمنٹس میں {required}% چاہیے۔",
+  "marks.projection.weighted": "کل {target} نمبر حاصل کرنے کے لیے باقی {weight} نمبروں میں سے {needed} درکار ہیں۔",
   "marks.projection.ok.secured": "باقی اسیسمنٹس میں کچھ بھی ہو، {target}% آپ پہلے ہی حاصل کر چکے ہیں۔",
   "marks.projection.unreachable": "{course} میں {target}% اب ممکن نہیں رہا، چاہے باقی تمام اسیسمنٹس میں پورے نمبر آ جائیں۔",
   "marks.projection.unreachable.nextStep": "کم ہدف منتخب کریں تاکہ اس کے لیے درکار نمبر دیکھے جا سکیں۔",

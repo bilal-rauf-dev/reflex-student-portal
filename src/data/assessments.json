@@ -222,5 +222,37 @@
     "obtainedScore": null,
     "maxScore": 100,
     "publishedAt": null
+  },
+  {
+    "courseId": "CS2006",
+    "name": "Quiz",
+    "weight": 10,
+    "obtainedScore": 8,
+    "maxScore": 10,
+    "publishedAt": "2026-09-10"
+  },
+  {
+    "courseId": "CS2006",
+    "name": "Assignment",
+    "weight": 15,
+    "obtainedScore": 11,
+    "maxScore": 15,
+    "publishedAt": "2026-09-29"
+  },
+  {
+    "courseId": "CS2006",
+    "name": "Sessional I",
+    "weight": 25,
+    "obtainedScore": 18,
+    "maxScore": 25,
+    "publishedAt": "2026-10-20"
+  },
+  {
+    "courseId": "CS2006",
+    "name": "Final",
+    "weight": 50,
+    "obtainedScore": null,
+    "maxScore": 50,
+    "publishedAt": null
   }
 ]

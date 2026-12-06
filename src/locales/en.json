@@ -68,6 +68,7 @@
   "marks.classAverage": "Modified class average: {average}%",
   "marks.target.label": "Target grade",
   "marks.projection.ok": "You need {required}% across the remaining assessments to reach {target}%.",
+  "marks.projection.weighted": "You need {needed} of {weight} remaining marks to reach a total of {target}.",
   "marks.projection.ok.secured": "You have already secured {target}%, whatever happens in the remaining assessments.",
   "marks.projection.unreachable": "{target}% is no longer reachable in {course}, even with full marks on everything remaining.",
   "marks.projection.unreachable.nextStep": "Choose a lower target to see what it needs.",

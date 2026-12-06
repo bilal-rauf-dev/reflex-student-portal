@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import {
   summariseLectures, calculateHeadroom, classifyRisk, attendancePercentage,
-  weightedTotal, requiredScore, unpublishedAssessments,
+  weightedTotal, requiredScore, marksNeeded, unpublishedAssessments,
   calculateCGPA, creditsRemaining, daysUntil, formatDate,
   translate, pluralKey, ATTENDANCE_THRESHOLD, PROJECTION,
 } from '../src/lib/index.js';
@@ -78,12 +78,16 @@ for (const e of enrolments) {
     }
   }
 
-  const target = 80;
+  const target = course.code === 'CS2006' ? 70 : 80;
   const p = requiredScore(mine, target);
   if (p.status === PROJECTION.OK) {
     console.log(`  ${p.requiredPercent === 0
       ? t('marks.projection.ok.secured', { target })
       : t('marks.projection.ok', { required: round(p.requiredPercent), target })}`);
+    if (p.requiredPercent > 0) {
+      const { needed, weight } = marksNeeded(p.requiredPercent, totals.totalWeight - totals.publishedWeight);
+      console.log(`  ${t('marks.projection.weighted', { needed: round(needed), weight, target })}`);
+    }
   } else {
     console.log(`  ${t(`marks.projection.${p.status}`, { target, course: course.code })}`);
     if (p.status === PROJECTION.UNREACHABLE) console.log(`  ${t('marks.projection.unreachable.nextStep')}`);
