@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { build, preview } from 'vite';
 
@@ -9,7 +10,9 @@ export async function withPreview(run, { base } = {}) {
     const source = process.env.REFLEX_PLAYWRIGHT_MODULE;
     const { chromium } = source ? await import(pathToFileURL(source).href) : await import('playwright');
     const executablePath = process.env.REFLEX_CHROMIUM_EXECUTABLE;
-    const browser = await chromium.launch(executablePath ? { executablePath } : {});
+    const launch = executablePath ? { executablePath }
+      : existsSync(chromium.executablePath()) ? {} : { channel: 'chrome' };
+    const browser = await chromium.launch(launch);
     try {
       const configuredBase = server.config.base.startsWith('/') ? server.config.base : '/';
       const address = server.httpServer.address();

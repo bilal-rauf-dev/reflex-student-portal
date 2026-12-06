@@ -39,7 +39,7 @@ const statuses = ['safe', 'at-risk', 'below', 'new', 'draft', 'not-published', '
 
 function Frame({ name, children }) {
   const { t } = useTranslation();
-  return <section className="design-frame" aria-label={t(`design.heading.${name}`)}>
+  return <section className="design-frame" data-component-group={name} aria-label={t(`design.heading.${name}`)}>
     <h2>{t(`design.heading.${name}`)}</h2>
     {children}
   </section>;
@@ -136,6 +136,7 @@ export function DesignSystem() {
   const dashboard = buildDashboard(data, now);
   const cgpa = cgpaTrend(data.gradeRecords).filter(({ cgpa }) => cgpa !== null).map(({ cgpa }) => cgpa);
   const [target, setTarget] = useState(70);
+  const [searchSample, setSearchSample] = useState(cn.code);
   const [toggles, setToggles] = useState([true, false]);
   const [toast, setToast] = useState(null);
   const attendanceLink = { to: '/attendance/CS3001', label: t('design.sample.checkAttendance') };
@@ -173,7 +174,10 @@ export function DesignSystem() {
       </Frame>
       <Frame name="button"><Buttons /></Frame>
       <Frame name="input"><Inputs /></Frame>
-      <Frame name="search"><SearchField /></Frame>
+      <Frame name="search">
+        <SearchField />
+        <Sample label={t('design.state.filled')}><SearchField value={searchSample} onChange={setSearchSample} /></Sample>
+      </Frame>
       <Frame name="status">{statuses.map((status) => <StatusMark key={status} status={status} />)}</Frame>
       <Frame name="segments">
         <SegmentedControl label={t('marks.target.label')} options={targets} value={target} onChange={setTarget} />
@@ -259,7 +263,7 @@ export function DesignSystem() {
         </Sample>
       </Frame>
     </div>
-    <section className="design-frame design-checklist">
+    <section className="design-frame design-checklist" data-component-group="checklist">
       <h2>{t('design.heading.checklist')}</h2>
       <ul>{checklist.map((item) => <li key={item}>
         <label><input type="checkbox" />{t(`design.checklist.${item}`)}</label>
