@@ -139,7 +139,7 @@ function CourseSwitcher({ code }) {
         <div className="alt-calendar" aria-label={current.label}>
           {week.map((day) => <span className="type-caption" key={day}>{t(`registration.day.${day}`)}</span>)}
           {current.cells.map((cell) => <div key={cell.id} className="alt-calendar__day">
-            {cell.day && <bdi className="type-value">{cell.day}</bdi>}
+            {cell.day > 0 && <bdi className="type-value">{cell.day}</bdi>}
             {cell.records?.length > 0 && <ClassGrid classes={cell.records} legend={false} />}
           </div>)}
         </div>

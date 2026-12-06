@@ -47,7 +47,7 @@ export function Projection({ course, target, updated }) {
     {target === null ? <p>{t('marks.screen.pick')}</p> : <>
       <div className="screen-between">
         <h2>{t('marks.screen.target', { target })}</h2>
-        {updated && <span key={updated} className="type-caption screen-updated">{t('marks.screen.updated')}</span>}
+        {updated > 0 && <span key={updated} className="type-caption screen-updated">{t('marks.screen.updated')}</span>}
       </div>
       {points ? <>
         <div className="screen-inline screen-hero">
