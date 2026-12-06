@@ -10,7 +10,7 @@ html[data-route-motion="tab"] { --route-shift: 0px; --route-blur: 0px; }
 html[data-route-motion][data-route-engine="css"] .shell__screen {
   animation: route-enter var(--dur-move) var(--ease) backwards;
 }
-::view-transition-old(root), ::view-transition-new(root),
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root),
 ::view-transition-group(app-header), ::view-transition-group(app-nav),
 ::view-transition-old(app-header), ::view-transition-new(app-header),
 ::view-transition-old(app-nav), ::view-transition-new(app-nav) {

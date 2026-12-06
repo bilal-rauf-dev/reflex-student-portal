@@ -65,9 +65,9 @@ export const router = createHashRouter([{
   element: <App />,
   children: [
     { path: '/design-system', element: <DesignSystem /> },
-    { element: <AppShell publicScreen />, children: screens.filter((screen) => screen.public).map((screen) => screenRoute(screen)) },
+    { element: <AppShell key="public" publicScreen />, children: screens.filter((screen) => screen.public).map((screen) => screenRoute(screen)) },
     {
-      element: <AppShell />,
+      element: <AppShell key="signed-in" />,
       children: [
         screenRoute(globalSearchScreen, { content: GlobalSearch }),
         ...screens.filter((screen) => !screen.public).map((screen) => screenRoute(screen)),

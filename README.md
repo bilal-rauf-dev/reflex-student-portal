@@ -160,7 +160,7 @@ npm run shots
 
 `npm run shots` builds and serves the production preview itself. It uses an installed Google Chrome
 if Playwright Chromium is unavailable. Run `npm run check:phase4` to exercise the three core flows,
-keyboard overlays, reduced motion and offline reopening.
+keyboard overlays, persistent navigation, narrow headers, Urdu layout, reduced motion and offline reopening.
 
 To try production offline behavior, run `npm run preview:app`, open the printed URL once online,
 and let the service worker finish installing before going offline.
@@ -214,6 +214,21 @@ reset on reload. Open `/#/search` for global search, `/#/alt` for the three A/B 
 | GitHub Pages publication | Partly | The deploy workflow is ready for repository configuration and review. |
 
 ---
+
+## Critique-driven changes
+
+Five participants preferred version A for Home (4–1), Attendance Detail (3–2) and Marks Projection
+(4–1). Version A remains the default for all three.
+
+| Change | Evidence | Screens affected |
+| :--- | :--- | :--- |
+| Give the selected navigation item a filled tile, bold label, heavier icon and a travelling rail | A/B participant: “The bottom navbar needs better selection design.” | All signed-in screens |
+| Keep the header and navigation steady during transitions and retain sidebar scroll | Group review found the chrome remounted during navigation | All signed-in screens |
+| Move global search to a sticky header and focus it from the Search tab | Group review found it limited to the desktop sidebar | All signed-in screens, including global search |
+| Use an edge-to-edge dark header below 1024 px | Group review found a light strip above Home and inset edges at intermediate widths | All signed-in screens on narrow viewports |
+| Place the transparent mark directly on the dark surface | Group review traced the white tile to the brand container | Mobile header and desktop sidebar |
+
+[Before and after captures at 375 and 1280 px](docs/assets/hifi/INDEX.md#critique-comparisons)
 
 ## 🔒 Scope
 

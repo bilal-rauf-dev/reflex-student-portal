@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkFallbackMotion, checkPersistentChrome, checkResponsiveShell } from './check-critique.mjs';
 import { collectBrowserErrors, screenReady, withPreview } from './browser-preview.mjs';
 
 const named = (root, role, name) => root.getByRole(role, { name, exact: true });
@@ -12,7 +13,7 @@ async function keyActivate(control, key = 'Enter') {
 await withPreview(async (browser, base) => {
   const failures = [];
   for (const width of [360, 1280]) {
-    const context = await browser.newContext({ viewport: { width, height: width === 1280 ? 600 : 800 }, reducedMotion: 'reduce' });
+    const context = await browser.newContext({ viewport: { width, height: width === 1280 ? 480 : 800 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     collectBrowserErrors(page, failures);
     const open = (path) => page.goto(base + '#' + path);
@@ -91,27 +92,9 @@ await withPreview(async (browser, base) => {
     console.log(`T1–T3, keyboard, Search and reduced motion verified at ${width} px.`);
   }
 
-  const animated = await browser.newContext({ reducedMotion: 'no-preference' });
-  const motionPage = await animated.newPage();
-  await motionPage.addInitScript(() => {
-    const transition = document.startViewTransition?.bind(document);
-    if (!transition) return;
-    window.reflexTransitions = 0;
-    document.startViewTransition = (...args) => {
-      window.reflexTransitions += 1;
-      return transition(...args);
-    };
-  });
-  collectBrowserErrors(motionPage, failures);
-  await motionPage.goto(base + '#/');
-  await screenReady(motionPage, 'S-04');
-  await named(motionPage, 'link', 'Check attendance').click();
-  await screenReady(motionPage, 'S-06');
-  await motionPage.waitForFunction(() => document.querySelector('.type-hero').textContent === '2');
-  assert.equal(await motionPage.locator('html').getAttribute('data-route-motion'), 'forward');
-  const transitions = await motionPage.evaluate(() => window.reflexTransitions);
-  if (transitions !== undefined) assert.ok(transitions > 0);
-  await animated.close();
+  for (const width of [375, 1280]) await checkPersistentChrome(browser, base, failures, width);
+  await checkFallbackMotion(browser, base, failures);
+  await checkResponsiveShell(browser, base, failures);
 
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -124,6 +107,10 @@ await withPreview(async (browser, base) => {
   await screenReady(reopened, 'S-06', 'offline');
   await reopened.locator('.offline-banner').waitFor();
   assert.equal(await reopened.locator('.type-hero').innerText(), '2');
+  await reopened.locator('#app-search').fill('Computer Networks');
+  await reopened.locator('#app-search').press('Enter');
+  await screenReady(reopened, 'search', 'offline');
+  await reopened.getByRole('link', { name: 'Computer Networks', exact: true }).waitFor();
   await context.close();
   console.log('An offline tab reopened with the cached production shell under the project base path.');
   assert.deepEqual(failures, []);
