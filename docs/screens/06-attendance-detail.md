@@ -46,6 +46,8 @@ Example screen `/#/attendance/CS3001`. Append `?state=` and the state name for t
 | Offline | Offline banner with records available after reopening a precached production build | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Computer Networks is ready.” |
 | Disabled | Unavailable control and next step | “The action for Computer Networks is unavailable. Wait for the record from the course instructor.” |
+| Full log overlay | Bottom sheet or desktop side panel with all 36 held classes | “Full log” with a date, topic, and presence label on each row. |
+| Set alert overlay | Course-level switch, threshold and Save | “Alert me when 2 or fewer classes are left.” Saving an opt-in shows “Alert set for Computer Networks”. |
 
 ## Data
 
@@ -70,13 +72,13 @@ Example screen `/#/attendance/CS3001`. Append `?state=` and the state name for t
 | --- | --- | --- | --- | --- |
 | Held-class square | Icon button | Shows the date and topic in a toast | The accessible name gives the class number and presence state. Upcoming squares are static | Date and topic or Topic not recorded |
 | Full log | Pinned primary button | Opens the complete held-class sheet | Escape or Close dismisses it | All held dates, topics, and statuses appear |
-| Close | Sheet button | Dismisses the full log | Restores focus to Full log | Previous view resumes |
+| Close | Sheet button | Dismisses the open sheet | Restores focus to Full log or Set alert | Previous view resumes |
 | Set alert | Action-bar button | Opens a per-course attendance alert sheet | The initial switch value comes from saved preferences | Course and alert threshold are visible |
 | Attendance at risk | Switch | Changes the selected course’s alert preference | Save persists the change | On or Off is visible |
 | Save | Primary button in sheet | Persists the selected course’s setting | Reads the same preferences as S-18 | Alert set for Computer Networks |
 | All alert settings | Text link in sheet | Opens /settings/notifications#attendance-at-risk | The attendance category aggregates saved course opt-ins | The attendance row is highlighted |
 | View the official record | Text link | Opens the official student portal | Next to the Estimate label | Official portal opens |
-| Toast dismiss | Icon button | Dismisses the selected class details | The toast also dismisses after five seconds | Grid remains in view |
+| Toast dismiss | Icon button | Dismisses the selected class details | The toast also dismisses after six seconds | Grid remains in view |
 | Skip to content | Keyboard link | Moves focus into the main region | Appears on focus | Main content receives focus |
 | Attendance | Labelled back link | Opens the parent screen | Starts the parent route rather than relying on browser history | Parent screen opens |
 | Home | Navigation link | Opens the Launchpad | On mobile bar and desktop sidebar | Active rail moves to Home |
@@ -102,6 +104,10 @@ Example screen `/#/attendance/CS3001`. Append `?state=` and the state name for t
 | `attendance.term` | Class by class | کلاس وار ریکارڈ |
 | `attendance.tapClass` | Tap a square for its date and topic. | تاریخ اور موضوع کے لیے خانے پر دبائیں۔ |
 | `attendance.setAlert` | Set alert | اطلاع مقرر کریں |
+| `attendance.alertThreshold` | Alert me when {count} or fewer classes are left | جب {count} یا کم کلاسیں باقی ہوں تو مجھے اطلاع دیں |
+| `attendance.alertSet` | Alert set for {course} | {course} کی اطلاع مقرر ہو گئی |
+| `attendance.alertCleared` | Alert turned off for {course} | {course} کی اطلاع بند ہے |
+| `attendance.allAlertSettings` | All alert settings | اطلاعات کی تمام ترتیبات |
 | `attendance.fullLog` | Full log | مکمل ریکارڈ |
 | `attendance.noTopic` | Topic not recorded | موضوع درج نہیں |
 | `attendance.classToast` | {date} · {topic} | {date} · {topic} |

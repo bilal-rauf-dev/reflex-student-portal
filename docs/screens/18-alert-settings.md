@@ -17,7 +17,7 @@ Which changes should ReFlex alert me about?
 
 ## Below the answer
 
-Five opt-in rows have On/Off words. A deep link highlights Attendance at risk. Browser permission denial adds an explanation without hiding the toggles.
+Five opt-in rows have On/Off words. The All alert settings link from S-06 highlights Attendance at risk and shows whether any course-specific opt-in is saved. Browser permission denial adds an explanation without hiding the toggles.
 
 ## Navigation
 
