@@ -393,24 +393,102 @@ Acceptance: each B is usable end to end at 360px, A routes unchanged, npm run bu
 
 ---
 
-## Prompt 5: Screenshots, deploy, README
+## Prompt 5: Fixes, offline, screenshots, deploy, README
 
 ```
-Continue on feat/phase4-app.
+Continue on feat/phase4-app. docs/DESIGN.md and docs/phase4/CODEX_PROMPTS.md have uncommitted
+updates from the group: commit them first as "docs(design): apply group review to design system".
+Then read docs/DESIGN.md again in full before step 0; sections 4, 6, 7, 8 and 9 changed.
+This is a long task: do steps 0a-0m, then 1, 2, 3, in that order, committing as you go, so a
+cut-off still leaves every finished step committed and working.
+
+0. FIXES FOUND IN REVIEW (commit as fix(...) before anything else; add tests where logic changes):
+   a. S-08: src/modules/shell/Marks.jsx renders a stray "0" in the result card on first load,
+      because `{updated && …}` renders the number 0. Use `updated > 0 &&`. Check the whole codebase
+      for the same `{number && …}` pattern.
+   b. S-06 (and anywhere else): the At-risk StatusMark stretches to the full width of the
+      column. Status marks are inline, sized to their content (DESIGN.md section 7); fix it in
+      StatusMark.css (e.g. align-self:flex-start / inline-flex / width:fit-content), not per screen.
+   c. Bottom-nav "Search" currently opens /registration/search (S-12 Course Search). Per the Phase 2
+      IA, Search is GLOBAL: add a /search route (no new screen number; it is the global search
+      embedded from Home) with one underline search field and grouped results for courses, fees,
+      requests and glossary terms, each deep-linking to its screen, plus a no-results state linking
+      to the core sections. Point the Search tab there. S-12 stays the registration course search,
+      reached from "+ Add course" on S-11. If grouped global results already exist inside S-12,
+      move them to /search.
+   d. Loading states show "Waiting for records from the course instructor." under
+      "Loading attendance…". That sentence is empty-state copy; loading states show only the
+      skeleton + "Loading …" label. Check every screen.
+   e. OFFLINE (FR-37 is a Must): add a hand-written service worker (public/sw.js, registered in
+      main.jsx only in production builds and only when 'serviceWorker' in navigator) that precaches
+      the built app shell and assets on install (read the file list from the Vite manifest or a
+      generated list) and serves cache-first for same-origin GET requests, so the app reopens offline
+      with the last synced data and the OfflineBanner. Bump a cache version on each build. It must
+      work under the GitHub Pages sub-path /reflex-student-portal/. Update S-xx status notes.
+   GROUP REVIEW CHANGES. docs/DESIGN.md was updated for each of these; follow its exact specs:
+   g. SEARCH FIELD (DESIGN.md section 7 "Search field"): every search box (/search, S-12, S-21,
+      the sidebar) shows the magnifier icon and the placeholder INSIDE the box, plus a clear (×)
+      button once text is typed. Replace the visible label above with a visually hidden <label>.
+      Build it once as a SearchField component and reuse it.
+   h. SCROLLBARS (DESIGN.md section 4): style every scroll container globally in base.css:
+      thin, transparent track, blue thumb (--accent on light, --accent-on-dark inside the dark
+      sidebar), Firefox (scrollbar-width/scrollbar-color) and WebKit (::-webkit-scrollbar*) both.
+   i. SIDEBAR (DESIGN.md section 6): the desktop sidebar is sticky at full viewport height; the
+      brand row stays fixed at the top and ONLY the nav list scrolls (overflow-y:auto). The logo
+      must never scroll out of view. Verify at 1280x600.
+   j. LOGO (DESIGN.md section 6): copy docs/assets/logo.png (2051x767 RGBA, the group's real
+      logo) into public/ as logo-full.png. Make public/logo-mark.png containing ONLY the "R" mark
+      (left part, roughly x 150-715, y 120-600; trim to its real bounds, transparent background,
+      exported at 512x512 padded) using a small one-off script with sharp as a dev dependency
+      (scripts/make-logo-mark.mjs, committed). Look at the result and confirm no wordmark pixels
+      remain. Use the full logo on Splash, Onboarding card 1 and Login (light); use the R mark in a
+      white 10px-radius tile + "ReFlex" in white Rubik 700 in the sidebar brand row and at the top
+      of Home on phone; set the favicon and apple-touch-icon to the mark. Replace every plain-text
+      "ReFlex" brand spot. alt="ReFlex".
+   k. SET ALERT AND FULL LOG AS OVERLAYS (DESIGN.md sections 7 "Action bar" and "Dialog / sheet",
+      and section 9 S-06): the pinned actions on S-06 (and every screen with pinned actions:
+      S-11 Save draft, S-16 Submit) sit in an Action bar overlay floating above the content, and
+      the screen content gets matching bottom padding so the last card is never hidden behind it.
+      "Full log" opens a bottom sheet (phone) or right side panel (desktop) with all classes.
+      "Set alert" opens a sheet with the Attendance-at-risk toggle for THIS course, the threshold
+      line, Save (toast "Alert set for <course>") and an "All alert settings" link to S-18. It must
+      write the same preference S-18 reads, so S-18 shows it On afterwards. Both sheets: focus
+      trap, Esc and scrim close, focus returns to the button. Update docs/screens/06-*.md and
+      18-*.md to match (arrival paths, elements, states).
+   l. SEGMENTED CONTROL (DESIGN.md section 7): change the one SegmentedControl component so the
+      active segment is a filled --accent tile with white Rubik 700 text and a check icon, inside a
+      bordered track with 4px padding; the fill slides between segments. This applies everywhere
+      it is used (S-08 targets, S-20 language and text size, alt routes). Update /design-system.
+   m. MOTION (DESIGN.md section 8, the whole table): implement directional route transitions
+      (View Transitions API with a CSS fallback; forward slides from +16px, back from -16px, tab
+      changes fade), the shared-element headroom number from the Home card to S-06, sheet, dialog
+      and toast motion, sliding segmented fill, skeleton cross-fade, milestone bar, ring and
+      sparkline grow-in, hero number count-up (final value only for screen readers), and 0.98
+      press scale. Put the motion tokens in tokens.css. EVERYTHING must be disabled under
+      prefers-reduced-motion. Animate only opacity/transform/filter. No bounce or spring.
+      Screenshots in step 1 must be taken AFTER animations finish (or with reduced motion
+      emulated), so figures show final values.
+   f. Run the full Phase 4 check again: T1, T2, T3 at 360 and 1280 px; Set alert and Full log
+      sheets open and close by keyboard; reduced-motion run shows no animation; no console errors.
+      Commit each of a-m separately (fix/feat with the right scope).
 
 1. SCREENSHOTS: add Playwright (dev dependency) and scripts/screenshots.mjs (npm run shots) that
    builds, serves the preview, and captures PNGs at 360x800 (deviceScaleFactor 2) into
    docs/assets/hifi/: every route S-01..S-21 in default state, every ?state= variant for S-03,
-   S-06, S-08, S-11 and any other screen that implements it, the app-wide states, the Urdu
-   version of S-06, the three A/B pairs, /design-system (full page), and 1280x800 desktop shots
-   of S-04 and S-06. Filenames: s-06-attendance-detail__error.png etc. Also write
+   S-06, S-08, S-11 and any other screen that implements it, the app-wide states, /search, the
+   Urdu version of S-06, the three A/B pairs (/alt/*), /design-system (full page, plus one PNG per
+   component group for the report), full-page scrolling shots of S-04, S-06, S-08 and S-11, and
+   1280x800 desktop shots of S-04, S-06, S-08 and S-11 (used for Figma vs app). Wait for the
+   600 ms skeleton to finish before capturing default states. Filenames: s-06-attendance-detail__error.png etc. Also write
    docs/assets/hifi/INDEX.md listing every file with screen id and state (this becomes the state
    coverage matrix in the report).
 
 2. DEPLOY: GitHub Actions workflow .github/workflows/pages.yml that runs npm ci, npm test,
-   npm run build and deploys dist/ to GitHub Pages on push to main. HashRouter is already used so
-   refresh on deep links works. Note in the final message the Settings steps a human must do
-   (Pages source = GitHub Actions; repo public).
+   npm run build and deploys dist/ to GitHub Pages on push to main, plus workflow_dispatch so it
+   can be run by hand. Set Vite base so assets load under /reflex-student-portal/. HashRouter is
+   already used so refresh on deep links works. Do NOT push or merge; the group pushes the branch
+   and merges it into main through a pull request. Note in the final message the Settings steps a
+   human must do (Pages source = GitHub Actions; repo public).
 
 3. README: update for Phase 4. Phase badge 4 of 5; live URL placeholder
    https://bilal-rauf-dev.github.io/reflex-student-portal/; "Run it" section that actually works

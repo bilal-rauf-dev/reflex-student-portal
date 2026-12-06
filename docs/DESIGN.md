@@ -101,6 +101,11 @@ locales. **No all-caps eyebrows.**
   `--line` border on a scrim of `--surface-dark` at 45%.
 - Spacing: 4 px base on an 8 px rhythm (4, 8, 12, 16, 24, 32, 48). Whitespace sits **between** cards;
   inside them information can be dense. Card padding is 16 on phone and 24 on desktop. The grid gap is 12 on phone and 16 on desktop.
+- **Scrollbars (every scroll container):** thin, with a **transparent track** and a **blue thumb**:
+  `--accent` (`#1565E0`, 4.93:1 on `--bg`) on light surfaces and `--accent-on-dark` (`#12A5D9`,
+  5.82:1) inside the dark sidebar and sheets on dark. 8 px wide, 999 px thumb radius (a scrollbar thumb
+  is a control, so it's exempt from the no-pill rule), no arrows. Use `scrollbar-width: thin;
+  scrollbar-color: <thumb> transparent` plus the `::-webkit-scrollbar*` equivalents.
 
 ---
 
@@ -119,10 +124,17 @@ locales. **No all-caps eyebrows.**
 - **Phone: four-item bottom bar** (Home, Search, Alerts, Profile) on `--surface-dark`. Inactive is
   `--text-on-dark-2`; active is white with a **3 px `--accent-on-dark` rail** across the top of the item.
   The rail **travels** between items (one shared element). Each item is ≥ 48 px tall, icon plus label.
-- **Desktop: dark left sidebar**, 264 px. The ReFlex wordmark in bold white, then inline search, then
-  the same four destinations plus the five sections (My Progress, Registration, Fees,
-  Requests & Alerts, Settings & Help). Active row: slim `--accent-on-dark` rail on the left edge and
-  white text, with no filled tile.
+- **Desktop: dark left sidebar**, 264 px, full viewport height (`position: sticky; top: 0; height:
+  100dvh`) as a flex column of three parts: **brand row (fixed, never scrolls)** → **nav list (the only
+  part that scrolls, `overflow-y: auto`, blue-on-dark scrollbar)** → nothing pinned below. The nav list holds
+  the inline search, then the same four destinations plus the five sections (My Progress, Registration,
+  Fees, Requests & Alerts, Settings & Help). Active row: slim `--accent-on-dark` rail on the left edge
+  and white text, with no filled tile.
+- **Logo** (from `docs/assets/logo.png`, the group's brand artwork; its gradient is brand art, not UI
+  colour): **full logo** (R mark + "ReFlex" + "Student Portal") on light surfaces: Splash, Onboarding
+  card 1, Login. **R mark** in a 40 px white tile (10 px radius) beside "ReFlex" in white Rubik 700
+  20 px on dark surfaces: the sidebar brand row and, on phone, the top of Home above the greeting
+  (32 px tile). The R mark is also the favicon and app icon. Every logo image has alt text "ReFlex".
 - **Top of every child screen:** a labelled back link "‹ Attendance" (48 px target), then an H1. No
   floating action buttons.
 
@@ -133,16 +145,18 @@ locales. **No all-caps eyebrows.**
 | Component | Spec |
 |---|---|
 | **Button** | Primary: `--accent` fill, white text. Secondary: `--surface` with 1 px `--control-line` border, `--ink` text. Text: underlined `--accent`. All 10 px radius, ≥ 48 px. States: default, pressed (darken 8%), disabled, loading (spinner + `aria-busy`, label kept) |
-| **Input** | Label above (Body strong), 1 px `--control-line` border, 10 px radius, 48 px. Focus: 2 px `--accent`. Error: 2 px `--error` border plus icon and message below. **Underline field** for the single most important input on a form (roll number on Login, the search on S-12): no box, 1 px rule thickening to 2 px `--accent` on focus |
+| **Input** | Label above (Body strong), 1 px `--control-line` border, 10 px radius, 48 px. Focus: 2 px `--accent`. Error: 2 px `--error` border plus icon and message below. **Underline field** for the single most important input on a form (roll number on Login): no box, 1 px rule thickening to 2 px `--accent` on focus |
+| **Search field** | The one exception to "label above": a boxed 52 px field (surface fill, 1 px `--control-line`, 10 px radius) with the **magnifier icon inside on the left**, placeholder "Search courses, fees, terms" (S-12: "Search by course name or code") **inside**, a clear (×) button inside on the right once text is typed, and focus at 2 px `--accent`. Accessible name via a visually hidden `<label>` (WCAG 2.5.3 / 3.3.2 satisfied by the persistent icon + label). Used on /search, S-12, S-21 and the sidebar |
 | **Status mark** | Flat rectangle, 6 px radius, 1 px semantic border, tint fill, **line icon + word**: Safe (check), At risk (triangle), Below threshold (octagon-x), New (dot), Draft (pencil), Not published (clock). Never a pill |
-| **Segmented control** | Target picker 60 / 70 / 80 / Other: one bordered row, each segment ≥ 48 px. Active = **inset 3 px bottom `--accent` rule** plus bold text, not a filled pill |
+| **Segmented control** | One style everywhere (S-08 targets, S-20 language and text size, A/B tabs). Track: `--surface` with 1 px `--control-line` border, 10 px radius, 4 px inner padding. Segments ≥ 48 px tall, Rubik 500 `--ink`. **Active segment = filled `--accent` tile (8 px radius) with white Rubik 700 text** (5.29:1) and a check icon for selection that doesn't rely on colour; the fill slides between segments over `--dur-move`. Pressed inactive segment: `--mist-blue` fill. Not a pill |
 | **Milestone bar** | Attendance and credits: square-ended flat bar, `--ink` fill on a `--line` track, a **labelled tick at 80%**, 0–100 scale. Never a capsule |
 | **Class grid** (TidyLine activity grid) | 44 px squares, 6 px radius. **Present = solid `--ink` + white check**, **Absent = 45° hatched `--ink` + cross**, **Upcoming = 1.5 px `--text-2` outline, empty**. Legend in text below |
 | **Fraction stat** | `29`/36 with the numerator bold at Display size. Used for attended/held and earned/published |
 | **Sparkline** | CGPA trend: 2 px `--ink` line with **every point labelled** with its value (ReFlex rule) and the latest point marked |
 | **Toggle** | Pill switch (allowed exception), with an "On"/"Off" word beside it |
 | **Toast** | Dark card bottom-centre above the nav, 16 px radius, message plus underlined action (Undo / View), dismiss glyph, auto-dismiss after 6 s, `role="status"` |
-| **Dialog / sheet** | `--surface`, 1 px `--line`, 16 px radius, scrim, sticky title, focus trap, Esc closes. Destructive confirm uses an `--error` text button plus a secondary Cancel |
+| **Dialog / sheet** | `--surface`, 1 px `--line`, 16 px radius, scrim, sticky title, focus trap, Esc closes. Destructive confirm uses an `--error` text button plus a secondary Cancel. **Bottom sheet** (phone) / **side panel** (desktop ≥ 1024, 420 px, from the right): grab handle, H2 title, close (×) button ≥ 48 px, its own scroll area, max 85 dvh |
+| **Action bar** (pinned actions) | An overlay that floats above the content and the bottom nav: `--surface` with a 1 px top `--line` hairline, 12 px padding, buttons side by side. Screen content gets bottom padding equal to its height, so nothing is ever hidden behind it |
 | **Empty state** | Plain card: line icon (not in a circle), H2, a sentence naming what's missing **and who supplies it**, one action |
 | **Skeleton** | Flat `--line` blocks with the visible text "Loading attendance…". No shimmer |
 | **Offline banner** | Full-width `--risk-tint` strip, risk border, cloud-off icon, "You are offline. This is the record as it was yesterday." |
@@ -155,10 +169,25 @@ Icons: **Lucide** line icons, 20–24 px, 2 px stroke, `currentColor`. No emoji,
 
 ## 8. Motion
 
-`--dur-fast: 160ms` (fades, colour), `--dur-move: 220ms` (nav rail, sheets),
-`--ease: cubic-bezier(0.2, 0, 0, 1)`. Route change: fade from `blur(4px)` over `--dur-fast`. The
-"Updated" label on S-08 fades in. No bounce, spring or stagger. Everything drops to ~0 ms under
-`prefers-reduced-motion`.
+Tokens: `--dur-fast: 160ms` (fades, colour, press), `--dur-move: 220ms` (things that travel),
+`--dur-slow: 420ms` (one-off reveals of data), `--ease: cubic-bezier(0.2, 0, 0, 1)` (decelerate and
+stop). No bounce, spring or overshoot. **Everything drops to ~0 ms under `prefers-reduced-motion`.**
+Animate only `opacity` and `transform` (plus `filter` on route change) so phones stay smooth.
+
+| Moment | Motion |
+|---|---|
+| **Route change (flow between pages)** | Forward (deeper): new screen fades in from `opacity 0, translateX(16px), blur(4px)` over `--dur-move`; Back: the same from `-16px`. Home ↔ tab changes: fade only. Use the View Transitions API when available (`document.startViewTransition`), with a CSS keyframe fallback keyed on the location |
+| **Shared element** | The hero number on the Needs-attention card morphs into the hero number on S-06 (`view-transition-name: headroom`), so the tap visibly "opens" the answer |
+| Bottom-nav rail / sidebar rail | Travels between items, `--dur-move` |
+| Bottom sheet / side panel | Slides up (phone) or in from the right (desktop) over `--dur-move`, scrim fades `--dur-fast`; reverses on close |
+| Dialog | Fade + scale 0.98 → 1, `--dur-fast` |
+| Toast | Rises 12 px + fades in, `--dur-move`; fades out |
+| Segmented control | Active fill slides to the new segment, `--dur-move` |
+| Skeleton → content | Cross-fade, `--dur-fast` |
+| Milestone bar, ring, sparkline | Grow from 0 on first view, `--dur-slow` (once per screen visit, not on re-render) |
+| Hero numbers | Count up from 0 on first view, `--dur-slow`, ending on the exact value (screen readers get the final value only, via `aria-live` off during the count) |
+| Press | Tiles, rows and buttons scale to 0.98 while pressed, `--dur-fast` |
+| "Updated" label (S-08) | Fades in, holds 1.6 s, fades out |
 
 ---
 
@@ -171,8 +200,13 @@ Icons: **Lucide** line icons, 20–24 px, 2 px stroke, `currentColor`. No emoji,
   Transcript, Degree Progress, Requests and Help (1-col white). Exactly 8 tiles, as in the lo-fi.
 - **S-06 Attendance Detail:** back link → H1 course name → unframed answer: hero "2" + "more
   classes you can miss before dropping below 80%" + At-risk mark → milestone bar with 80% tick →
-  fraction `29`/36 attended → white card "Last 12 classes" with the class grid and legend → pinned
-  "Full log" (primary) and "Set alert" (secondary).
+  fraction `29`/36 attended → white card "Last 12 classes" with the class grid and legend →
+  **action bar overlay** with "Set alert" (secondary) and "Full log" (primary). **Both open
+  overlays, not new pages:** "Full log" opens a sheet listing all 36 classes (date, topic,
+  present/absent glyph); "Set alert" opens a sheet with the "Attendance at risk" toggle for this
+  course (On/Off), the threshold line "Alert me when 2 or fewer classes are left", Save (toast "Alert
+  set for Computer Networks") and a text link "All alert settings" to S-18. Change since Phase 3
+  (where Set alert opened S-18), recorded in report §1. Keeps the user on the answer (Golden Rule 7).
 - **S-08 Marks & Projection:** back link → H1 "Operating Systems" → fraction `37`/50 "published
   so far" → segmented "Aim for a total of (marks out of 100)" → **dark result card**: "Target 70",
   hero "33" "of 50 needed in the Final", working "70 − 37.0 = 33", "Updated" → white card of
@@ -198,6 +232,8 @@ comes from `src/lib` over seeded data).
 |---|---|---|
 | Coral accent, warm off-white, lavender | ReFlex blue `#1565E0`, `#F5F7FB`, blue/cyan mists | The group's colours stay |
 | Body copy 14–15 px | 16 px minimum | Phase 4 brief, Ayesha persona |
+| Segmented active = inset bottom rule, no filled tiles | Active segment is a filled `--accent` tile + check icon | Group review of the build: the underline read as a link, not a selected option; a filled tile is a clearer state (Nielsen #1 visibility of system status) |
+| Static screens, no motion beyond fades | Directional page transitions, shared-element hero, sheet slides, data reveals | Group review: pages felt disconnected; motion shows where the user went (Nielsen #1), still decelerate-only and off under reduced motion |
 | One sans family only (Inter-like) | Quicksand for words plus Rubik for numbers and buttons, each with a fixed job | Group's choice. Rounded Quicksand suits a friendly student tool; Rubik's sturdier figures keep the hero numbers and tap targets crisp. Quicksand body at 500, not 400, to stay legible |
 | No red, no green/red semantic pair | Keep Safe / At risk / Below threshold colours, always with icon + word | FR-09 named risk states; brief §2.1 asks for Error and Success roles |
 | Permanent sidebar; drawer on phone | Four-item bottom bar on phone, sidebar on desktop only | ADR 0005 and the P3 lo-fi |
