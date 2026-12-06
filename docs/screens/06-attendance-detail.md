@@ -41,7 +41,7 @@ Example screen `/#/attendance/CS3001`. Append `?state=` and the state name for t
 | --- | --- | --- |
 | Default | Screen content | “2 more classes you can miss before dropping below 80%” |
 | Empty | Named empty state and a way forward | “No classes logged yet” · “Your instructor has not marked attendance for this course. It appears here after the first class is logged.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Loading attendance…” · “Waiting for records from the course instructor.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading attendance…” |
 | Error | Try again and Go back | “Couldn't load attendance” · “We couldn’t load Computer Networks from the course instructor. Try loading it again.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Computer Networks is ready.” |
@@ -118,7 +118,6 @@ Example screen `/#/attendance/CS3001`. Append `?state=` and the state name for t
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |

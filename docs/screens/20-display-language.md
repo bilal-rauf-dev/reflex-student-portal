@@ -41,7 +41,7 @@ Example screen `/#/settings/display`. Append `?state=` and the state name for th
 | --- | --- | --- |
 | Default | Screen content | “Display and language” with English / اردو and 100% / 150% / 200% controls. |
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Display and language. They come from ReFlex.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Loading Display and language…” · “Waiting for records from ReFlex.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading Display and language…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Display and language from ReFlex. Try loading it again.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Display and language is ready.” |
@@ -100,7 +100,6 @@ Example screen `/#/settings/display`. Append `?state=` and the state name for th
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |

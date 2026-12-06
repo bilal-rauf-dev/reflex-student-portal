@@ -38,9 +38,7 @@ export function ScreenFeedback({ screen, state, title, parent, retry, openSaved,
         <p>{t('shell.state.expired')}</p>
       </Dialog>;
     case 'loading':
-      return <Skeleton label={loadingKey ? t(loadingKey) : t('shell.state.loading', { title })}>
-        {t('shell.state.loadingDetail', { source })}
-      </Skeleton>;
+      return <Skeleton label={loadingKey ? t(loadingKey) : t('shell.state.loading', { title })} />;
     case 'empty':
       if (['S-11', 'S-17'].includes(screen.id)) return children;
       if (screen.id === 'S-15') return <EmptyState title={t('requests.empty')} action={back}>{t('requests.emptyDetail')}</EmptyState>;

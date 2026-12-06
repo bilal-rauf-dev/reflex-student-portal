@@ -41,7 +41,7 @@ Example screen `/#/fees/how-to-pay`. Append `?state=` and the state name for the
 | --- | --- | --- |
 | Default | Screen content | “Use the instructions on your official challan. Choose a payment method to see the steps.” |
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for How do I pay?. They come from the accounts office.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Loading How do I pay?…” · “Waiting for records from the accounts office.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading How do I pay?…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load How do I pay? from the accounts office. Try loading it again.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “How do I pay? is ready.” |
@@ -105,7 +105,6 @@ Example screen `/#/fees/how-to-pay`. Append `?state=` and the state name for the
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |

@@ -41,7 +41,7 @@ Example screen `/#/registration`. Append `?state=` and the state name for the fo
 | --- | --- | --- |
 | Default | Screen content | “Spring 2027 draft” · “6 days until registration opens on 01 Nov 2026” |
 | Empty | Named empty state and a way forward | “Your draft is empty” · “Add courses to check prerequisites, timetable clashes and fee status before registration opens.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Checking prerequisites and clashes…” · “Waiting for records from the academic office.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading registration…” |
 | Error | Try again | “Couldn't save draft” · “Your changes are kept on this device. Try again to save them.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” “Countdowns are hidden while offline, because a stale one could be wrong.” A valid draft can be queued on this device. |
 | Success | Generic forced-state acknowledgement | “Registration is ready.” |
@@ -100,7 +100,7 @@ Example screen `/#/registration`. Append `?state=` and the state name for the fo
 | `registration.draftCount` | {count} courses · {credits} credit hours | {count} کورسز · {credits} کریڈٹ گھنٹے |
 | `registration.draftChecks` | {prerequisites} · {clashes} timetable conflicts · {fee} | {prerequisites} · اوقات کے {clashes} ٹکراؤ · {fee} |
 | `registration.add` | + Add course | + کورس شامل کریں |
-| `registration.loading` | Checking prerequisites and clashes… | شرائط اور اوقات کا ٹکراؤ چیک ہو رہا ہے… |
+| `registration.loading` | Loading registration… | رجسٹریشن لوڈ ہو رہی ہے… |
 | `registration.emptyTitle` | Your draft is empty | آپ کا مسودہ خالی ہے |
 | `registration.emptyDetail` | Add courses to check prerequisites, timetable clashes and fee status before registration opens. | رجسٹریشن سے پہلے شرائط، اوقات کے ٹکراؤ اور فیس کی حالت دیکھنے کے لیے کورس شامل کریں۔ |
 | `registration.clashTitle` | Timetable clash | اوقات کا ٹکراؤ |
@@ -129,7 +129,6 @@ Example screen `/#/registration`. Append `?state=` and the state name for the fo
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |

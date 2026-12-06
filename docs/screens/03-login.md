@@ -41,7 +41,7 @@ Example screen `/#/login`. Append `?state=` and the state name for the forced va
 | --- | --- | --- |
 | Default | Screen content | “Sign in” |
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Sign in. They come from ReFlex.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Loading Sign in…” · “Waiting for records from ReFlex.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading Sign in…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Sign in from ReFlex. Try loading it again.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” “No internet. Check your connection and try again.” Sign in is disabled. |
 | Success | Generic forced-state acknowledgement | “Sign in is ready.” |
@@ -115,7 +115,6 @@ Example screen `/#/login`. Append `?state=` and the state name for the forced va
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |

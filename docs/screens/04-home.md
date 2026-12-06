@@ -41,7 +41,7 @@ Example screen `/#/`. Append `?state=` and the state name for the forced variant
 | --- | --- | --- |
 | Default | Screen content | “Hello, Ayesha Kamran” followed by Computer Networks, “2 more classes you can miss before dropping below 80%”, and “At risk”. |
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Home. They come from ReFlex.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Loading Home…” · “Waiting for records from ReFlex.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading Home…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Home from ReFlex. Try loading it again.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Home is ready.” |
@@ -110,7 +110,6 @@ This screen is read-only. Navigation does not alter a record.
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |

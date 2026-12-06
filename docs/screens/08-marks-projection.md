@@ -41,7 +41,7 @@ Example screen `/#/marks/CS2006`. Append `?state=` and the state name for the fo
 | --- | --- | --- |
 | Default | Screen content | “Target 70” · “33 of 50 needed in the Final” · “70 − 37.0 = 33” |
 | Empty | Named empty state and a way forward | “No marks published yet” · “The target calculator opens once your instructor publishes the first assessment for this course.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Loading marks…” · “Waiting for records from the course instructor.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading marks…” |
 | Error | Try again and Saved marks | “Couldn't load marks” · “We couldn’t load Operating Systems from the course instructor. Try loading it again.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Operating Systems is ready.” |
@@ -117,7 +117,6 @@ Example screen `/#/marks/CS2006`. Append `?state=` and the state name for the fo
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |

@@ -41,7 +41,7 @@ Example screen `/#/help`. Append `?state=` and the state name for the forced var
 | --- | --- | --- |
 | Default | Screen content | “Terms in plain words” |
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Help & Glossary. They come from ReFlex.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Loading Help & Glossary…” · “Waiting for records from ReFlex.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading Help & Glossary…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Help & Glossary from ReFlex. Try loading it again.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Help & Glossary is ready.” |
@@ -123,7 +123,6 @@ Example screen `/#/help`. Append `?state=` and the state name for the forced var
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |

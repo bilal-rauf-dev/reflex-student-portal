@@ -420,7 +420,7 @@
   "registration.addTitle": "Add a course",
   "registration.addShort": "Add",
   "registration.added": "Added",
-  "registration.loading": "Checking prerequisites and clashes…",
+  "registration.loading": "Loading registration…",
   "registration.term": "{semester} draft",
   "registration.daysUntil": "days until registration opens on {date}",
   "registration.openThrough": "Registration is open until {date}.",

@@ -41,7 +41,7 @@ Example screen `/#/fees`. Append `?state=` and the state name for the forced var
 | --- | --- | --- |
 | Default | Screen content | “Next unpaid challan” · “Rs 194,500” · “Due in 9 days” |
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Fees. They come from the accounts office.” |
-| Loading | 600 ms first-load skeleton or forced loading | “Loading Fees…” · “Waiting for records from the accounts office.” |
+| Loading | 600 ms first-load skeleton or forced loading | “Loading Fees…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Fees from the accounts office. Try loading it again.” |
 | Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” Recorded dates stay visible and relative due dates are hidden. |
 | Success | Generic forced-state acknowledgement | “Fees is ready.” |
@@ -104,7 +104,6 @@ This screen is read-only. Navigation does not alter a record.
 | `component.nav.alerts` | Alerts | اطلاعات |
 | `component.nav.profile` | Profile | پروفائل |
 | `shell.state.loading` | Loading {title}… | {title} لوڈ ہو رہا ہے… |
-| `shell.state.loadingDetail` | Waiting for records from {source}. | ریکارڈ کے لیے {source} کا انتظار ہے۔ |
 | `shell.state.emptyTitle` | No records to show | دکھانے کے لیے ریکارڈ موجود نہیں |
 | `shell.state.empty` | No records are available for {title}. They come from {source}. | {title} کے لیے کوئی ریکارڈ موجود نہیں۔ یہ ریکارڈ {source} سے آتا ہے۔ |
 | `shell.state.errorTitle` | Couldn’t reach ReFlex | ری فلیکس سے رابطہ نہیں ہو سکا |
