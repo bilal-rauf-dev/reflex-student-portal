@@ -240,6 +240,7 @@
   "design.colour.surface-dark": "نمایاں کارڈ، نیویگیشن اور مختصر اطلاع",
   "design.colour.accent": "بنیادی عمل، انتخاب اور فوکس",
   "design.colour.accent-on-dark": "گہرے پس منظر پر انتخاب کی لکیر",
+  "design.colour.nav-active-fill": "منتخب نیویگیشن خانہ: سفید متن، فیروزی لکیر اور گہرا پس منظر",
   "design.colour.ink": "بنیادی متن، اعداد اور چارٹ کی بھرائی",
   "design.colour.text-2": "معاون متن اور کنارے",
   "design.colour.text-on-dark": "گہرے پس منظر پر فعال لیبل",
@@ -592,7 +593,7 @@
   "registration.day.Sun": "اتوار",
 
   "search.field.global": "کورسز، فیس اور اصطلاحات تلاش کریں",
-  "search.field.registration": "کورس کے نام یا کوڈ سے تلاش کریں",
+  "search.field.registration": "کورس کی فہرست میں نام یا کوڈ سے تلاش کریں",
   "search.field.clear": "تلاش صاف کریں",
   "design.heading.search": "تلاش کا خانہ",
 

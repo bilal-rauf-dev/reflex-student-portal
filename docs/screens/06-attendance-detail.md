@@ -85,7 +85,7 @@ Example screen `/#/attendance/CS3001`. Append `?state=` and the state name for t
 | Search | Navigation link | Opens /search with grouped global results | Separate from the registration catalog | Global search opens |
 | Alerts | Navigation link | Opens in-app alerts | On mobile bar and desktop sidebar | Active rail moves to Alerts |
 | Profile | Navigation link | Opens privacy and preferences | On mobile bar and desktop sidebar | Active rail moves to Profile |
-| Sidebar search field / Search button | Search form | Opens /search with the current query | Available at 1024 px and wider | Matching results render by group |
+| Header search field / Search button | Search form | Opens /search with the current query | Available on every signed-in screen | Matching results render by group |
 | My Progress / Registration / Fees / Requests & Alerts / Settings & Help | Desktop sidebar links | Open Degree progress, Planner, Finance, Requests or Display and Language | Available at 1024 px and wider | Active rail follows the selected section |
 | Try again | State action | Retries loading the selected record | Visible in the error state | Loading skeleton, then record or feedback |
 | Go back | State link | Opens the parent list | Visible in the error state | Attendance list or Marks with offline banner |

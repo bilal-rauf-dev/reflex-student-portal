@@ -1,3 +1,5 @@
+html { scroll-padding-block-start: calc(var(--header-reserve, 0px) + var(--space-8)); }
+
 .shell {
   min-block-size: 100dvb;
 }
@@ -8,14 +10,18 @@
 .shell--signed-in:lang(ur) { --nav-height: 80px; }
 
 .shell__main {
-  display: grid;
-  align-content: start;
-  gap: var(--space-16);
   min-inline-size: 0;
   max-inline-size: calc(var(--content-max) + 2 * var(--space-16));
   margin-inline: auto;
   padding: var(--space-16);
   padding-block-end: calc(var(--space-16) + var(--action-reserve, 0px));
+}
+
+.shell__screen {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+  min-inline-size: 0;
 }
 
 .shell--public .shell__main { max-inline-size: 28rem; }
@@ -52,7 +58,7 @@
 
 .shell__skip {
   position: fixed;
-  z-index: 3;
+  z-index: 4;
   inset-block-start: var(--space-8);
   inset-inline-start: var(--space-16);
 }
@@ -76,7 +82,7 @@
   }
 
   .shell__main { padding: var(--space-24); padding-block-end: calc(var(--space-24) + var(--action-reserve, 0px)); }
-  .shell--signed-in > .shell__main { grid-area: 1 / 2; inline-size: 100%; }
+  .shell--signed-in > .shell__column { grid-area: 1 / 2; min-inline-size: 0; }
   .shell--signed-in > .app-nav { grid-area: 1 / 1; }
   .home-tiles { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-16); }
   .home-tiles > .tile { grid-column: span 3; }

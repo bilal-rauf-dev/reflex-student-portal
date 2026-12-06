@@ -3,9 +3,10 @@ import { Search, X } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import './SearchField.css';
 
-export function SearchField({ placeholder, value, onChange, name, submit = false }) {
+export function SearchField({ id, placeholder, value, onChange, name, submit = false }) {
   const { t } = useTranslation();
-  const id = useId();
+  const generatedId = useId();
+  const inputId = id ?? generatedId;
   const input = useRef(null);
   const [internal, setInternal] = useState('');
   const text = value ?? internal;
@@ -17,11 +18,11 @@ export function SearchField({ placeholder, value, onChange, name, submit = false
   }
 
   return <div className="search-field">
-    <label className="sr-only" htmlFor={id}>{label}</label>
+    <label className="sr-only" htmlFor={inputId}>{label}</label>
+    <input ref={input} id={inputId} type="search" name={name} value={text} placeholder={label}
+      enterKeyHint="search" onChange={(event) => change(event.target.value)} />
     {submit ? <button type="submit" aria-label={t('search.title')}><Search size={20} aria-hidden="true" /></button>
       : <Search className="search-field__icon" size={20} aria-hidden="true" />}
-    <input ref={input} id={id} type="search" name={name} value={text} placeholder={label}
-      enterKeyHint="search" onChange={(event) => change(event.target.value)} />
     {text !== '' && <button type="button" aria-label={t('search.field.clear')} onClick={() => {
       change('');
       input.current?.focus();

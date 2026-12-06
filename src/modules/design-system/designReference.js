@@ -4,6 +4,7 @@ export const colourTokens = [
   ['surface-dark', '16.49:1'],
   ['accent', '5.29:1'],
   ['accent-on-dark', '5.82:1'],
+  ['nav-active-fill', '8.59 / 3.03 / 1.92:1'],
   ['ink', '16.49:1'],
   ['text-2', '6.62 / 7.10:1'],
   ['text-on-dark', '16.49:1'],

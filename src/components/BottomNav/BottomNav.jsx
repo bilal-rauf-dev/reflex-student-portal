@@ -20,7 +20,6 @@ export const sectionNavigation = [
   { id: 'settings', to: '/settings/display', label: 'nav.settings', icon: CircleHelp },
 ];
 
-const previousRails = new Map();
 const desktopQuery = '(min-width: 1024px)';
 function subscribeDesktop(listener) {
   const query = window.matchMedia(desktopQuery);
@@ -29,7 +28,7 @@ function subscribeDesktop(listener) {
 }
 const isDesktop = () => window.matchMedia(desktopQuery).matches;
 
-export function BottomNav({ active = 'home', section, currentPath, search, preview }) {
+export function BottomNav({ active = 'home', section, currentPath, preview }) {
   const { t, dir } = useTranslation();
   const desktop = useSyncExternalStore(subscribeDesktop, isDesktop);
   const sidebar = preview ? preview === 'sidebar' : desktop;
@@ -42,8 +41,6 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
     const marker = rail.current;
     const shell = !preview && nav.current.closest('.shell');
     const links = [...items.querySelectorAll('[data-nav-id]')];
-    const railKey = `${dir}-${sidebar}`;
-    let firstMeasurement = true;
     function placeRail() {
       if (shell && !sidebar) shell.style.setProperty('--nav-reserve', `${nav.current.offsetHeight}px`);
       const activeId = sidebar ? section ?? active : active;
@@ -56,13 +53,7 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
         inlineSize: sidebar ? 'var(--rail-size)' : `${selected.offsetWidth}px`,
         blockSize: sidebar ? `${selected.offsetHeight}px` : 'var(--rail-size)',
       });
-      if (firstMeasurement && !preview && previousRails.has(railKey)) {
-        marker.style.transform = previousRails.get(railKey);
-        marker.getBoundingClientRect();
-      }
       marker.style.transform = transform;
-      if (!preview) previousRails.set(railKey, transform);
-      firstMeasurement = false;
     }
     placeRail();
     const observer = new ResizeObserver(placeRail);
@@ -77,10 +68,10 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
 
   function renderLink({ id, to, label, icon: Icon }, isSection) {
     const current = isSection ? sidebar && id === section : id === active && !(sidebar && section);
-    return <Link to={to} className={`nav__link ${current ? 'nav__link--active' : ''}`}
+    return <Link to={to} state={id === 'search' && !preview ? { focusSearch: true } : undefined} className={`nav__link ${current ? 'nav__link--active' : ''}`}
       key={id} data-nav-id={id}
       aria-current={current ? (to === currentPath ? 'page' : 'location') : undefined}>
-      <Icon size={24} aria-hidden="true" /><span>{t(label)}</span>
+      <Icon size={24} strokeWidth={current ? 2.5 : 2} aria-hidden="true" /><span>{t(label)}</span>
     </Link>;
   }
 
@@ -90,7 +81,6 @@ export function BottomNav({ active = 'home', section, currentPath, search, previ
       <Brand />
     </div>
     <div className="nav__list">
-      {search && <div className="nav__search">{search}</div>}
       <div className="nav__items" ref={list}>
         <span className="nav__rail" ref={rail} aria-hidden="true" />
         <div className="nav__primary">{primaryNavigation.map((item) => renderLink(item, false))}</div>

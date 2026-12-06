@@ -12,6 +12,7 @@
 }
 
 .search-field:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search-field__icon, .search-field button[type="submit"] { order: -1; }
 .search-field__icon { flex: none; margin-inline: var(--space-12) var(--space-8); }
 .search-field input {
   flex: 1;

@@ -32,7 +32,8 @@ ReFlex hard rule, the ReFlex rule wins. The conflicts and their resolutions are 
 
 | Token | Hex | Role (TidyLine equivalent) | Text on it | Ratio |
 |---|---|---|---|---|
-| `--bg` | `#F5F7FB` | Page background (warm off-white) | `--ink` | 15.38:1 |
+| `--bg` | `#F5F7FB` | Page background (warm off-white) | `--nav-active-fill` | `#2A4A8A` | Selected navigation tile | White label / cyan rail against fill / fill against dark | 8.59 / 3.03 / 1.92:1 |
+| `--ink` | 15.38:1 |
 | `--surface` | `#FFFFFF` | Default card | `--ink` / `--text-2` | 16.49 / 7.10:1 |
 | `--surface-dark` | `#0F1E3D` | **The one dark anchor card** per screen, nav bar, sidebar, toasts | `#FFFFFF` | 16.49:1 |
 | `--accent` | `#1565E0` | **The one thing per view**: primary CTA, selected segment, focus ring, links | `#FFFFFF` | 5.29:1 |
@@ -49,6 +50,10 @@ ReFlex hard rule, the ReFlex rule wins. The conflicts and their resolutions are 
 | `--risk` / `--risk-tint` | `#9A3412` / `#FFF4E5` | "At risk" mark, fee due soon | on tint | 6.72:1 |
 | `--error` / `--error-tint` | `#B3261E` / `#FDECEA` | "Below threshold" mark, field errors | on tint | 5.72:1 |
 | `--disabled-fg` / `--disabled-bg` | `#8A94A8` / `#EEF1F6` | Disabled controls (exempt, WCAG 1.4.3) plus no border and a `not-allowed` cursor | — | 2.70:1 |
+
+The navigation tile fill supports the selection. The 3 px rail, bold label, heavier icon and
+`aria-current` identify it without relying on colour. The cyan rail measures 5.82:1 on the dark
+surface and 3.03:1 on the active fill. Inactive labels measure 7.92:1 on the dark surface.
 
 Brand green `#17B98A` is logo-only.
 
@@ -121,20 +126,31 @@ locales. **No all-caps eyebrows.**
 
 ## 6. Navigation shell (ADR 0005 kept; TidyLine material applied)
 
-- **Phone: four-item bottom bar** (Home, Search, Alerts, Profile) on `--surface-dark`. Inactive is
-  `--text-on-dark-2`; active is white with a **3 px `--accent-on-dark` rail** across the top of the item.
-  The rail **travels** between items (one shared element). Each item is ≥ 48 px tall, icon plus label.
+The signed-in layout stays mounted across routes. It keeps the sidebar's scroll position and search
+text while the screen content changes. Splash, onboarding, sign-in and the design-system gallery
+have separate layouts. The signed-in keyboard order is skip link, header search field and its
+buttons, screen content, then navigation. The skip link focuses main below the sticky header.
+
+- **Phone: four-item bottom bar** (Home, Search, Alerts, Profile) on `--surface-dark`. The travelling
+  3 px `--accent-on-dark` rail sits on the selected item's top edge. Each item is ≥ 48 px tall,
+  with an icon and a label.
 - **Desktop: dark left sidebar**, 264 px, full viewport height (`position: sticky; top: 0; height:
-  100dvh`) as a flex column of three parts: **brand row (fixed, never scrolls)** → **nav list (the only
-  part that scrolls, `overflow-y: auto`, blue-on-dark scrollbar)** → nothing pinned below. The nav list holds
-  the inline search, then the same four destinations plus the five sections (My Progress, Registration,
-  Fees, Requests & Alerts, Settings & Help). Active row: slim `--accent-on-dark` rail on the left edge
-  and white text, with no filled tile.
+  100dvh`) as a flex column with a **fixed brand row** and a **scrollable nav list** using a blue-on-dark
+  scrollbar. The list holds the four destinations plus the five sections (My Progress, Registration,
+  Fees, Requests & Alerts, Settings & Help). The rail sits on the selected row's inline-start edge,
+  mirrored in Urdu. Both layouts set `aria-current="page"` at the destination and
+  `aria-current="location"` on related screens, such as Marks under Home on phone.
+- **Sticky header:** on desktop it spans the content column on `--bg`, with the global search field
+  at inline end and width `clamp(16rem, 30vw, 24rem)`. Below 1024 px, the header is a full-width
+  `--surface-dark` strip with safe-area padding, branding at inline start and search filling the
+  remaining width. Below 420 px only the mark is visible. The strip reaches both viewport edges and
+  starts at the top, including on Home and intermediate widths. The header takes up space in the
+  layout, and the document reserves its measured height for focus and skip-link scrolling.
 - **Logo** (from `docs/assets/logo.png`, the group's brand artwork; its gradient is brand art, not UI
   colour): **full logo** (R mark + "ReFlex" + "Student Portal") on light surfaces: Splash, Onboarding
-  card 1, Login. **R mark** in a 40 px white tile (10 px radius) beside "ReFlex" in white Rubik 700
-  20 px on dark surfaces: the sidebar brand row and, on phone, the top of Home above the greeting
-  (32 px tile). The R mark is also the favicon and app icon. Every logo image has alt text "ReFlex".
+  card 1, Login. The transparent **R mark** sits directly on the dark surface, at 40 px in the
+  sidebar and 32 px in the header. The "ReFlex" word uses white Rubik 700 at 20 px by default.
+  The R mark is also the favicon and app icon. Every logo image has alt text "ReFlex".
 - **Top of every child screen:** a labelled back link "‹ Attendance" (48 px target), then an H1. No
   floating action buttons.
 
@@ -146,7 +162,9 @@ locales. **No all-caps eyebrows.**
 |---|---|
 | **Button** | Primary: `--accent` fill, white text. Secondary: `--surface` with 1 px `--control-line` border, `--ink` text. Text: underlined `--accent`. All 10 px radius, ≥ 48 px. States: default, pressed (darken 8%), disabled, loading (spinner + `aria-busy`, label kept) |
 | **Input** | Label above (Body strong), 1 px `--control-line` border, 10 px radius, 48 px. Focus: 2 px `--accent`. Error: 2 px `--error` border plus icon and message below. **Underline field** for the single most important input on a form (roll number on Login): no box, 1 px rule thickening to 2 px `--accent` on focus |
-| **Search field** | The one exception to "label above": a boxed 52 px field (surface fill, 1 px `--control-line`, 10 px radius) with the **magnifier icon inside on the left**, placeholder "Search courses, fees, terms" (S-12: "Search by course name or code") **inside**, a clear (×) button inside on the right once text is typed, and focus at 2 px `--accent`. Accessible name via a visually hidden `<label>` (WCAG 2.5.3 / 3.3.2 satisfied by the persistent icon + label). Used on /search, S-12, S-21 and the sidebar |
+| **Search field** | The one exception to "label above": a boxed 52 px field (surface fill, 1 px `--control-line`, 10 px radius) with the **magnifier at inline start**, placeholder "Search courses, fees, terms" (S-12: "Search the course catalogue by name or code"), and a clear (×) button at inline end once text is typed. Focus: 2 px `--accent` on light and `--accent-on-dark` on the dark header. A visually hidden `<label>` gives the field its accessible name. The header field is the single global input, including on /search, and the Search tab opens /search and focuses it. The S-12 and S-21 filters are scoped to their own content |
+| **App header** | Keeps global search visible on every signed-in route. Search accepts a URL query on /search, keeps its typed text through other signed-in navigation, and can search saved data offline. Chrome remains static during screen changes. |
+| **Navigation item** | Inactive label: Rubik 500 and `--text-on-dark-2`; Urdu uses the locale font. Inactive hover or focus: white label and a faint fill. Selected: `--nav-active-fill` with square left corners and `--radius-btn` right corners, white 700 label, 2.5 px icon stroke, 3 px cyan rail. Focus adds a 2 px cyan outline inside the target. |
 | **Status mark** | Flat rectangle, 6 px radius, 1 px semantic border, tint fill, **line icon + word**: Safe (check), At risk (triangle), Below threshold (octagon-x), New (dot), Draft (pencil), Not published (clock). Never a pill |
 | **Segmented control** | One style everywhere (S-08 targets, S-20 language and text size, A/B tabs). Track: `--surface` with 1 px `--control-line` border, 10 px radius, 4 px inner padding. Segments ≥ 48 px tall, Rubik 500 `--ink`. **Active segment = filled `--accent` tile (8 px radius) with white Rubik 700 text** (5.29:1) and a check icon for selection that doesn't rely on colour; the fill slides between segments over `--dur-move`. Pressed inactive segment: `--mist-blue` fill. Not a pill |
 | **Milestone bar** | Attendance and credits: square-ended flat bar, `--ink` fill on a `--line` track, a **labelled tick at 80%**, 0–100 scale. Never a capsule |
@@ -176,7 +194,7 @@ Animate only `opacity` and `transform` (plus `filter` on route change) so phones
 
 | Moment | Motion |
 |---|---|
-| **Route change (flow between pages)** | Forward (deeper): new screen fades in from `opacity 0, translateX(16px), blur(4px)` over `--dur-move`; Back: the same from `-16px`. Home ↔ tab changes: fade only. Use the View Transitions API when available (`document.startViewTransition`), with a CSS keyframe fallback keyed on the location |
+| **Route change (flow between pages)** | Forward (deeper): new screen fades in from `opacity 0, translateX(16px), blur(4px)` over `--dur-move`; Back: the same from `-16px`. Home ↔ tab changes: fade only. Use the View Transitions API for the screen area only (`view-transition-name: screen`), with a CSS keyframe fallback on the keyed content frame. Root, header and nav snapshots have no route animation |
 | **Shared element** | The hero number on the Needs-attention card morphs into the hero number on S-06 (`view-transition-name: headroom`), so the tap visibly "opens" the answer |
 | Bottom-nav rail / sidebar rail | Travels between items, `--dur-move` |
 | Bottom sheet / side panel | Slides up (phone) or in from the right (desktop) over `--dur-move`, scrim fades `--dur-fast`; reverses on close |

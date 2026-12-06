@@ -72,7 +72,7 @@ Example screen `/#/settings/display`. Append `?state=` and the state name for th
 | Search | Navigation link | Opens /search with grouped global results | Separate from the registration catalog | Global search opens |
 | Alerts | Navigation link | Opens in-app alerts | On mobile bar and desktop sidebar | Active rail moves to Alerts |
 | Profile | Navigation link | Opens privacy and preferences | On mobile bar and desktop sidebar | Active rail moves to Profile |
-| Sidebar search field / Search button | Search form | Opens /search with the current query | Available at 1024 px and wider | Matching results render by group |
+| Header search field / Search button | Search form | Opens /search with the current query | Available on every signed-in screen | Matching results render by group |
 | My Progress / Registration / Fees / Requests & Alerts / Settings & Help | Desktop sidebar links | Open Degree progress, Planner, Finance, Requests or Display and Language | Available at 1024 px and wider | Active rail follows the selected section |
 | Try again | State action | Retries the current screen | Visible in the error state | Loading skeleton, then content or feedback |
 | Try again / Open saved copy | App-wide recovery buttons | Retry the current request or open its offline state | Visible when the server-error state is active | The route reloads or shows the offline banner |
