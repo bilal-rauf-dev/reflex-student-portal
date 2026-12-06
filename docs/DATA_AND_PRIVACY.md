@@ -52,13 +52,16 @@ academic criticism and comparison, not redistributed as an asset.
 
 | Data | Where it lives | How long |
 | :--- | :--- | :--- |
-| Seeded student records | Browser memory and cache | Cleared on logout |
-| Preferences (locale, theme, text size, notification settings) | `localStorage` | Until cleared by the user |
-| Cached academic data for offline reads | Service worker cache | Cleared on logout; manual clear in Settings |
-| Anything else | Nowhere | No analytics, no telemetry, no third-party requests |
+| Seeded student records | Bundled app assets and browser memory | Stay available to the public demo |
+| Offline copy of the app and seeded records | Service worker cache | A new build replaces older app caches in the same scope. The browser can also clear site data. |
+| Language, text size and onboarding state | `localStorage` | Retained on sign-out |
+| Demo account activity (drafts, alert and read state, simulated request changes) | `localStorage` | Cleared on sign-out |
+| Request attachment | File details used for validation. A simulated submission saves metadata locally. | The attachment metadata is cleared with the simulated request changes on sign-out. |
 
-There is no server, so nothing leaves the device. There is no account system beyond seeded logins,
-so there is nothing to breach.
+The prototype has no backend or analytics. It does not upload request files or send student
+records to a university service. The page loads typefaces from Google Fonts when online, and
+official-record links open the university portal separately. Demo sign-in is part of the walkthrough.
+Direct links can open the public seeded records after sign-out.
 
 **Masking is the default.** CNIC, date of birth and mobile number render masked and are revealed only
 by an explicit user action. This is the direct answer to the current portal printing them unmasked on

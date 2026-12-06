@@ -6,7 +6,7 @@
 
 ---
 
-## 0. Where we stand (from P1–P3 and the repo)
+## 0. Starting point before the Phase 4 build
 
 | What exists | Where | State |
 |---|---|---|
@@ -17,7 +17,7 @@
 | `src/lib` (pure calcs + selectors, tested), `src/hooks` (React), `src/data` seeds, `src/locales` en/ur | branch `feat/prototype-core` (not merged to `main`) | Done, **but no UI, no Vite, no React dependency yet** |
 | ADRs 0001–0005 (responsive web, seeded data, IA, target total, Launchpad) | `docs/decisions` | Done |
 
-**Gaps that must be fixed before building:**
+**Gaps identified before the build:**
 1. **Seed data contradicts Phase 3.** CS3001 Computer Networks headroom is currently 4 (P3 says 2: 29 + 12 − 39). There is no Operating Systems course (P3 T2 says 37 of 50 published, need 33 in the final for 70). Codex Prompt 1 fixes this.
 2. **Brand colours fail contrast.** Cyan `#12A5D9` is 2.83:1 and green `#17B98A` is 2.52:1 on white. They become decoration only (see §2).
 3. **P3 user check was illustrative data.** Phase 4 critique (§3.3) must use **real people**. Don't repeat the illustrative approach unless the instructor explicitly allows it again, and if so, label it.
@@ -122,3 +122,25 @@ Codex writes code. Humans do Figma, real critique, video and viva prep. **Every 
 | 7 App | 20 | Stack table, feature status (honest), Figma vs app ×5, README, video |
 | 8 Coverage + Phase 5 targets | 5 | FR-01…FR-38 table; NFR-01/02/05/06/09 → design decision → Phase 5 measure |
 | References (IEEE) | — | Shneiderman 6th ed., Nielsen heuristics, WCAG 2.2, Quicksand/Rubik/Noto Nastaliq Urdu (Google Fonts), Lucide |
+
+---
+
+## 7. Implementation and browser verification
+
+The local production build reviewed on December 6, 2026, was based on `fix/phase4-critique` at
+`1a3a28f`. Launchpad, single-course attendance and segmented marks targets remain the default
+after the A/B preference test. The three alternatives are available at `/#/alt`.
+[Critique evidence and changes](../../README.md#critique-driven-changes)
+
+| Check | Result |
+| --- | --- |
+| Seeded core flows | Computer Networks shows 2 classes of headroom. Operating Systems needs 33 of 50 in the final to reach 70. The planner saves a valid draft on the device. |
+| Build and unit tests | The production build succeeded and all 129 tests passed. |
+| Routes and states | 261 Chromium renders produced no page-level horizontal overflow or browser errors. Coverage included the seven standard forced states on all 21 numbered screens at 320 px and the six unnumbered routes at default. The 27 defaults were also checked at 768 and 1920 px and at 320 px with 200% app text size in English and Urdu. |
+| Navigation and keyboard | Verified persistent chrome and search text at 375 and 1280 px, skip-link and search focus, overlay focus restoration, Urdu mirroring, and reduced motion. Browser and CSS fallback route motion affect the screen area. |
+| Recovery and offline | Verified server error → Open saved copy, session expiry → Login → return to the interrupted marks screen, and sign-out clearing the saved draft. An offline tab could still reopen the public attendance fixture under `/reflex-student-portal/`. |
+| Visual scope | Reviewed representative phone and desktop screens and greyscale Attendance Detail. The 200% Urdu mobile view wraps some navigation labels and clips the search placeholder. See the accessibility checklist for unverified criteria. |
+| Deployment and report assets | The review used Vite’s local production preview. GitHub Pages is live at https://bilal-rauf-dev.github.io/reflex-student-portal/ and redeploys on every merge to `main`. The indexed gallery contains the Phase 4 captures, including the before and after critique pairs. |
+
+[Screen and state inventory](../screens/README.md) · [Accessibility checklist](../ACCESSIBILITY.md) ·
+[Phase 4 capture index](../assets/hifi/INDEX.md)

@@ -4,15 +4,17 @@ Images used by the README and the documentation.
 
 ```
 docs/assets/
-  logo.png              ReFlex wordmark
-  screens/              Product screenshots, numbered in reading order
-    01-login.png
-    02-dashboard.png
-    03-attendance.png
-    ...
+  logo.png              ReFlex wordmark source
+  wireframes/           Phase 3 SVGs and state boards
+  hifi/                 Phase 4 browser captures and screenshot index
+  hifi/critique/        Before and after captures linked in the report
+  screens/              Earlier manually exported screenshots
 ```
 
 ## Adding screenshots
+
+Run `npm run shots` to regenerate the Phase 4 gallery and its index. The six baseline critique
+images are retained from the original Phase 4 branch. [Screenshot index](hifi/INDEX.md)
 
 1. Export at **2x**, PNG, and compress before committing. Nothing over 2MB.
 2. Name with a leading number so the folder stays in reading order: `04-marks.png`.

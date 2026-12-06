@@ -158,4 +158,4 @@ Every interface pull request must satisfy all of these before merge.
 1. J. Nielsen, "Enhancing the explanatory power of usability heuristics," *Proc. CHI '94*, pp. 152-158.
 2. D. A. Norman, *The Design of Everyday Things*, revised ed. Basic Books, 2013.
 3. B. Shneiderman et al., *Designing the User Interface*, 6th ed. Pearson, 2016.
-4. W3C, *Web Content Accessibility Guidelines (WCAG) 2.1*, W3C Recommendation, 2018.
+4. W3C, *Web Content Accessibility Guidelines (WCAG) 2.2*, W3C Recommendation, 2024. [Standard](https://www.w3.org/TR/WCAG22/)

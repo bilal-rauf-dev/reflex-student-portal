@@ -32,8 +32,8 @@ ReFlex hard rule, the ReFlex rule wins. The conflicts and their resolutions are 
 
 | Token | Hex | Role (TidyLine equivalent) | Text on it | Ratio |
 |---|---|---|---|---|
-| `--bg` | `#F5F7FB` | Page background (warm off-white) | `--nav-active-fill` | `#2A4A8A` | Selected navigation tile | White label / cyan rail against fill / fill against dark | 8.59 / 3.03 / 1.92:1 |
-| `--ink` | 15.38:1 |
+| `--bg` | `#F5F7FB` | Page background (warm off-white) | `--ink` | 15.38:1 |
+| `--nav-active-fill` | `#2A4A8A` | Selected navigation tile | White label / cyan rail against fill / fill against dark | 8.59 / 3.03 / 1.92:1 |
 | `--surface` | `#FFFFFF` | Default card | `--ink` / `--text-2` | 16.49 / 7.10:1 |
 | `--surface-dark` | `#0F1E3D` | **The one dark anchor card** per screen, nav bar, sidebar, toasts | `#FFFFFF` | 16.49:1 |
 | `--accent` | `#1565E0` | **The one thing per view**: primary CTA, selected segment, focus ring, links | `#FFFFFF` | 5.29:1 |
@@ -127,14 +127,14 @@ locales. **No all-caps eyebrows.**
 ## 6. Navigation shell (ADR 0005 kept; TidyLine material applied)
 
 The signed-in layout stays mounted across routes. It keeps the sidebar's scroll position and search
-text while the screen content changes. Splash, onboarding, sign-in and the design-system gallery
+text across signed-in routes. Entering a public screen resets the search text. Splash, onboarding, sign-in and the design-system gallery
 have separate layouts. The signed-in keyboard order is skip link, header search field and its
 buttons, screen content, then navigation. The skip link focuses main below the sticky header.
 
 - **Phone: four-item bottom bar** (Home, Search, Alerts, Profile) on `--surface-dark`. The travelling
   3 px `--accent-on-dark` rail sits on the selected item's top edge. Each item is ≥ 48 px tall,
   with an icon and a label.
-- **Desktop: dark left sidebar**, 264 px, full viewport height (`position: sticky; top: 0; height:
+- **Desktop: dark sidebar at inline start**, 264 px, full viewport height (`position: sticky; top: 0; height:
   100dvh`) as a flex column with a **fixed brand row** and a **scrollable nav list** using a blue-on-dark
   scrollbar. The list holds the four destinations plus the five sections (My Progress, Registration,
   Fees, Requests & Alerts, Settings & Help). The rail sits on the selected row's inline-start edge,
@@ -164,7 +164,7 @@ buttons, screen content, then navigation. The skip link focuses main below the s
 | **Input** | Label above (Body strong), 1 px `--control-line` border, 10 px radius, 48 px. Focus: 2 px `--accent`. Error: 2 px `--error` border plus icon and message below. **Underline field** for the single most important input on a form (roll number on Login): no box, 1 px rule thickening to 2 px `--accent` on focus |
 | **Search field** | The one exception to "label above": a boxed 52 px field (surface fill, 1 px `--control-line`, 10 px radius) with the **magnifier at inline start**, placeholder "Search courses, fees, terms" (S-12: "Search the course catalogue by name or code"), and a clear (×) button at inline end once text is typed. Focus: 2 px `--accent` on light and `--accent-on-dark` on the dark header. A visually hidden `<label>` gives the field its accessible name. The header field is the single global input, including on /search, and the Search tab opens /search and focuses it. The S-12 and S-21 filters are scoped to their own content |
 | **App header** | Keeps global search visible on every signed-in route. Search accepts a URL query on /search, keeps its typed text through other signed-in navigation, and can search saved data offline. Chrome remains static during screen changes. |
-| **Navigation item** | Inactive label: Rubik 500 and `--text-on-dark-2`; Urdu uses the locale font. Inactive hover or focus: white label and a faint fill. Selected: `--nav-active-fill` with square left corners and `--radius-btn` right corners, white 700 label, 2.5 px icon stroke, 3 px cyan rail. Focus adds a 2 px cyan outline inside the target. |
+| **Navigation item** | Inactive label: Rubik 500 and `--text-on-dark-2`; Urdu uses the locale font. Inactive hover or focus: white label and a faint fill. Selected: rectangular `--nav-active-fill` with square corners, white 700 label, 2.5 px icon stroke, 3 px cyan rail. Focus adds a 2 px cyan outline inside the target. |
 | **Status mark** | Flat rectangle, 6 px radius, 1 px semantic border, tint fill, **line icon + word**: Safe (check), At risk (triangle), Below threshold (octagon-x), New (dot), Draft (pencil), Not published (clock). Never a pill |
 | **Segmented control** | One style everywhere (S-08 targets, S-20 language and text size, A/B tabs). Track: `--surface` with 1 px `--control-line` border, 10 px radius, 4 px inner padding. Segments ≥ 48 px tall, Rubik 500 `--ink`. **Active segment = filled `--accent` tile (8 px radius) with white Rubik 700 text** (5.29:1) and a check icon for selection that doesn't rely on colour; the fill slides between segments over `--dur-move`. Pressed inactive segment: `--mist-blue` fill. Not a pill |
 | **Milestone bar** | Attendance and credits: square-ended flat bar, `--ink` fill on a `--line` track, a **labelled tick at 80%**, 0–100 scale. Never a capsule |

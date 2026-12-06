@@ -12,13 +12,13 @@ by one member reads like a file written by any other, and so that nothing lands 
 | Framework | React with function components and hooks. No class components. |
 | Language | Modern JavaScript (ES2022). No TypeScript, to keep the whole group productive in one semester. |
 | Build | Vite |
-| Styling | CSS Modules with design tokens from `src/styles/tokens.css`. No inline style objects for anything reusable. |
+| Styling | Co-located component CSS and shared styles backed by `src/styles/tokens.css`. |
 | State | React context plus hooks. No external state library unless the group agrees it is needed. |
-| Charts | One charting library, chosen once and used everywhere. |
+| Charts | Shared components with CSS or SVG for milestones, sparklines and attendance visuals. |
 | Formatting | Prettier, 2-space indent, single quotes, 100-column print width |
-| Linting | ESLint with `eslint-plugin-jsx-a11y` enabled and treated as errors, not warnings |
+| Linting | ESLint and JSX accessibility lint are planned. This build has no lint script. |
 
-Run `npm run lint` before every push. A pull request that fails lint is not reviewed.
+Run `npm test` and `npm run build` before review. Run `npm run check:phase4` when a change affects the browser experience.
 
 ---
 
@@ -27,12 +27,11 @@ Run `npm run lint` before every push. A pull request that fails lint is not revi
 ```
 src/
   components/     Reusable presentational components, one folder per component
-  modules/        One folder per module: today, attendance, marks, progress,
-                  registration, finance, requests, notifications, settings
-  hooks/          Shared hooks (useAttendanceHeadroom, useOfflineData, useLocale)
+  modules/        Signed-in and public screens in shell/, with a separate design-system gallery
+  hooks/          Shared hooks for data, preferences, translation and screen states
   lib/            Pure functions: calculations, formatters, validators
   locales/        en.json, ur.json
-  styles/         tokens.css, global.css
+  styles/         Shared design tokens, base, shell, screens and motion CSS
   data/           Seeded JSON fixtures
 docs/             Project documentation
 ```
@@ -49,9 +48,9 @@ wrong, and they are the only part that is straightforward to test.
 | Thing | Convention | Example |
 | :--- | :--- | :--- |
 | Component files | PascalCase | `AttendanceCard.jsx` |
-| Hooks | camelCase, `use` prefix | `useAttendanceHeadroom.js` |
+| Hooks | camelCase, `use` prefix | `useAttendance.js` |
 | Pure functions | camelCase, verb first | `calculateHeadroom()` |
-| CSS Modules | kebab-case file, camelCase class | `attendance-card.module.css`, `.riskLabel` |
+| Component CSS | Component-named stylesheet and scoped classes | `NeedsAttentionCard.css`, `.attention-card` |
 | Constants | SCREAMING_SNAKE_CASE | `ATTENDANCE_THRESHOLD` |
 | Booleans | `is`, `has`, `can` prefix | `isBelowThreshold` |
 | Locale keys | dot path by module | `attendance.headroom.sentence` |
@@ -76,7 +75,7 @@ Name things after what the user sees, not after the data shape. `AttendanceHeadr
 
 ## Accessibility in code
 
-`eslint-plugin-jsx-a11y` catches the mechanical failures. The rest is on the author:
+Check the following in code review and in the browser:
 
 - Semantic elements first. A `div` with an `onClick` is a bug; use a `button`.
 - Every data table has a `caption` and real `th` elements with `scope`.
@@ -136,8 +135,8 @@ Formal test coverage is not a course requirement, but the calculations are not n
 - Every pure function in `src/lib/` has unit tests covering the normal case, the boundary and the
   degenerate case. For headroom that means: partway through the semester, exactly at the threshold,
   and zero lectures held.
-- Interface behaviour is verified by walking the screen with a keyboard and by the accessibility audit
-  in `npm run a11y`.
+- Verify the interface with a keyboard and run `npm run check:phase4` for the supported browser flows.
+  The manual accessibility checklist covers criteria beyond the smoke checks.
 - Before a phase deadline, every screen is checked at 320px, at 768px and at 1920px.
 
 ---

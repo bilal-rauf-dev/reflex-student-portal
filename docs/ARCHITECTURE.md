@@ -37,7 +37,7 @@ Three layers, one direction of dependency:
 
 1. **`src/data/`** holds seeded JSON shaped like the records the real portal displays.
 2. **`src/lib/`** holds pure functions. No React, no side effects, no I/O. Given the same input they
-   return the same output. Every number the user sees is produced here.
+   return the same output. Derived figures such as headroom and required marks are produced here.
 3. **`src/modules/` and `src/components/`** render. They call hooks, which call `lib`. They never
    calculate.
 
@@ -69,7 +69,7 @@ Two fields carry most of the product's value and both are derived, never stored:
 
 - **Attendance headroom** comes from the lecture list, the total scheduled lectures and
   `ATTENDANCE_THRESHOLD`.
-- **Required score for a target grade** comes from the assessment list, its weights and the target.
+- **Required score for a target total** comes from the assessment list, its weights and the target.
 
 Neither is written into the seed data. Seeding a derived value would hide a bug in the function that
 produces it.
@@ -82,7 +82,7 @@ produces it.
 - Time-sensitive records show their recorded dates or a message that the countdown is hidden.
 - The login form disables sign-in offline. Server recovery can open the loaded record in the offline state.
 - The registration planner queues a valid draft in local storage while offline.
-- Signing out clears local account activity and draft changes. Language, text size and onboarding choices stay available on the device.
+- Signing out clears local account activity and draft changes. Language, text size and onboarding choices stay available. The service worker cache holds the public demo build and remains available.
 - Each production build has its own precache. Activation removes older caches within the same app scope.
 
 ---
@@ -91,8 +91,9 @@ produces it.
 
 - **Server-ish state** (the seeded records) is loaded once and held in a context provider.
 - **View state** (selected semester, selected course, expanded rows) is local to the component.
-- **Persisted preferences** (locale, theme, text size, notification categories, attendance threshold)
-  live in `localStorage` behind a `usePreferences` hook, never read directly from components.
+- **Browser preferences and demo activity** live in `localStorage` behind `usePreferences`. This
+  includes locale, text size, onboarding state, alert settings, drafts, read state and simulated
+  request changes.
 
 No external state management library unless the group agrees the application has outgrown context.
 
@@ -100,13 +101,16 @@ No external state management library unless the group agrees the application has
 
 ## Routing
 
-The 21 screens use the stable Phase 2 identifiers in `src/modules/shell/screens.js`. The hash
-router keeps direct links working on static hosting. Two routing properties are deliberate:
+The 21 numbered screens use the stable Phase 2 identifiers in `src/modules/shell/screens.js`. The hash
+router keeps direct links working on static hosting. Launchpad Home links to each primary module.
+The signed-in layout keeps the header and navigation mounted while route content changes. Public
+splash, onboarding, and login use a separate layout, and the design-system gallery stands alone.
 
-- **The Today dashboard is the only hub.** Every module landing screen is one step from it, which is
-  what makes the two-tap target achievable.
-- **Notifications and search deep-link into detail screens.** A student who taps an attendance alert
-  lands on the attendance detail for that course, not on a list they must search again.
+Global search lives at `/#/search` and takes a query in the hash, for example
+`/#/search?q=CS3001`. Course results open Attendance Detail, request results open Request Detail,
+fee results open Finance, and glossary results open the matching Help entry. Alerts also deep-link
+to their relevant records. Demo sign-in controls the walkthrough. Direct hash links can open the
+bundled records.
 
 ---
 
