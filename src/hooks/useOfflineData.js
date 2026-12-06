@@ -1,17 +1,14 @@
 import { useMemo } from 'react';
 import { useData } from './DataProvider.js';
 import { useOnline } from './useOnline.js';
+import { useDemoControls } from './useScreenState.js';
 
-/**
- * What every screen needs to know about the freshness of what it is showing.
- *
- * `suppressCountdowns` is the important one. Offline, "due in 4 days" may have been
- * true yesterday and wrong today, and the student can act on it. The date is still
- * shown; the countdown is not.
- */
+/** Cached views carry their sync age and suppress time-sensitive countdowns. */
 export function useOfflineData() {
   const { syncLabel, lastSyncedAt, now } = useData();
-  const online = useOnline();
+  const browserOnline = useOnline();
+  const { offline } = useDemoControls();
+  const online = browserOnline && !offline;
 
   return useMemo(() => ({
     online,

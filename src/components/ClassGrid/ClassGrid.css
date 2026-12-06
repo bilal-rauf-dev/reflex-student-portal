@@ -1,0 +1,62 @@
+.classes {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.classes__grid, .classes__legend {
+  list-style: none;
+  padding: 0;
+}
+
+.classes__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--class-square), 100%), var(--class-square)));
+  gap: var(--space-8);
+}
+
+.class-square {
+  display: grid;
+  place-items: center;
+  inline-size: var(--class-square);
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-mark);
+}
+
+.class-square--present {
+  background: var(--ink);
+  color: var(--text-on-dark);
+}
+
+.class-square--absent {
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  background: repeating-linear-gradient(45deg, var(--ink) 0 2px, var(--surface) 2px 7px);
+}
+
+.class-square--absent svg {
+  background: var(--surface);
+  border-radius: var(--space-4);
+}
+
+.class-square--upcoming { border: 1.5px solid var(--text-2); }
+
+.classes__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  color: var(--text-2);
+}
+
+.classes__legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.classes__legend .class-square {
+  inline-size: var(--space-16);
+  border-radius: var(--space-4);
+}
+
+.classes__legend svg { inline-size: var(--space-12); }

@@ -11,7 +11,7 @@
     "courseId": "CS3001",
     "semesterId": "2026F",
     "status": "registered",
-    "totalScheduledLectures": 34
+    "totalScheduledLectures": 48
   },
   {
     "studentId": "stu-001",
@@ -37,6 +37,13 @@
   {
     "studentId": "stu-001",
     "courseId": "MT1004",
+    "semesterId": "2026F",
+    "status": "registered",
+    "totalScheduledLectures": 34
+  },
+  {
+    "studentId": "stu-001",
+    "courseId": "CS2006",
     "semesterId": "2026F",
     "status": "registered",
     "totalScheduledLectures": 34

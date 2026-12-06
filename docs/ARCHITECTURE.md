@@ -103,7 +103,8 @@ No external state management library unless the group agrees the application has
 
 ## Routing
 
-One route per screen in the 22-screen inventory. Two properties are deliberate and both are load-bearing:
+The 21 screens use the stable Phase 2 identifiers in `src/modules/shell/screens.js`. The hash
+router keeps direct links working on static hosting. Two routing properties are deliberate:
 
 - **The Today dashboard is the only hub.** Every module landing screen is one step from it, which is
   what makes the two-tap target achievable.

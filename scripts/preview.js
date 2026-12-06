@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import {
   summariseLectures, calculateHeadroom, classifyRisk, attendancePercentage,
-  weightedTotal, requiredScore, unpublishedAssessments,
+  weightedTotal, requiredScore, marksNeeded, unpublishedAssessments,
   calculateCGPA, creditsRemaining, daysUntil, formatDate,
   translate, pluralKey, ATTENDANCE_THRESHOLD, PROJECTION,
 } from '../src/lib/index.js';
@@ -57,7 +57,10 @@ for (const e of enrolments) {
 
   console.log(`\n[${t(`attendance.risk.${risk}`)}]  ${course.code} ${course.title}`);
   console.log(`  ${sentence}`);
-  console.log(`  ${t('attendance.percentage', { percent: round(attendancePercentage(attended, held) ?? 0), held })}`);
+  console.log(`  ${t('attendance.heldSummary', { attended, held, total: e.totalScheduledLectures })}`);
+  const percent = attendancePercentage(attended, held);
+  console.log(`  ${percent === null ? t('attendance.empty.course', { course: course.code })
+    : t('attendance.percentage', { percent: round(percent), held })}`);
   if (risk === 'below-threshold') console.log(`  ${t('attendance.belowThreshold.nextStep')}`);
 }
 
@@ -71,6 +74,7 @@ for (const e of enrolments) {
   if (totals.percentOfPublished === null) {
     console.log(`  ${t('marks.empty.course', { course: course.code })}`);
   } else {
+    console.log(`  ${t('marks.weightedPublished', { earned: round(totals.earnedWeight), weight: totals.publishedWeight })}`);
     console.log(`  ${t('marks.runningTotal', { score: round(totals.percentOfPublished), weight: totals.publishedWeight })}`);
     const pending = unpublishedAssessments(mine);
     if (pending.length) {
@@ -78,12 +82,16 @@ for (const e of enrolments) {
     }
   }
 
-  const target = 80;
+  const target = course.code === 'CS2006' ? 70 : 80;
   const p = requiredScore(mine, target);
   if (p.status === PROJECTION.OK) {
     console.log(`  ${p.requiredPercent === 0
       ? t('marks.projection.ok.secured', { target })
       : t('marks.projection.ok', { required: round(p.requiredPercent), target })}`);
+    if (p.requiredPercent > 0) {
+      const { needed, weight } = marksNeeded(p.requiredPercent, totals.totalWeight - totals.publishedWeight);
+      console.log(`  ${t('marks.projection.weighted', { needed: round(needed), weight, target })}`);
+    }
   } else {
     console.log(`  ${t(`marks.projection.${p.status}`, { target, course: course.code })}`);
     if (p.status === PROJECTION.UNREACHABLE) console.log(`  ${t('marks.projection.unreachable.nextStep')}`);

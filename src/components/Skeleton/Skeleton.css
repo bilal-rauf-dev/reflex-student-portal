@@ -1,0 +1,16 @@
+.skeleton {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.skeleton__block, .skeleton__line {
+  background: var(--line);
+  border-radius: var(--space-4);
+}
+
+.skeleton__block { block-size: var(--class-square); border-radius: var(--radius-btn); }
+.skeleton__line { block-size: var(--space-16); inline-size: 60%; }

@@ -1,0 +1,40 @@
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: var(--space-4);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+}
+
+.segmented button {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: var(--touch-min);
+  min-block-size: var(--touch-min);
+  padding: var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.segmented button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: var(--weight-bold);
+}
+
+.segmented button[aria-pressed="true"] .type-value { font-weight: inherit; }
+
+.segmented button[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--space-4) 0;
+  block-size: var(--rail-size);
+  background: currentColor;
+}
+
+.segmented button:disabled {
+  color: var(--disabled-fg);
+  background: var(--disabled-bg);
+}

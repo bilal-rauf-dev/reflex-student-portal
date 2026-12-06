@@ -1,0 +1,74 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-block-size: var(--touch-min);
+  min-inline-size: var(--touch-min);
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-button);
+  font-weight: var(--weight-medium);
+  line-height: calc(var(--leading-button) * var(--leading-locale));
+  text-align: center;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.button--primary {
+  background: var(--accent);
+  color: var(--text-on-dark);
+}
+
+.button--secondary {
+  background: var(--surface);
+  border-color: var(--control-line);
+  color: var(--ink);
+}
+
+.button--text {
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.button--danger {
+  background: transparent;
+  color: var(--error);
+  text-decoration: underline;
+}
+
+.button:active:not(:disabled, [aria-disabled]), .button[data-pressed-sample] {
+  filter: brightness(92%);
+}
+
+.button:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-fg);
+  border-color: transparent;
+  text-decoration: none;
+}
+
+.button--pinned {
+  inline-size: 100%;
+  min-block-size: var(--touch-pinned);
+}
+
+.button__spinner {
+  flex: none;
+  inline-size: var(--space-16);
+  block-size: var(--space-16);
+  border: 2px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-block-start-color: currentColor;
+  border-radius: 50%;
+  animation: button-spin calc(var(--dur-fast) * 5) linear infinite;
+}
+
+@keyframes button-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button__spinner { animation: none; }
+}

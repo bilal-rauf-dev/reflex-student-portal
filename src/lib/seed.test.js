@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { calculateHeadroom, classifyRisk, summariseLectures } from './attendance.js';
-import { weightedTotal, requiredScore, unpublishedAssessments } from './marks.js';
+import { weightedTotal, requiredScore, marksNeeded, unpublishedAssessments } from './marks.js';
 import { calculateCGPA, creditsRemaining } from './progress.js';
 import { daysUntil } from './dates.js';
 import { detectClashes } from './registration.js';
@@ -36,6 +36,14 @@ describe('seeded attendance', () => {
     }
   });
 
+  test('CS3001 has two classes of headroom and is at risk', () => {
+    const records = lectures.filter((lecture) => lecture.courseId === 'CS3001');
+    assert.deepEqual(summariseLectures(records), { attended: 29, held: 36 });
+    assert.equal(enrolments.find((item) => item.courseId === 'CS3001').totalScheduledLectures, 48);
+    assert.equal(forCourse('CS3001'), 2);
+    assert.equal(classifyRisk(forCourse('CS3001')), RISK.AT_RISK);
+  });
+
   test('CS2009 has a perfect record and plenty of headroom', () => {
     assert.equal(classifyRisk(forCourse('CS2009')), RISK.SAFE);
   });
@@ -48,6 +56,19 @@ describe('seeded attendance', () => {
 });
 
 describe('seeded marks', () => {
+  test('CS2006 needs 33 of 50 in the Final for a target total of 70', () => {
+    const os = assessments.filter((assessment) => assessment.courseId === 'CS2006');
+    const { earnedWeight, publishedWeight, totalWeight } = weightedTotal(os);
+    assert.equal(earnedWeight, 37);
+    assert.equal(publishedWeight, 50);
+    assert.deepEqual(unpublishedAssessments(os).map(({ name, weight }) => ({ name, weight })),
+      [{ name: 'Final', weight: 50 }]);
+    const projection = requiredScore(os, 70);
+    assert.deepEqual(projection, { status: PROJECTION.OK, requiredPercent: 66 });
+    assert.deepEqual(marksNeeded(projection.requiredPercent, totalWeight - publishedWeight),
+      { needed: 33, weight: 50 });
+  });
+
   test('MT1004 is the seeded nothing-published case', () => {
     const mt = assessments.filter((a) => a.courseId === 'MT1004');
     assert.equal(weightedTotal(mt).percentOfPublished, null);

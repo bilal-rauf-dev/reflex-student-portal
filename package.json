@@ -8,9 +8,21 @@
   "scripts": {
     "test": "node --test --test-reporter=spec src/lib/*.test.js",
     "test:watch": "node --test --watch src/lib/*.test.js",
-    "preview": "node scripts/preview.js"
+    "preview": "node scripts/preview.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview:app": "vite preview"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "lucide-react": "1.88.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6"
+  },
+  "devDependencies": {
+    "vite": "5.4.21"
   }
 }

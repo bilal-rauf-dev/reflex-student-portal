@@ -149,9 +149,15 @@ describe('buildDashboard', () => {
   test('surfaces at-risk courses, the next fee and the registration state', () => {
     const d = buildDashboard(data, NOW);
     assert.ok(d.atRisk.length >= 1);
-    assert.ok(d.nextDue !== null);
+    assert.equal(d.nextDue.id, 'ch-2026F');
     assert.ok(d.registration.key.startsWith('registration.window.'));
     assert.equal(d.nothingNeedsAttention, false);
+  });
+
+  test('an overdue bill stays visible when no future bill is outstanding', () => {
+    const d = buildDashboard(data, '2026-11-05');
+    assert.equal(d.nextDue.id, 'ch-2026F-hostel');
+    assert.equal(d.nextDue.isOverdue, true);
   });
 
   test('a quiet day gets a positive empty state', () => {

@@ -1,0 +1,21 @@
+.status-mark {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-4);
+  max-inline-size: 100%;
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-mark);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--size-caption);
+  font-weight: var(--weight-semibold);
+  line-height: calc(var(--leading-caption) * var(--leading-locale));
+}
+
+.status-mark svg { flex: none; }
+.status-mark--safe { color: var(--safe); background: var(--safe-tint); }
+.status-mark--risk { color: var(--risk); background: var(--risk-tint); }
+.status-mark--error { color: var(--error); background: var(--error-tint); }
+.status-mark--new { color: var(--accent); }

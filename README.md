@@ -171,13 +171,18 @@ cd reflex-student-portal
 npm install
 npm run dev        # start the dev server
 npm run build      # production build
-npm run lint       # lint and format check
-npm run a11y       # automated accessibility audit
+npm run preview:app # serve the production build locally
+npm test            # run the pure calculation and seed tests
+npm run preview     # print the seeded storylines in the terminal
 ```
 
-> Phase 3 is design-only. `src/lib/` (with its tests), the seeded data and the locales exist; the
-> interface itself is built in Phase 4. Until then the living artefacts are the Figma file and the
-> documents under `docs/`.
+The Phase 4 scaffold includes the responsive shell, bilingual navigation and a component gallery
+at `/#/design-system`. The core task screens are filled in during the next implementation steps.
+
+Append `?state=loading` inside the hash (for example, `/#/attendance?state=loading`) to hold a
+screen state for review. The supported states are `default`, `loading`, `empty`, `error`, `offline`,
+`success` and `disabled`. Under **Demo controls** on Profile, simulate a lost connection or server
+error while navigating between screens. Both switches reset when the app reloads.
 
 ---
 

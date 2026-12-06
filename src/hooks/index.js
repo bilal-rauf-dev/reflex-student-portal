@@ -1,6 +1,7 @@
 export { DataProvider, useData, useNow } from './DataProvider.js';
 export { usePreferences, DEFAULT_PREFERENCES } from './usePreferences.js';
 export { useTranslation } from './useTranslation.js';
+export { useScreenState, DemoProvider, useDemoControls } from './useScreenState.js';
 export { useOnline } from './useOnline.js';
 export { useOfflineData } from './useOfflineData.js';
 export { useAttendanceList, useAttendanceHeadroom } from './useAttendance.js';
