@@ -4,8 +4,9 @@ import { DemoProvider } from './hooks/useScreenState.js';
 import { usePreferences } from './hooks/usePreferences.js';
 import { useTranslation } from './hooks/useTranslation.js';
 import { DesignSystem } from './modules/design-system/DesignSystem.jsx';
+import { critiqueRoutes } from './modules/shell/Alternatives.jsx';
 import { ShellScreen } from './modules/shell/ShellScreen.jsx';
-import { screens } from './modules/shell/screens.js';
+import { screenById, screens } from './modules/shell/screens.js';
 import './styles/shell.css';
 import './styles/screens.css';
 
@@ -40,6 +41,11 @@ export const router = createHashRouter([{
     { path: '/design-system', element: <DesignSystem /> },
     ...screens.map((screen) => ({
       path: screen.path, element: <ShellScreen key={screen.id} screen={screen} />,
+    })),
+    ...critiqueRoutes.map(({ id, href, title, demoCode, component }) => ({
+      path: href,
+      element: <ShellScreen key={href} screen={{ ...(screenById[id] ?? { id, parent: 'S-04' }), title, demoCode }}
+        content={component} alternate />,
     })),
     { path: '*', element: <Navigate to="/" replace /> },
   ],

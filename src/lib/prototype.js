@@ -31,7 +31,7 @@ export function registrationWindow(semesters, now) {
 export function attendancePresentation(course) {
   if (!course) return null;
   const records = course.lectures.map((lecture, index) => ({
-    id: `held-${index}`, number: index + 1, date: formatDate(lecture.date),
+    id: `held-${index}`, number: index + 1, date: formatDate(lecture.date), isoDate: lecture.date,
     month: lecture.date.slice(0, 7), topic: lecture.topic,
     status: lecture.present === true || lecture.present === 'P' ? 'present' : 'absent',
   }));

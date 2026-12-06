@@ -572,5 +572,22 @@
   "shell.state.serverError": "ری فلیکس سے رابطہ نہیں ہو سکا۔ محفوظ ڈیٹا برقرار ہے۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
   "shell.state.openSaved": "محفوظ نقل کھولیں",
   "shell.state.expiredTitle": "سیشن ختم ہو گیا",
-  "shell.state.expired": "آپ کی حفاظت کے لیے سیشن ختم ہو گیا۔ دوبارہ سائن ان کریں۔ مسودہ محفوظ ہے۔"
+  "shell.state.expired": "آپ کی حفاظت کے لیے سیشن ختم ہو گیا۔ دوبارہ سائن ان کریں۔ مسودہ محفوظ ہے۔",
+
+  "alt.title": "ڈیزائن کے متبادل",
+  "alt.home": "ہوم · ترجیحی فہرست",
+  "alt.attendance": "حاضری · کورس تبدیل کریں",
+  "alt.marks": "نمبر · سلائیڈر",
+  "alt.versionA": "ورژن A کھولیں",
+  "alt.versionB": "ورژن B کھولیں",
+  "alt.browse": "تمام حصے دیکھیں",
+  "alt.clear.attendance": "کسی کورس کی حاضری پر توجہ درکار نہیں۔",
+  "alt.clear.fees": "کوئی چالان باقی نہیں۔",
+  "alt.clear.registration": "رجسٹریشن کھلنے کی کوئی نئی تاریخ نہیں۔",
+  "alt.clear.marks": "نمبروں کی کوئی ان دیکھی اطلاع نہیں۔",
+  "alt.switchCourse": "حاضری کا کورس بدلیں",
+  "alt.calendarMonth": "کیلنڈر کا مہینہ",
+  "alt.breakdown": "امتحانات کی تفصیل",
+  "registration.day.Sat": "ہفتہ",
+  "registration.day.Sun": "اتوار"
 }

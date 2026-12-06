@@ -572,5 +572,22 @@
   "shell.state.serverError": "We couldn't reach ReFlex. Your saved data is safe. Try again in a moment.",
   "shell.state.openSaved": "Open saved copy",
   "shell.state.expiredTitle": "Session ended",
-  "shell.state.expired": "Your session ended for your security. Sign in again. Your draft is kept."
+  "shell.state.expired": "Your session ended for your security. Sign in again. Your draft is kept.",
+
+  "alt.title": "Design alternatives",
+  "alt.home": "Home · Priority feed",
+  "alt.attendance": "Attendance · Course switcher",
+  "alt.marks": "Marks · Slider",
+  "alt.versionA": "Open version A",
+  "alt.versionB": "Open version B",
+  "alt.browse": "Browse all sections",
+  "alt.clear.attendance": "No courses need attendance attention.",
+  "alt.clear.fees": "No outstanding challan.",
+  "alt.clear.registration": "No upcoming registration opening.",
+  "alt.clear.marks": "No unread marks updates.",
+  "alt.switchCourse": "Switch attendance course",
+  "alt.calendarMonth": "Calendar month",
+  "alt.breakdown": "Assessment breakdown",
+  "registration.day.Sat": "Sat",
+  "registration.day.Sun": "Sun"
 }

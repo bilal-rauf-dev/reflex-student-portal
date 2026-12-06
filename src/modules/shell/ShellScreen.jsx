@@ -42,14 +42,15 @@ export function ShellScreen({ screen, content, alternate }) {
   const { pathname, search, hash } = useLocation();
   const course = data.courses.find((item) => item.code === code);
   const parentScreen = screenById[screen.parent];
-  const parent = parentScreen && { to: parentScreen.path, label: t(parentScreen.title) };
+  const parent = alternate && screen.id !== 'ALT' ? { to: '/alt', label: t('alt.title') }
+    : parentScreen && { to: parentScreen.path, label: t(parentScreen.title) };
   const searchParams = new URLSearchParams(search);
   const [loadVersion, setLoadVersion] = useState(0);
   const [portalQuery, setPortalQuery] = useState(null);
   const hasRecords = hasScreenRecords(screen.id, data, { ...params, code });
   const state = useScreenState({ hasRecords, loadVersion });
   const Content = content ?? implemented[screen.id];
-  const title = course?.title ?? t(screen.title);
+  const title = alternate ? t(screen.title) : course?.title ?? t(screen.title);
   const showingHome = screen.id === 'S-04' && (state === 'default' || (state === 'offline' && hasRecords));
 
   function changeState(next) {

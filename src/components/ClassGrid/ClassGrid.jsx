@@ -18,7 +18,7 @@ function Square({ status }) {
 export function ClassGrid({ classes, onSelect, legend = true }) {
   const { t } = useTranslation();
   return <div className="classes">
-    <ul className={`classes__grid ${onSelect ? 'classes__grid--interactive' : ''}`} aria-label={t('component.class.history')}>
+    {classes.length > 0 && <ul className={`classes__grid ${onSelect ? 'classes__grid--interactive' : ''}`} aria-label={t('component.class.history')}>
       {classes.map((record) => {
         const { id, number, status } = record;
         const label = t('component.class.entry', { number, status: t(labels[status]) });
@@ -29,7 +29,7 @@ export function ClassGrid({ classes, onSelect, legend = true }) {
           : <><Square status={status} /><span className="sr-only">{label}</span></>}
         </li>;
       })}
-    </ul>
+    </ul>}
     {legend && <ul className="classes__legend type-caption" aria-label={t('component.class.legend')}>
       {Object.entries(labels).map(([status, label]) => (
         <li key={status}><Square status={status} />{t(label)}</li>
