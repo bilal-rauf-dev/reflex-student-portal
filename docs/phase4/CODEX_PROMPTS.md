@@ -506,14 +506,137 @@ commands all work from a clean clone.
 
 ---
 
-## Prompt 6: Critique-driven fixes (fill in after the critique)
+## Prompt 6: Critique and group-review fixes (persistent chrome, nav selection, header search, logo)
 
 ```
-Continue on feat/phase4-app. The design critique and user preference test produced these
-decisions. Apply them to version A of each screen (or merge B elements into A where it says
-"Mix"), keeping lib purity, both locales and all states working. Then re-run npm run shots.
+Create branch fix/phase4-critique from the tip of feat/phase4-app (whether or not that branch
+has been merged into main yet). The only uncommitted change is this prompt in
+docs/phase4/CODEX_PROMPTS.md: commit it first as docs(prompts): add Prompt 6.
+Do not push, merge or open a PR. All working-agreement rules
+still apply: lib stays pure, logic never returns a colour, en and ur change in the same commit,
+every state (?state=default|loading|empty|error|offline|success|disabled) keeps working,
+WCAG 2.2 AA, 48 px targets, prefers-reduced-motion respected. Update docs/DESIGN.md (§6 nav,
+§7 components, §8 motion) in the same commit as each change it describes. Commit after each
+numbered step with a conventional message. Run npm test after every step.
 
-<paste Saad's table here: Screen | Selected (A/B/Mix) | Exact change to make | Evidence>
+Context: an A/B preference test with 5 real users kept version A on all three screens
+(Home 4-1, Attendance 3-2, Marks 4-1). One tester said "The bottom navbar needs better
+selection design". The group review found the other issues below. Each issue's cause is
+already diagnosed; verify it, then fix it.
+
+1. Persistent app chrome (cause of the page-transition problem)
+   Cause: App.jsx creates one route per screen with element <ShellScreen key={screen.id}>,
+   and ShellScreen renders the whole shell: skip link, <main>, and <BottomNav>. Every
+   navigation therefore unmounts and remounts the sidebar/bottom bar, resets the sidebar's
+   scroll position and the search text, and the native view transition animates
+   ::view-transition-old(root)/new(root), so the whole page, sidebar and bottom bar included,
+   fades and slides.
+   Fix:
+   - Add a persistent signed-in layout route (e.g. src/modules/shell/AppShell.jsx) that renders
+     the skip link, the new AppHeader (step 3), BottomNav and <main id="screen-content"> with an
+     <Outlet/> inside. All non-public screens, /search and the /alt routes become its children.
+     Public screens (S-01 splash, S-02 onboarding, S-03 login) and /design-system keep their own
+     layout with no app chrome.
+   - ShellScreen keeps its per-screen logic (state, retry, TopBar, ScreenFeedback, content,
+     DemoControls) but renders only what goes inside <main>. Keep keying the content per screen so
+     screen state still resets; the chrome must not remount. The layout reads the active screen's
+     tab/section/public flags from the matched route (useMatches + route handle, or a lookup by
+     pathname in screens.js) so BottomNav gets active/section/currentPath without remounting.
+   - Motion: only the content that changes animates.
+       .shell__main (or an inner .screen-frame wrapper) gets view-transition-name: screen.
+       The header gets view-transition-name: app-header, the nav app-nav.
+       ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+       ::view-transition-group(app-header), ::view-transition-group(app-nav),
+       ::view-transition-old(app-header), ::view-transition-new(app-header),
+       ::view-transition-old(app-nav), ::view-transition-new(app-nav) { animation: none; }
+       Move the existing route-enter / motion-exit animations from (root) to (screen).
+       The CSS fallback engine already animates only .shell__main; keep it that way.
+       The headroom shared-element transition must still work (CS3001 Home card -> S-06).
+       The nav rail still slides between items (it now does so naturally because the nav
+       persists; remove the previousRails Map workaround if it becomes dead code).
+   - Acceptance: in Chromium at 1280 px and 375 px, navigate Home -> Marks -> Operating Systems
+     -> Back -> Registration. The sidebar/bottom bar/header never blink, fade or move; only the
+     content area animates; the sidebar list keeps its scroll position; text typed in the header
+     search survives a navigation. Under prefers-reduced-motion nothing animates.
+
+2. Clear navigation selection (user critique)
+   Cause: BottomNav.css styles .nav__link--active and .nav__link:hover identically (colour
+   only: --text-on-dark-2 -> --text-on-dark), and the only other cue is the thin --accent-on-dark
+   rail. Selected and hovered items look the same, and the selection is easy to miss.
+   Fix (both the phone bottom bar and the desktop sidebar):
+   - Active item: a filled tile behind the icon and label, square-ish corners using
+     --radius-btn (NOT a pill, pills are banned in DESIGN.md §10), fill = a token you add,
+     --nav-active-fill: #2A4A8A (pre-checked: white text on it 8.59:1, the --accent-on-dark rail
+     against it 3.03:1, the fill against --surface-dark only 1.92:1, so the fill is a supporting
+     cue and the rail + bold label carry the meaning); label Rubik 700 in --text-on-dark; icon
+     strokeWidth 2.5. Keep the cyan rail on top of the tile (phone: top edge; sidebar:
+     inline-start edge, mirrored in RTL).
+   - Inactive: label weight 500, --text-on-dark-2. Hover/focus-visible: colour change plus a
+     faint fill clearly weaker than the active fill. Hover must never look like selected.
+   - Child screens keep their parent tab selected (Marks under Home; Display settings under
+     Profile), as today, with aria-current="location" vs "page" unchanged.
+   - Re-measure those ratios after implementing and put them in DESIGN.md §2 (never colour alone).
+   - Acceptance: a screenshot at 375 px on /marks/CS2006 shows Home clearly selected, and at
+     1280 px the sidebar shows the section item clearly selected, with hover visibly different.
+
+3. Search always visible, top right (new AppHeader)
+   Today: on desktop the search field sits in the sidebar (nav__search, InlineSearch in
+   ShellScreen.jsx); on phones there is no field, only the Search tab.
+   Fix: a new AppHeader component rendered by the persistent layout on every signed-in screen.
+   - >= 1024 px: a sticky header row across the content column (to the right of the sidebar),
+     background --bg, the search field at the inline end (top right in LTR, top left in RTL),
+     width clamp(16rem, 30vw, 24rem). Remove the search from the sidebar; the sidebar keeps the
+     brand row fixed and only its nav list scrolls (keep that behaviour).
+   - < 1024 px: a sticky, full-bleed dark header strip (--surface-dark, edge to edge, flush with
+     the top of the viewport, padding-top env(safe-area-inset-top)) with the brand at the inline
+     start and the search field filling the rest at the inline end. Below 420 px show only the
+     logo mark (keep alt="ReFlex"), hiding the "ReFlex" word. The field stays >= 48 px tall.
+   - Reuse SearchField and the existing submit logic (navigate to /search?q=...). On /search the
+     header field is prefilled with q and the page body must not render a second general search
+     field. S-12 course search keeps its own catalogue-scoped field (its label says it searches
+     the course catalogue, so the two are not confused).
+   - The bottom-bar Search tab stays (the Figma flows use it); it opens /search and moves focus
+     into the header field.
+   - Offline: the field stays usable and the /search page shows its existing offline handling.
+   - Reserve the header's height so no content hides under it (scroll-padding-top too, so
+     focused elements and skip-link targets are not covered). TopBar (back link + title) stays
+     inside the content, below the header.
+
+4. White bar at the top on narrower widths
+   Cause: on Home below 1024 px, .shell__main has padding-top var(--space-16) (16 px) and
+   .home-brand (the dark brand strip in Home.jsx) sits inside it with negative inline margins but
+   no negative top margin, so a 16 px light strip shows above the dark bar. At 900 px the strip
+   also does not reach the viewport's inline edge.
+   Fix: delete .home-brand from Home.jsx and Brand.css; the new full-bleed AppHeader replaces
+   it on every screen. Then check the top edge at 360, 390, 768, 900 and 1023 px on Home, Marks,
+   S-06 and /alt: the dark header must touch the top and both sides with no light gap, including
+   on iOS-style safe areas.
+
+5. Transparent logo
+   Cause: public/logo-mark.png is already transparent (verified: RGBA, transparent background);
+   the white comes from .brand__tile { background: var(--surface) } in Brand.css.
+   Fix: remove the tile background (and the tile radius if it no longer means anything) so the
+   mark sits directly on --surface-dark in the header and sidebar. Keep width/height attributes
+   to avoid layout shift. The logo is exempt from WCAG contrast, but its darkest blue (about
+   #0040A0) is only about 1.8:1 on #0F1E3D, so check by eye that the lower strokes stay visible;
+   if they disappear, report it rather than recolouring the logo. The full logo (logo-full.png, dark wordmark) is used only on light
+   surfaces (login, onboarding), as today. Update DESIGN.md §6, which currently specifies the
+   white tile.
+
+6. Re-verify and recapture
+   - npm test, npm run build, then npm run preview and check at /reflex-student-portal/ that
+     offline reopening still works with the new layout (service worker precache list updated if
+     file names changed).
+   - Keyboard: skip link still lands in the content; focus order is header search -> content ->
+     nav on phones (logical for the layout you build; document it); overlays still restore focus.
+   - Urdu: header and nav mirror correctly (search at top left, rail on the right edge).
+   - Re-run npm run shots and update docs/assets/hifi/INDEX.md. Add before/after captures for
+     steps 2, 3 and 4 at 375 px and 1280 px to docs/assets/hifi/critique/ for the report.
+   - Append a "Critique-driven changes" section to the README: change | evidence (A/B test or
+     group review) | screens affected.
+
+Report back: commits, test count, the contrast ratios you measured, anything marked Partly,
+and the exact before/after screenshot paths.
 ```
 
 ---
