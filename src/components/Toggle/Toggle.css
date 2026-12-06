@@ -30,7 +30,6 @@
   border-radius: 999px;
   background: var(--control-line);
   color: var(--text-on-dark);
-  transition: background var(--dur-fast) var(--ease);
 }
 
 .toggle__track::after {
@@ -42,7 +41,7 @@
   block-size: var(--space-24);
   border-radius: 50%;
   background: currentColor;
-  transition: inset-inline-start var(--dur-move) var(--ease);
+  transition: transform var(--dur-move) var(--ease);
 }
 
 .toggle[aria-checked="true"] .toggle__track {
@@ -51,7 +50,11 @@
 }
 
 .toggle[aria-checked="true"] .toggle__track::after {
-  inset-inline-start: calc(100% - var(--space-24) - 3px);
+  transform: translateX(calc(var(--touch-pinned) - var(--space-24) - var(--space-8)));
+}
+
+.toggle:dir(rtl)[aria-checked="true"] .toggle__track::after {
+  transform: translateX(calc(var(--space-24) + var(--space-8) - var(--touch-pinned)));
 }
 
 .toggle:disabled .toggle__track { background: var(--disabled-bg); color: var(--disabled-fg); }

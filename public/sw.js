@@ -34,7 +34,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     const navigation = request.mode === 'navigate';
-    const cached = await cache.match(navigation ? index : request);
+    // The precache serves public static files by URL, even if a module request sends a different Origin header.
+    const cached = await cache.match(navigation ? index : request, { ignoreVary: true });
     if (cached) return cached;
     const response = await fetch(request);
     if (response.ok && !navigation) await cache.put(request, response.clone()).catch(() => {});
