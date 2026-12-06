@@ -1,0 +1,22 @@
+.tile {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-8);
+  min-block-size: var(--touch-min);
+  min-inline-size: 0;
+  padding: var(--space-16);
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.tile--wide { grid-column: span 2; }
+.tile--mist-blue { background: var(--mist-blue); }
+.tile--mist-cyan { background: var(--mist-cyan); }
+.tile__detail { color: var(--text-2); }
+.tile:is(:hover, :active) h2 { text-decoration: underline; }
+
+@media (min-width: 1024px) {
+  .tile { padding: var(--space-24); }
+}

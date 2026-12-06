@@ -1,0 +1,9 @@
+.fraction-stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8);
+  color: var(--text-2);
+}
+
+.fraction-stat strong { color: var(--ink); }

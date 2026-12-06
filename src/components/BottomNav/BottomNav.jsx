@@ -1,0 +1,81 @@
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import { Bell, CalendarDays, ChartNoAxesColumn, CircleHelp, House, Inbox, ReceiptText, Search, UserRound } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from '../../hooks/useTranslation.js';
+import './BottomNav.css';
+
+export const primaryNavigation = [
+  { id: 'home', to: '/', label: 'nav.home', icon: House },
+  { id: 'search', to: '/registration/search', label: 'search.title', icon: Search },
+  { id: 'alerts', to: '/alerts', label: 'component.nav.alerts', icon: Bell },
+  { id: 'profile', to: '/profile', label: 'component.nav.profile', icon: UserRound },
+];
+
+export const sectionNavigation = [
+  { id: 'progress', to: '/progress', label: 'nav.progress', icon: ChartNoAxesColumn },
+  { id: 'registration', to: '/registration', label: 'nav.registration', icon: CalendarDays },
+  { id: 'fees', to: '/fees', label: 'nav.fees', icon: ReceiptText },
+  { id: 'requests', to: '/requests', label: 'nav.requests', icon: Inbox },
+  { id: 'settings', to: '/settings/display', label: 'nav.settings', icon: CircleHelp },
+];
+
+const desktopQuery = '(min-width: 1024px)';
+function subscribeDesktop(listener) {
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener('change', listener);
+  return () => query.removeEventListener('change', listener);
+}
+const isDesktop = () => window.matchMedia(desktopQuery).matches;
+
+export function BottomNav({ active = 'home', section, currentPath, search, preview }) {
+  const { t, dir } = useTranslation();
+  const desktop = useSyncExternalStore(subscribeDesktop, isDesktop);
+  const sidebar = preview ? preview === 'sidebar' : desktop;
+  const list = useRef(null);
+  const rail = useRef(null);
+
+  useLayoutEffect(() => {
+    const items = list.current;
+    const marker = rail.current;
+    const links = [...items.querySelectorAll('[data-nav-id]')];
+    function placeRail() {
+      const activeId = sidebar ? section ?? active : active;
+      const selected = links.find((link) => link.dataset.navId === activeId);
+      if (!selected) return;
+      const inlineOffset = dir === 'rtl'
+        ? items.clientWidth - selected.offsetLeft - selected.offsetWidth : selected.offsetLeft;
+      Object.assign(marker.style, {
+        insetInlineStart: sidebar ? '0px' : `${inlineOffset}px`,
+        insetBlockStart: sidebar ? `${selected.offsetTop}px` : '0px',
+        inlineSize: sidebar ? 'var(--rail-size)' : `${selected.offsetWidth}px`,
+        blockSize: sidebar ? `${selected.offsetHeight}px` : 'var(--rail-size)',
+      });
+    }
+    placeRail();
+    const observer = new ResizeObserver(placeRail);
+    observer.observe(items);
+    links.forEach((link) => observer.observe(link));
+    return () => observer.disconnect();
+  }, [active, section, dir, sidebar]);
+
+  function renderLink({ id, to, label, icon: Icon }, isSection) {
+    const current = isSection ? sidebar && id === section : id === active && !(sidebar && section);
+    return <Link to={to} className={`nav__link ${current ? 'nav__link--active' : ''}`}
+      key={id} data-nav-id={id} aria-current={current ? (to === currentPath ? 'page' : 'location') : undefined}>
+      <Icon size={24} aria-hidden="true" /><span>{t(label)}</span>
+    </Link>;
+  }
+
+  return <nav className={`app-nav ${preview ? `app-nav--sample app-nav--${preview}` : ''}`}
+    aria-label={t('component.nav.label')}>
+    <div className="nav__brand">
+      <strong className="type-h1">{t('common.appName')}</strong>
+      {search}
+    </div>
+    <div className="nav__items" ref={list}>
+      <span className="nav__rail" ref={rail} aria-hidden="true" />
+      <div className="nav__primary">{primaryNavigation.map((item) => renderLink(item, false))}</div>
+      <div className="nav__sections">{sectionNavigation.map((item) => renderLink(item, true))}</div>
+    </div>
+  </nav>;
+}

@@ -1,0 +1,37 @@
+.toast {
+  position: fixed;
+  z-index: 2;
+  inset-inline-start: 50%;
+  inset-block-end: calc(var(--nav-height) + var(--space-16) + env(safe-area-inset-bottom));
+  translate: -50%;
+  inline-size: min(26rem, calc(100% - 2 * var(--space-16)));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-card);
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+}
+
+.toast:dir(rtl) { translate: 50%; }
+.toast--preview, .toast--preview:dir(rtl) { position: static; inline-size: 100%; translate: none; }
+.toast > svg { flex: none; }
+.toast p { flex: 1 1 7rem; }
+.toast button {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--touch-min);
+  min-inline-size: var(--touch-min);
+  padding: var(--space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.toast__action { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 1024px) {
+  .toast { inset-block-end: var(--space-24); }
+}

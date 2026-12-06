@@ -1,0 +1,15 @@
+.topbar { display: grid; gap: var(--space-8); justify-items: start; }
+
+.topbar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-block-size: var(--touch-min);
+  min-inline-size: var(--touch-min);
+  color: var(--text-2);
+  text-decoration: none;
+  font-weight: var(--weight-bold);
+}
+
+.topbar__back:hover { text-decoration: underline; }
+.topbar__back:dir(rtl) svg { transform: scaleX(-1); }
