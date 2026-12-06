@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EmptyState } from '../../components/EmptyState/EmptyState.jsx';
-import { Input } from '../../components/Input/Input.jsx';
+import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { SyncLabel } from '../../components/SyncLabel/SyncLabel.jsx';
 import { useData } from '../../hooks/DataProvider.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
@@ -33,7 +33,7 @@ export function GlobalSearch({ offline }) {
   ].map(([label, rows]) => [label, findMatches(rows, query)]);
 
   return <div className="screen-stack">
-      <Input underline type="search" label={t('search.placeholder')} value={query} onChange={(event) => setQuery(event.target.value)} />
+      <SearchField value={query} onChange={setQuery} />
       {offline && <><p>{t('search.offline')}</p><SyncLabel /></>}
       {query.trim() && !groups.some(([, rows]) => rows.length)
         ? <EmptyState title={t('search.empty')}>{t('search.noResultsAction')}</EmptyState>

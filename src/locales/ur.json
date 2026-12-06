@@ -589,5 +589,10 @@
   "alt.calendarMonth": "کیلنڈر کا مہینہ",
   "alt.breakdown": "امتحانات کی تفصیل",
   "registration.day.Sat": "ہفتہ",
-  "registration.day.Sun": "اتوار"
+  "registration.day.Sun": "اتوار",
+
+  "search.field.global": "کورسز، فیس اور اصطلاحات تلاش کریں",
+  "search.field.registration": "کورس کے نام یا کوڈ سے تلاش کریں",
+  "search.field.clear": "تلاش صاف کریں",
+  "design.heading.search": "تلاش کا خانہ"
 }

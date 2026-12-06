@@ -12,6 +12,7 @@ import { Input } from '../../components/Input/Input.jsx';
 import { MilestoneBar } from '../../components/MilestoneBar/MilestoneBar.jsx';
 import { NeedsAttentionCard } from '../../components/NeedsAttentionCard/NeedsAttentionCard.jsx';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner.jsx';
+import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl.jsx';
 import { Skeleton } from '../../components/Skeleton/Skeleton.jsx';
 import { Sparkline } from '../../components/Sparkline/Sparkline.jsx';
@@ -171,6 +172,7 @@ export function DesignSystem() {
       </Frame>
       <Frame name="button"><Buttons /></Frame>
       <Frame name="input"><Inputs /></Frame>
+      <Frame name="search"><SearchField /></Frame>
       <Frame name="status">{statuses.map((status) => <StatusMark key={status} status={status} />)}</Frame>
       <Frame name="segments">
         <SegmentedControl label={t('marks.target.label')} options={targets} value={target} onChange={setTarget} />
@@ -239,7 +241,7 @@ export function DesignSystem() {
         ))}
         <Sample label={t('design.variant.sidebar')}>
           <BottomNav preview="sidebar" active="home" section="registration" currentPath="/registration"
-            search={<Input label={t('search.title')} type="search" />} />
+            search={<SearchField />} />
         </Sample>
       </Frame>
     </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Input } from '../../components/Input/Input.jsx';
+import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { LanguageControl } from './LanguageControl.jsx';
 
@@ -28,7 +28,7 @@ export function Glossary() {
 
   return <>
     <p>{t('glossary.intro')}</p><LanguageControl />
-    <Input type="search" label={t('glossary.query')} value={query} onChange={(e) => setQuery(e.target.value)} />
+    <SearchField placeholder={t('glossary.query')} value={query} onChange={setQuery} />
     {rows.length ? <div className="screen-list">
       {rows.map(([id, key, to]) => <details className="screen-card glossary-item" id={id} key={id} open={opened === id}>
         <summary onClick={(event) => {

@@ -4,7 +4,7 @@ import { Link, useBlocker, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/Button/Button.jsx';
 import { Dialog } from '../../components/Dialog/Dialog.jsx';
 import { EmptyState } from '../../components/EmptyState/EmptyState.jsx';
-import { Input } from '../../components/Input/Input.jsx';
+import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl.jsx';
 import { StatusMark } from '../../components/StatusMark/StatusMark.jsx';
 import { Toast } from '../../components/Toast/Toast.jsx';
@@ -169,7 +169,7 @@ export function CourseSearch() {
 
   return <>
     <DraftLeave dirty={dirty} discard={discard} />
-    <Input underline type="search" label={t('registration.query')} value={query} onChange={(e) => setQuery(e.target.value)} />
+    <SearchField placeholder={t('search.field.registration')} value={query} onChange={setQuery} />
     <SegmentedControl label={t('registration.filter')} value={elective}
       options={[{ value: false, label: t('registration.all') }, { value: true, label: t('registration.electives') }]}
       onChange={setElective} />

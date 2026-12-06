@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BottomNav } from '../../components/BottomNav/BottomNav.jsx';
-import { Input } from '../../components/Input/Input.jsx';
+import { SearchField } from '../../components/SearchField/SearchField.jsx';
 import { TopBar } from '../../components/TopBar/TopBar.jsx';
 import { useData } from '../../hooks/DataProvider.js';
 import { usePreferences } from '../../hooks/usePreferences.js';
@@ -15,7 +14,6 @@ import { ScreenFeedback } from './ScreenFeedback.jsx';
 import { screenById } from './screens.js';
 
 function InlineSearch() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   function submit(event) {
     event.preventDefault();
@@ -24,10 +22,7 @@ function InlineSearch() {
   }
 
   return <form className="side-search" role="search" onSubmit={submit}>
-    <Input id="sidebar-search" label={t('search.title')} type="search" name="q" />
-    <button type="submit" aria-label={t('search.title')} className="side-search__submit">
-      <Search size={24} aria-hidden="true" />
-    </button>
+    <SearchField name="q" submit />
   </form>;
 }
 

@@ -589,5 +589,10 @@
   "alt.calendarMonth": "Calendar month",
   "alt.breakdown": "Assessment breakdown",
   "registration.day.Sat": "Sat",
-  "registration.day.Sun": "Sun"
+  "registration.day.Sun": "Sun",
+
+  "search.field.global": "Search courses, fees, terms",
+  "search.field.registration": "Search by course name or code",
+  "search.field.clear": "Clear search",
+  "design.heading.search": "Search field"
 }
