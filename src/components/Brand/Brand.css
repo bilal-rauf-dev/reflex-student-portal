@@ -6,16 +6,11 @@
   font: var(--weight-bold) var(--size-h2) / var(--leading-h2) var(--font-num);
 }
 
-.brand__tile {
-  display: grid;
-  place-items: center;
+.brand__mark {
+  display: block;
   flex: none;
-  inline-size: var(--brand-tile, 40px);
-  aspect-ratio: 1;
-  border-radius: var(--radius-btn);
-  background: var(--surface);
+  inline-size: var(--brand-mark, 40px);
+  block-size: auto;
 }
-
-.brand__tile img { display: block; inline-size: 100%; block-size: auto; }
 
 .brand-full { display: block; inline-size: min(100%, 18rem); block-size: auto; }

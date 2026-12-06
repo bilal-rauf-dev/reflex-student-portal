@@ -16,7 +16,7 @@
   padding-inline-end: max(var(--space-16), env(safe-area-inset-left));
 }
 
-.app-header__brand { --brand-tile: var(--space-32); }
+.app-header__brand { --brand-mark: var(--space-32); }
 .app-header__brand .brand__word { white-space: nowrap; }
 
 .app-header__search {

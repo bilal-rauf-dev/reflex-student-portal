@@ -148,9 +148,9 @@ buttons, screen content, then navigation. The skip link focuses main below the s
   layout, and the document reserves its measured height for focus and skip-link scrolling.
 - **Logo** (from `docs/assets/logo.png`, the group's brand artwork; its gradient is brand art, not UI
   colour): **full logo** (R mark + "ReFlex" + "Student Portal") on light surfaces: Splash, Onboarding
-  card 1, Login. **R mark** in a 40 px white tile (10 px radius) beside "ReFlex" in white Rubik 700
-  20 px on dark surfaces: the sidebar brand row and the header on screens below 1024 px
-  (32 px tile). The R mark is also the favicon and app icon. Every logo image has alt text "ReFlex".
+  card 1, Login. The transparent **R mark** sits directly on the dark surface, at 40 px in the
+  sidebar and 32 px in the header. The "ReFlex" word uses white Rubik 700 at 20 px by default.
+  The R mark is also the favicon and app icon. Every logo image has alt text "ReFlex".
 - **Top of every child screen:** a labelled back link "‹ Attendance" (48 px target), then an H1. No
   floating action buttons.
 
