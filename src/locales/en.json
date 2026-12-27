@@ -357,6 +357,8 @@
   "marks.weightedPublished": "{earned} of {weight} marks published so far.",
 
   "shell.home.headroom": "more classes you can miss before dropping below {threshold}%",
+  "shell.home.shortfall.one": "class short of {threshold}%; the remaining classes cannot make it up.",
+  "shell.home.shortfall.many": "classes short of {threshold}%; the remaining classes cannot make it up.",
 
   "common.save": "Save",
   "shell.goBack": "Go back",

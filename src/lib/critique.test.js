@@ -21,3 +21,11 @@ test('priority pushes actionable entries ahead of all-clear rows and respects op
   assert.equal(attendanceRing(0).stroke, '0 100');
   assert.equal(attendanceRing(null), null);
 });
+
+test('priority feed links to the most urgent attendance warning', () => {
+  const atRisk = [{ code: 'CS3001', headroom: 2, risk: 'at-risk' },
+    { code: 'EE3009', headroom: -3, risk: 'below-threshold' }];
+  const feed = priorityFeed({ atRisk, newMarks: [] });
+  assert.equal(feed[0].to, '/attendance/EE3009');
+  assert.equal(feed[0].value.headroom, -3);
+});

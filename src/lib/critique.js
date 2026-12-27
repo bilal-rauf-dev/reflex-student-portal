@@ -1,5 +1,6 @@
 import { formatDate } from './dates.js';
 import { ATTENDANCE_THRESHOLD } from './constants.js';
+import { mostUrgentAttendance } from './attendance.js';
 
 const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const iso = (value) => value.toISOString().slice(0, 10);
@@ -38,7 +39,7 @@ export function buildCalendar(records, slots, remaining, held, now, locale = 'en
 }
 
 export function priorityFeed(dashboard, marksSeen = []) {
-  const attendance = dashboard.atRisk.find(({ code }) => code === 'CS3001') ?? dashboard.atRisk[0];
+  const attendance = mostUrgentAttendance(dashboard.atRisk);
   const marks = dashboard.newMarks.find(({ payload }) => !marksSeen.includes(payload.courseCode));
   const items = [
     attendance ? { id: 'attendance', value: attendance, status: attendance.risk, to: `/attendance/${attendance.code}` } : null,

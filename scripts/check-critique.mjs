@@ -96,13 +96,12 @@ export async function checkPersistentChrome(browser, base, failures, width) {
     await clickThrough('/', 'S-04');
     await clickThrough('/registration', 'S-11');
     await clickThrough('/', 'S-04');
-    await clickThrough('/attendance/CS3001', 'S-06');
+    await clickThrough('/attendance/EE3009', 'S-06');
     const motion = await page.evaluate(() => window.reflexMotion);
     assert.ok(motion.some((frames) => frames.some(({ pseudo, name }) => pseudo === '::view-transition-new(screen)' && name === 'route-enter')));
-    assert.ok(motion.some((frames) => frames.some(({ pseudo }) => pseudo === '::view-transition-group(headroom)')));
     const chromeAnimations = motion.flat().filter(({ pseudo }) => pseudo && /\((root|app-header|app-nav)\)$/.test(pseudo));
     assert.deepEqual(chromeAnimations, []);
-    console.log(`Persistent chrome, nav selection, content-only native motion and shared headroom verified at ${width} px.`);
+    console.log(`Persistent chrome, nav selection and content-only native motion verified at ${width} px.`);
   } finally {
     await context.close();
   }

@@ -1,10 +1,44 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   calculateHeadroom, attendancePercentage, projectIfAllRemainingAttended,
-  projectAtCurrentRate, classifyRisk, summariseLectures,
+  projectAtCurrentRate, classifyRisk, summariseLectures, mostUrgentAttendance, homeAttendanceAnswer,
 } from './attendance.js';
 import { RISK } from './constants.js';
+import { translate } from './i18n.js';
+
+describe('mostUrgentAttendance', () => {
+  const row = (code, headroom) => ({ code, headroom, risk: classifyRisk(headroom) });
+  test('selects below threshold first and then the lowest headroom', () => {
+    const courses = [row('CS3001', 2), row('EE3009', -3), row('EE2000', -1)];
+    assert.equal(mostUrgentAttendance(courses).code, 'EE3009');
+    assert.deepEqual(courses.map(({ code }) => code), ['CS3001', 'EE3009', 'EE2000']);
+    assert.equal(mostUrgentAttendance([row('A', 2), row('B', 0)]).code, 'B');
+  });
+  test('breaks ties by course code regardless of input order', () => {
+    assert.equal(mostUrgentAttendance([row('Z', -3), row('A', -3)]).code, 'A');
+    assert.equal(mostUrgentAttendance([row('A', -3), row('Z', -3)]).code, 'A');
+  });
+  test('returns null when there are no warnings', () => {
+    assert.equal(mostUrgentAttendance([]), null);
+    assert.equal(mostUrgentAttendance([row('A', 5), row('B', null)]), null);
+  });
+});
+
+test('Home describes negative headroom as a shortfall in both languages', () => {
+  for (const [headroom, key] of [[-1, 'shell.home.shortfall.one'], [-3, 'shell.home.shortfall.many']]) {
+    const answer = homeAttendanceAnswer({ headroom, headline: { values: { threshold: 80 } } });
+    assert.equal(answer.value, -headroom);
+    assert.equal(answer.message.key, key);
+    for (const locale of ['en', 'ur']) {
+      const dictionary = JSON.parse(readFileSync(new URL(`../locales/${locale}.json`, import.meta.url), 'utf8'));
+      const text = translate(dictionary, answer.message.key, answer.message.values);
+      assert.match(text, locale === 'en' ? /short of 80%/ : /80% سے کم/);
+      assert.doesNotMatch(text, /\{.*\}/);
+    }
+  }
+});
 
 describe('calculateHeadroom', () => {
   test('normal: partway through the semester', () => {

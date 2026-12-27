@@ -68,6 +68,15 @@ html { scroll-padding-block-start: calc(var(--header-reserve, 0px) + var(--space
 .home-attention > p { color: var(--text-2); }
 .home-attention > p a { display: inline-flex; align-items: center; min-block-size: var(--touch-min); }
 
+.home-layout {
+  display: grid;
+  gap: var(--space-16);
+  min-inline-size: 0;
+}
+
+.home-layout__attention,
+.home-tiles { min-inline-size: 0; }
+
 .home-tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -87,7 +96,16 @@ html { scroll-padding-block-start: calc(var(--header-reserve, 0px) + var(--space
   .shell__main { padding: var(--space-24); padding-block-end: calc(var(--space-24) + var(--action-reserve, 0px)); }
   .shell--signed-in > .shell__column { grid-area: 1 / 2; min-inline-size: 0; }
   .shell--signed-in > .app-nav { grid-area: 1 / 1; }
-  .home-tiles { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-16); }
+  .home-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-16); }
   .home-tiles > .tile { grid-column: span 3; }
   .home-tiles > .tile--wide { grid-column: span 6; }
+}
+
+@media (min-width: 1200px) {
+  .home-layout {
+    grid-template-columns: minmax(0, 8fr) minmax(15rem, 4fr);
+    align-items: start;
+  }
+  .home-layout__attention { grid-column: 2; grid-row: 1; }
+  .home-tiles { grid-column: 1; grid-row: 1; }
 }
