@@ -52,22 +52,26 @@ export function Home({ offline = false }) {
       <h1>{tm(dashboard.greeting)}</h1>
       <SyncLabel />
     </header>
-    {atRisk && <div className="home-attention">
-      <NeedsAttentionCard title={atRisk.title} value={atRisk.headroom} status={atRisk.risk} shared={atRisk.code === 'CS3001'}
-        action={{ to: attendance, label: t('design.sample.checkAttendance') }}>
-        {atRisk.headroom > 1
-          ? t('shell.home.headroom', { threshold: atRisk.headline.values.threshold })
-          : tm(atRisk.headline)}
-      </NeedsAttentionCard>
-      <p className="type-caption">{t('common.estimate')} · <a href="https://flexstudent.nu.edu.pk/">{t('common.viewRecord')}</a></p>
-    </div>}
-    {!atRisk && <p>{t(dashboard.nothingNeedsAttention ? 'home.nothingNeedsAttention' : 'home.noAttendanceAttention')}</p>}
-    <div className="home-tiles">
-      {tiles.map(([id, icon, tone, wide]) => (
-        <Tile key={id} to={screenById[id].path} title={t(screenById[id].title)} icon={icon} tone={tone} wide={wide}>
-          {details[id]}
-        </Tile>
-      ))}
+    <div className="home-layout">
+      <div className="home-layout__attention">
+        {atRisk && <div className="home-attention">
+          <NeedsAttentionCard title={atRisk.title} value={atRisk.headroom} status={atRisk.risk} shared={atRisk.code === 'CS3001'}
+            action={{ to: attendance, label: t('design.sample.checkAttendance') }}>
+            {atRisk.headroom > 1
+              ? t('shell.home.headroom', { threshold: atRisk.headline.values.threshold })
+              : tm(atRisk.headline)}
+          </NeedsAttentionCard>
+          <p className="type-caption">{t('common.estimate')} · <a href="https://flexstudent.nu.edu.pk/">{t('common.viewRecord')}</a></p>
+        </div>}
+        {!atRisk && <p>{t(dashboard.nothingNeedsAttention ? 'home.nothingNeedsAttention' : 'home.noAttendanceAttention')}</p>}
+      </div>
+      <div className="home-tiles">
+        {tiles.map(([id, icon, tone, wide]) => (
+          <Tile key={id} to={screenById[id].path} title={t(screenById[id].title)} icon={icon} tone={tone} wide={wide}>
+            {details[id]}
+          </Tile>
+        ))}
+      </div>
     </div>
   </>;
 }

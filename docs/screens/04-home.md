@@ -31,7 +31,8 @@ The unframed greeting and sync label lead into one dark attendance card and eigh
 | --- | --- |
 | 320 px | Single content column or wrapped cards. Mobile bottom navigation plus labelled parent link on child screens. |
 | 768 px | Mobile navigation remains in use on signed-in routes. Rows and forms reflow. |
-| 1280 px+ | Tiles span the 12-column grid next to the 264 px sidebar. |
+| 1024–1199 px | The attention card stacks above the two-column tile grid beside the desktop sidebar. |
+| 1200 px+ | The attention card and two-column tile grid sit side by side beside the desktop sidebar. |
 
 ## States
 
