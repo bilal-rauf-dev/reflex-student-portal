@@ -357,6 +357,8 @@
   "marks.weightedPublished": "اب تک شائع شدہ {weight} نمبروں میں سے {earned} حاصل کیے۔",
 
   "shell.home.headroom": "مزید کلاسیں آپ {threshold}% سے نیچے جانے سے پہلے چھوڑ سکتے ہیں",
+  "shell.home.shortfall.one": "کلاس {threshold}% سے کم ہے؛ باقی کلاسیں اس کمی کو پورا نہیں کر سکتیں۔",
+  "shell.home.shortfall.many": "کلاسیں {threshold}% سے کم ہیں؛ باقی کلاسیں اس کمی کو پورا نہیں کر سکتیں۔",
 
   "common.save": "محفوظ کریں",
   "shell.goBack": "واپس جائیں",

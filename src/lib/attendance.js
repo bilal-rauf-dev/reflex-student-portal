@@ -53,6 +53,26 @@ export function classifyRisk(headroom) {
   return RISK.SAFE;
 }
 
+/** Select the most urgent warning; ties use the course code for a stable result. */
+export function mostUrgentAttendance(courses = []) {
+  return courses.filter(({ risk, headroom }) =>
+    (risk === RISK.BELOW || risk === RISK.AT_RISK) && Number.isFinite(headroom))
+    .sort((a, b) => (a.risk === RISK.BELOW ? 0 : 1) - (b.risk === RISK.BELOW ? 0 : 1)
+      || a.headroom - b.headroom || a.code.localeCompare(b.code))[0] ?? null;
+}
+
+/** Card number and message descriptor, keeping shortfalls distinct from absences allowed. */
+export function homeAttendanceAnswer(course) {
+  const { headroom, headline } = course;
+  if (headroom < 0) return { value: -headroom, message: {
+    key: headroom === -1 ? 'shell.home.shortfall.one' : 'shell.home.shortfall.many',
+    values: { threshold: headline.values.threshold },
+  } };
+  return { value: headroom, message: headroom > 1
+    ? { key: 'shell.home.headroom', values: { threshold: headline.values.threshold } }
+    : headline };
+}
+
 /** Attended and held counts from a lecture list. Present is recorded as 'P'. */
 export function summariseLectures(lectures) {
   if (!Array.isArray(lectures)) return null;

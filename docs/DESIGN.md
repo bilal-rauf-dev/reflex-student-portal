@@ -216,8 +216,8 @@ Animate only `opacity` and `transform` (plus `filter` on route change) so phones
 ## 9. Screen compositions (core)
 
 - **S-04 Home:** unframed greeting (H1) and sync caption → one responsive dashboard row with the
-  **dark Needs-attention card** (course name, hero "2", "more classes you can miss in Computer
-  Networks", At-risk mark, primary "Check attendance") beside the bento tiles at desktop widths
+  **dark Needs-attention card** (most urgent attendance warning, shortfall or headroom, status,
+  primary "Check attendance") on the trailing side of the bento tiles at desktop widths
   (1200 px and up). Below 1200 px the card stacks above the tiles. The eight tiles keep their
   two-column arrangement, with Attendance (wide, `--mist-blue`), Marks and Registration (one column
   each; Registration on `--mist-cyan` with hero "6" days), Fees (wide, "Rs 194,500 due in 9 days"),

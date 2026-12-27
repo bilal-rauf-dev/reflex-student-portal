@@ -19,7 +19,21 @@ await withPreview(async (browser, base) => {
     const open = (path) => page.goto(base + '#' + path);
     await open('/');
     await screenReady(page, 'S-04');
+    assert.equal(await page.locator('.attention-card h2').innerText(), 'Computer Architecture');
+    assert.match(await page.locator('.attention-card').innerText(), /3\s+classes short of 80%/);
+    const layout = await page.evaluate(() => {
+      const attention = document.querySelector('.home-layout__attention').getBoundingClientRect();
+      const tiles = document.querySelector('.home-tiles').getBoundingClientRect();
+      return { attentionLeft: attention.left, attentionBottom: attention.bottom, tilesRight: tiles.right, tilesTop: tiles.top,
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+    });
+    assert.equal(layout.overflow, false);
+    if (width >= 1200) assert.ok(layout.tilesRight <= layout.attentionLeft);
+    else assert.ok(layout.attentionBottom <= layout.tilesTop);
     await named(page, 'link', 'Check attendance').click();
+    await screenReady(page, 'S-06');
+    assert.match(page.url(), /#\/attendance\/EE3009$/);
+    await open('/attendance/CS3001');
     await screenReady(page, 'S-06');
     assert.equal(await page.locator('.type-hero').innerText(), '2');
     assert.ok(await page.locator('.status-mark').first().evaluate((mark) => mark.offsetWidth < mark.parentElement.offsetWidth));
@@ -91,6 +105,15 @@ await withPreview(async (browser, base) => {
     await context.close();
     console.log(`T1–T3, keyboard, Search and reduced motion verified at ${width} px.`);
   }
+
+  const urdu = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  await urdu.addInitScript(() => localStorage.setItem('reflex.preferences', JSON.stringify({ locale: 'ur' })));
+  const urduPage = await urdu.newPage();
+  await urduPage.goto(base + '#/');
+  await screenReady(urduPage, 'S-04');
+  assert.match(await urduPage.locator('.attention-card').innerText(), /3[\s\S]*80% سے کم/);
+  assert.equal(await urduPage.locator('.attention-card a').getAttribute('href'), '#/attendance/EE3009');
+  await urdu.close();
 
   for (const width of [375, 1280]) await checkPersistentChrome(browser, base, failures, width);
   await checkFallbackMotion(browser, base, failures);

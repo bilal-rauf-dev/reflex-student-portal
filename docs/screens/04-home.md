@@ -13,7 +13,7 @@ What needs my attention today?
 
 ## The answer, first
 
-“Hello, Ayesha Kamran” followed by Computer Networks, “2 more classes you can miss before dropping below 80%”, and “At risk”.
+“Hello, Ayesha Kamran” followed by Computer Architecture, “3 classes short of 80%; the remaining classes cannot make it up.”, and “Below threshold”. The most urgent attendance warning is selected: below threshold first, then lowest headroom, with course code breaking ties.
 
 ## Below the answer
 
@@ -23,7 +23,7 @@ The unframed greeting and sync label lead into one dark attendance card and eigh
 
 | Arrives from | Primary action | Where it can go |
 | --- | --- | --- |
-| Demo sign-in, Home in the navigation, or a direct link. | Check attendance opens CS3001 directly. | Attendance detail, Attendance list, Marks, Registration, Fees, Transcript, Degree progress, Requests, Help, or the official portal. |
+| Demo sign-in, Home in the navigation, or a direct link. | Check attendance opens the selected course directly (EE3009 in the demo). | Attendance detail, Attendance list, Marks, Registration, Fees, Transcript, Degree progress, Requests, Help, or the official portal. |
 
 ## Layout
 
@@ -32,7 +32,7 @@ The unframed greeting and sync label lead into one dark attendance card and eigh
 | 320 px | Single content column or wrapped cards. Mobile bottom navigation plus labelled parent link on child screens. |
 | 768 px | Mobile navigation remains in use on signed-in routes. Rows and forms reflow. |
 | 1024–1199 px | The attention card stacks above the two-column tile grid beside the desktop sidebar. |
-| 1200 px+ | The attention card and two-column tile grid sit side by side beside the desktop sidebar. |
+| 1200 px+ | The tile grid sits beside the attention card, which occupies the trailing side of the layout. |
 
 ## States
 
@@ -40,7 +40,7 @@ Example screen `/#/`. Append `?state=` and the state name for the forced variant
 
 | State | What the user sees | Text shown |
 | --- | --- | --- |
-| Default | Screen content | “Hello, Ayesha Kamran” followed by Computer Networks, “2 more classes you can miss before dropping below 80%”, and “At risk”. |
+| Default | Screen content | “Hello, Ayesha Kamran” followed by Computer Architecture, “3 classes short of 80%; the remaining classes cannot make it up.”, and “Below threshold”. |
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Home. They come from ReFlex.” |
 | Loading | 600 ms first-load skeleton or forced loading | “Loading Home…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Home from ReFlex. Try loading it again.” |
@@ -91,6 +91,8 @@ This screen is read-only. Navigation does not alter a record.
 | --- | --- | --- |
 | `home.greeting` | Hello, {name} | السلام علیکم، {name} |
 | `shell.home.headroom` | more classes you can miss before dropping below {threshold}% | مزید کلاسیں آپ {threshold}% سے نیچے جانے سے پہلے چھوڑ سکتے ہیں |
+| `shell.home.shortfall.one` | class short of {threshold}%; the remaining classes cannot make it up. | کلاس {threshold}% سے کم ہے؛ باقی کلاسیں اس کمی کو پورا نہیں کر سکتیں۔ |
+| `shell.home.shortfall.many` | classes short of {threshold}%; the remaining classes cannot make it up. | کلاسیں {threshold}% سے کم ہیں؛ باقی کلاسیں اس کمی کو پورا نہیں کر سکتیں۔ |
 | `home.attendanceSummary` | {atRisk} at risk · {below} below threshold | {atRisk} خطرے میں · {below} مقررہ حد سے کم |
 | `home.marksSummary` | New marks in {course} | {course} میں نئے نمبر |
 | `home.marksQuiet` | View published marks | شائع شدہ نمبر دیکھیں |
