@@ -39,7 +39,3 @@ Closes #
 - [ ] No real personal data, no unredacted portal screenshot in the diff
 - [ ] `src/lib/` changes have tests for normal, boundary and degenerate cases
 - [ ] Documentation updated if behaviour or a decision changed
-
-## Reviewers
-
-<!-- 1 approval. 2 if this touches src/lib/. Accessibility owner if user-facing. -->

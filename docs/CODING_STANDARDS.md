@@ -120,10 +120,7 @@ Scope is the module or folder. Body explains **why**, not what; the diff already
 ### Pull requests
 
 - One pull request, one concern. A branch that changes three modules gets split.
-- At least **one approving review** from a member other than the author before merge.
-- Anything touching `src/lib/` needs **two** approvals, because that is where wrong numbers come from.
-- The author does not merge their own pull request.
-- Fill in the template. A pull request with an empty description is closed, not reviewed.
+- Fill in the template. A pull request with an empty description is closed.
 - Squash on merge. Keep `main` linear.
 
 ---

@@ -31,5 +31,5 @@ Every calculation lives in `lib/` as a pure function. Attendance headroom, requi
 credits remaining, days until due. No React, no side effects, no I/O.
 
 They are the part of this product that must be correct, they are the part most likely to be wrong, and
-a pure function is the only thing in this repository that is straightforward to test. That is also why
-changes to `lib/` need two approving reviews.
+a pure function is the only thing in this repository that is straightforward to test. Changes to
+`lib/` need tests for normal, boundary and degenerate cases.

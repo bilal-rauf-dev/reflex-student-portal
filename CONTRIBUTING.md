@@ -13,15 +13,14 @@ own work, we cannot merge external pull requests during the semester.
 
 ## The team
 
-| Roll | Member | Owns | Reviews |
+| Roll | Member | Owns | Area expertise |
 | :--- | :--- | :--- | :--- |
 | **24F-0508** | Bilal Rauf *(lead)* | Problem analysis, heuristic evaluation, `docs/DESIGN_PRINCIPLES.md` | Anything |
 | **24F-0736** | M. Hassaan | Requirements, use case modelling, `src/lib/` | `src/lib/`, `src/hooks/` |
 | **24F-0531** | M. Zain Tahir | Information architecture, screen inventory, routing, `src/modules/` | Navigation, screen structure |
 | **24F-0740** | M. Saad Ur Rehman | Comparative analysis, accessibility, `docs/ACCESSIBILITY.md`, locales | Anything touching a11y or `locales/` |
 
-Ownership means you are accountable for that area and are the default reviewer for it. It does not
-mean nobody else may touch it.
+Ownership means you are accountable for that area. It does not mean nobody else may touch it.
 
 **Every member must be able to defend the whole repository, not only their own area.** Individual viva
 marks may differ from the group mark, and "that was someone else's section" is not an answer.
@@ -60,23 +59,17 @@ The body explains **why**. The diff already shows what.
 
 ### 4. Open a pull request
 
-Fill in the template. A pull request with an empty description is closed, not reviewed.
+Fill in the template. A pull request with an empty description is closed.
 
 | Rule | Detail |
 | :--- | :--- |
-| Reviews needed | **1** approval, from someone other than the author |
-| Reviews needed for `src/lib/` | **2** approvals. That is where wrong numbers come from. |
-| Reviews needed for anything user-facing | Must include the accessibility owner |
-| Merging | The author does not merge their own pull request |
 | Strategy | Squash merge. Keep `main` linear. |
 | Scope | One pull request, one concern. A branch touching three modules gets split. |
 
-### 5. Review each other properly
+### 5. Check the change
 
-A review is not a rubber stamp. Pull the branch, run it, walk the screen with a keyboard, and check it
+Run the branch, walk the screen with a keyboard, and check it
 against the review checklist in [DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md).
-
-Approving something you did not run is how a broken screen reaches a demo.
 
 ---
 
