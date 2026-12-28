@@ -68,6 +68,27 @@ html { scroll-padding-block-start: calc(var(--header-reserve, 0px) + var(--space
 .home-attention > p { color: var(--text-2); }
 .home-attention > p a { display: inline-flex; align-items: center; min-block-size: var(--touch-min); }
 
+.home-attention__list { display: grid; gap: var(--space-8); list-style: none; margin: 0; padding: 0; }
+.home-attention__row {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--space-12);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.home-attention__row > span:not(.status-mark) { color: var(--text-2); }
+.home-attention__toggle {
+  inline-size: 100%;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+.home-attention__toggle:hover { background: var(--mist-blue); border-color: var(--accent); }
+.home-attention__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .home-layout {
   display: grid;
   gap: var(--space-16);

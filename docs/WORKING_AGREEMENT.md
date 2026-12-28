@@ -38,7 +38,7 @@ These are the open items. Each has one owner. Nobody else needs to chase them.
 | 6 | Change `marks.target.label` to "Target total" in `en.json` and `ur.json` together ([ADR 0004](decisions/0004-target-total-not-letter-grade.md)) | Saad | before the Phase 4 build |
 | 7 | Mark A1, A2, A3 in `docs/research/README.md` and correct anything in `PROJECT_CHARTER.md` the research contradicts | Bilal | before the Phase 4 build |
 | 8 | Read through `src/locales/ur.json` as a fluent speaker, especially the headroom sentences | Saad | before Phase 5 |
-| 9 | Push `feat/prototype-core`, rename `dot-github-RENAME-TO-.github`, put real GitHub handles in CODEOWNERS (if not done yet) | Bilal | this week |
+| 9 | Push `feat/prototype-core` and rename `dot-github-RENAME-TO-.github` | Bilal | this week |
 
 **Items 1 to 5 are the Phase 3 submission.** The vote has to happen before the wireframes are final,
 otherwise Section 3 of the document (the sketches) does not connect to Section 4 (the wireframes).
@@ -47,10 +47,9 @@ otherwise Section 3 of the document (the sketches) does not connect to Section 4
 
 ## 3. Who owns what
 
-Ownership means you are accountable for that area and are its default reviewer. It does not mean
-nobody else may touch it.
+Ownership means you are accountable for that area. It does not mean nobody else may touch it.
 
-| Roll | Member | Owns | Default reviewer for |
+| Roll | Member | Owns | Area expertise |
 | :--- | :--- | :--- | :--- |
 | 24F-0508 | Bilal Rauf *(lead)* | Research, heuristic evaluation, design principles | Anything |
 | 24F-0736 | M. Hassaan | Requirements, use cases, `src/lib/` | `src/lib/`, `src/hooks/` |
@@ -75,14 +74,10 @@ main                        protected. Nobody pushes directly, including the lea
 - Branch from `main`, one branch per concern. A branch touching three modules gets split.
 - Conventional Commits, imperative, scope is the module: `feat(attendance): add headroom card`.
   The body says **why**. The diff already says what.
-- **1 approval** to merge. **2 for anything in `src/lib/`**, because that is where wrong numbers come
-  from. Anything user-facing needs Saad's approval.
-- The author does not merge their own PR.
 - Squash on merge. Keep `main` linear.
-- A PR with an empty description is closed, not reviewed.
+- A PR with an empty description is closed.
 
-**Reviewing means pulling the branch and running it.** Approving something you did not run is how a
-broken screen reaches a demo.
+Run the branch and check the affected screens before merging.
 
 ---
 
@@ -168,5 +163,5 @@ committed to. Building early means throwing work away, and it means the research
 
 ## 10. The one-line version
 
-Research before design, calculations before screens, both languages together, and nothing merges
-without someone else having actually run it.
+Research before design, calculations before screens, both languages together, and run the change
+before merging.

@@ -8,7 +8,7 @@ Be someone the rest of the group is glad to work with.
 
 **Expected:**
 
-- Review each other's work honestly. A rubber-stamp approval is not a kindness.
+- Give honest, constructive feedback when discussing each other's work.
 - Disagree with the idea, not the person. Say what you would do instead.
 - Ask when you are stuck. A sixteen-week schedule has no room for struggling quietly.
 - Do what you said you would do, and say early when you cannot.

@@ -21,6 +21,16 @@ await withPreview(async (browser, base) => {
     await screenReady(page, 'S-04');
     assert.equal(await page.locator('.attention-card h2').innerText(), 'Computer Architecture');
     assert.match(await page.locator('.attention-card').innerText(), /3\s+classes short of 80%/);
+    assert.equal(await page.locator('.home-attention__row').count(), 3);
+    assert.match(await page.locator('.home-attention__row').first().innerText(), /42,000/);
+    const expand = named(page, 'button', 'Show more');
+    assert.equal(await expand.getAttribute('aria-expanded'), 'false');
+    assert.equal(await expand.evaluate((element) => Math.round(element.getBoundingClientRect().width)),
+      await page.locator('.home-attention__row').first().evaluate((element) => Math.round(element.getBoundingClientRect().width)));
+    await keyActivate(expand, 'Space');
+    assert.equal(await page.locator('.home-attention__row').count() > 3, true);
+    assert.equal(await named(page, 'button', 'Show less').getAttribute('aria-expanded'), 'true');
+    await keyActivate(named(page, 'button', 'Show less'));
     const layout = await page.evaluate(() => {
       const attention = document.querySelector('.home-layout__attention').getBoundingClientRect();
       const tiles = document.querySelector('.home-tiles').getBoundingClientRect();
@@ -106,6 +116,29 @@ await withPreview(async (browser, base) => {
     console.log(`T1–T3, keyboard, Search and reduced motion verified at ${width} px.`);
   }
 
+  for (const width of [320, 1023, 1024, 1199, 1200]) {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    collectBrowserErrors(page, failures);
+    await page.goto(base + '#/');
+    await screenReady(page, 'S-04');
+    const boxes = await page.evaluate(() => {
+      const attention = document.querySelector('.home-layout__attention').getBoundingClientRect();
+      const tiles = document.querySelector('.home-tiles').getBoundingClientRect();
+      return { attentionLeft: attention.left, attentionBottom: attention.bottom, tilesRight: tiles.right,
+        tilesTop: tiles.top, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+    });
+    assert.equal(boxes.overflow, false);
+    if (width >= 1200) assert.ok(boxes.tilesRight <= boxes.attentionLeft);
+    else assert.ok(boxes.attentionBottom <= boxes.tilesTop);
+    await page.goto(base + '#/?state=offline');
+    await screenReady(page, 'S-04', 'offline');
+    await keyActivate(named(page, 'button', 'Show more'));
+    assert.match(await page.locator('.home-attention__list').innerText(), /Recorded due date/);
+    assert.doesNotMatch(await page.locator('.home-attention__list').innerText(), /\b\d+ days? (ago|remaining|from now)\b/);
+    await context.close();
+  }
+
   const urdu = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   await urdu.addInitScript(() => localStorage.setItem('reflex.preferences', JSON.stringify({ locale: 'ur' })));
   const urduPage = await urdu.newPage();
@@ -113,6 +146,10 @@ await withPreview(async (browser, base) => {
   await screenReady(urduPage, 'S-04');
   assert.match(await urduPage.locator('.attention-card').innerText(), /3[\s\S]*80% سے کم/);
   assert.equal(await urduPage.locator('.attention-card a').getAttribute('href'), '#/attendance/EE3009');
+  const urduExpand = named(urduPage, 'button', 'مزید دکھائیں');
+  assert.equal(await urduExpand.getAttribute('aria-expanded'), 'false');
+  await keyActivate(urduExpand, 'Space');
+  assert.equal(await named(urduPage, 'button', 'کم دکھائیں').getAttribute('aria-expanded'), 'true');
   await urdu.close();
 
   for (const width of [375, 1280]) await checkPersistentChrome(browser, base, failures, width);
