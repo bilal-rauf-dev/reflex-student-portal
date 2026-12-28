@@ -1,5 +1,8 @@
 import { BookOpen, CalendarDays, CircleHelp, ClipboardList, FileText, GraduationCap, Inbox, ReceiptText } from 'lucide-react';
+import { useState } from 'react';
 import { NeedsAttentionCard } from '../../components/NeedsAttentionCard/NeedsAttentionCard.jsx';
+import { MotionLink } from '../../components/Motion/MotionLink.jsx';
+import { StatusMark } from '../../components/StatusMark/StatusMark.jsx';
 import { SyncLabel } from '../../components/SyncLabel/SyncLabel.jsx';
 import { Tile } from '../../components/Tile/Tile.jsx';
 import { useData } from '../../hooks/DataProvider.js';
@@ -7,7 +10,7 @@ import { useDashboard } from '../../hooks/useDashboard.js';
 import { usePreferences } from '../../hooks/usePreferences.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { formatDate } from '../../lib/dates.js';
-import { homeAttendanceAnswer, mostUrgentAttendance } from '../../lib/attendance.js';
+import { buildHomeAttention } from '../../lib/homeAttention.js';
 import { screenById } from './screens.js';
 
 const tiles = [
@@ -24,11 +27,16 @@ const tiles = [
 export function Home({ offline = false }) {
   const { t, tm } = useTranslation();
   const dashboard = useDashboard();
-  const { courses } = useData();
-  const atRisk = mostUrgentAttendance(dashboard.atRisk);
-  const answer = atRisk && homeAttendanceAnswer(atRisk);
-  const attendance = atRisk && `/attendance/${atRisk.code}`;
+  const { courses, challans, semesters, notifications, now } = useData();
   const { preferences } = usePreferences();
+  const [expanded, setExpanded] = useState(false);
+  const items = buildHomeAttention({ attendance: dashboard.atRisk, challans, semesters, notifications,
+    courses, seenMarks: preferences.seenMarks, now });
+  const [first, ...rest] = items;
+  const visibleRows = expanded ? rest : rest.slice(0, 3);
+  const title = (item) => item.title ?? tm(item.titleMessage);
+  const reason = (item) => tm(offline && item.offlineReason ? item.offlineReason : item.reason);
+  const status = (item) => item.tier === 'urgent' ? 'below' : item.tier === 'soon' ? 'at-risk' : 'new';
   const { attendanceCounts, progress, pendingRequests, window } = dashboard;
   const newMarks = dashboard.newMarks.find(({ payload }) => !preferences.seenMarks?.includes(payload.courseCode));
   const { nextDue } = dashboard;
@@ -56,14 +64,30 @@ export function Home({ offline = false }) {
     </header>
     <div className="home-layout">
       <div className="home-layout__attention">
-        {atRisk && <div className="home-attention">
-          <NeedsAttentionCard title={atRisk.title} value={answer.value} status={atRisk.risk} shared={atRisk.code === 'CS3001'}
-            action={{ to: attendance, label: t('design.sample.checkAttendance') }}>
-            {tm(answer.message)}
+        {first && <div className="home-attention">
+          <NeedsAttentionCard title={title(first)} value={first.answer?.value} status={status(first)}
+            statusLabel={t(`home.attention.tier.${first.tier}`)} shared={first.shared}
+            action={{ to: first.to, label: t(first.actionKey) }}>
+            {first.answer ? tm(first.answer.message) : reason(first)}
           </NeedsAttentionCard>
           <p className="type-caption">{t('common.estimate')} · <a href="https://flexstudent.nu.edu.pk/">{t('common.viewRecord')}</a></p>
+          {rest.length > 0 && <ul className="home-attention__list" id="home-attention-list">
+            {visibleRows.map((item) => <li key={item.id}>
+              <MotionLink className="home-attention__row" to={item.to}>
+                <strong>{title(item)}</strong>
+                <span>{reason(item)}</span>
+                <StatusMark status={status(item)} label={t(`home.attention.tier.${item.tier}`)} />
+              </MotionLink>
+            </li>)}
+          </ul>}
+          {rest.length > 3 && <button type="button" className="home-attention__toggle" aria-expanded={expanded}
+            aria-controls="home-attention-list" onClick={() => setExpanded(!expanded)}>
+            {t(expanded ? 'home.attention.showLess' : 'home.attention.showMore')}
+          </button>}
         </div>}
-        {!atRisk && <p>{t(dashboard.nothingNeedsAttention ? 'home.nothingNeedsAttention' : 'home.noAttendanceAttention')}</p>}
+        {!first && <div className="home-attention"><p>{t('home.nothingNeedsAttention')}</p>
+          <p className="type-caption">{t('common.estimate')} · <a href="https://flexstudent.nu.edu.pk/">{t('common.viewRecord')}</a></p>
+        </div>}
       </div>
       <div className="home-tiles">
         {tiles.map(([id, icon, tone, wide]) => (

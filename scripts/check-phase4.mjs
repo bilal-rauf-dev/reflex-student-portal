@@ -21,6 +21,14 @@ await withPreview(async (browser, base) => {
     await screenReady(page, 'S-04');
     assert.equal(await page.locator('.attention-card h2').innerText(), 'Computer Architecture');
     assert.match(await page.locator('.attention-card').innerText(), /3\s+classes short of 80%/);
+    assert.equal(await page.locator('.home-attention__row').count(), 3);
+    assert.match(await page.locator('.home-attention__row').first().innerText(), /42,000/);
+    const expand = named(page, 'button', 'Show more');
+    assert.equal(await expand.getAttribute('aria-expanded'), 'false');
+    await keyActivate(expand, 'Space');
+    assert.equal(await page.locator('.home-attention__row').count() > 3, true);
+    assert.equal(await named(page, 'button', 'Show less').getAttribute('aria-expanded'), 'true');
+    await keyActivate(named(page, 'button', 'Show less'));
     const layout = await page.evaluate(() => {
       const attention = document.querySelector('.home-layout__attention').getBoundingClientRect();
       const tiles = document.querySelector('.home-tiles').getBoundingClientRect();
@@ -104,6 +112,29 @@ await withPreview(async (browser, base) => {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth));
     await context.close();
     console.log(`T1–T3, keyboard, Search and reduced motion verified at ${width} px.`);
+  }
+
+  for (const width of [320, 1023, 1024, 1199, 1200]) {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    collectBrowserErrors(page, failures);
+    await page.goto(base + '#/');
+    await screenReady(page, 'S-04');
+    const boxes = await page.evaluate(() => {
+      const attention = document.querySelector('.home-layout__attention').getBoundingClientRect();
+      const tiles = document.querySelector('.home-tiles').getBoundingClientRect();
+      return { attentionLeft: attention.left, attentionBottom: attention.bottom, tilesRight: tiles.right,
+        tilesTop: tiles.top, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+    });
+    assert.equal(boxes.overflow, false);
+    if (width >= 1200) assert.ok(boxes.tilesRight <= boxes.attentionLeft);
+    else assert.ok(boxes.attentionBottom <= boxes.tilesTop);
+    await page.goto(base + '#/?state=offline');
+    await screenReady(page, 'S-04', 'offline');
+    await keyActivate(named(page, 'button', 'Show more'));
+    assert.match(await page.locator('.home-attention__list').innerText(), /Recorded due date/);
+    assert.doesNotMatch(await page.locator('.home-attention__list').innerText(), /\b\d+ days? (ago|remaining|from now)\b/);
+    await context.close();
   }
 
   const urdu = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });

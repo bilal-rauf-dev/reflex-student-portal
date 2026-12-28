@@ -13,17 +13,19 @@ What needs my attention today?
 
 ## The answer, first
 
-“Hello, Ayesha Kamran” followed by Computer Architecture, “3 classes short of 80%; the remaining classes cannot make it up.”, and “Below threshold”. The most urgent attendance warning is selected: below threshold first, then lowest headroom, with course code breaking ties.
+“Hello, Ayesha Kamran” followed by the highest-priority item. In the seeded demo this is Computer Architecture: “3 classes short of 80%; the remaining classes cannot make it up.” and “Urgent”.
 
 ## Below the answer
 
-The unframed greeting and sync label lead into one dark attendance card and eight unequal tiles. The tile statuses use the attendance, finance, registration, marks, academic, and request records.
+The card is followed by compact links for the other attention items and an estimate label with the official-record link. The first three additional items are shown; Show more reveals the rest and Show less collapses them. Eight unequal tiles provide access to the rest of the portal.
+
+`buildHomeAttention` selects every qualifying record. Urgent items are attendance below threshold, overdue unpaid challans, and registration closing within three days. Soon items are attendance near threshold, unpaid challans due within seven days, and registration opening or closing within seven days. Info items are unread published-marks notifications for courses whose marks have not been opened. Each tier is ordered by attendance, fees, registration, then marks; within a type, lower headroom or the deadline closest to the supplied date comes first, with the record ID breaking ties. Dates and thresholds come from the supplied clock and records. Missing dates do not create a deadline warning.
 
 ## Navigation
 
 | Arrives from | Primary action | Where it can go |
 | --- | --- | --- |
-| Demo sign-in, Home in the navigation, or a direct link. | Check attendance opens the selected course directly (EE3009 in the demo). | Attendance detail, Attendance list, Marks, Registration, Fees, Transcript, Degree progress, Requests, Help, or the official portal. |
+| Demo sign-in, Home in the navigation, or a direct link. | The main action opens the first item's destination (EE3009 in the demo). | Attendance detail, Attendance list, Marks, Registration, Fees, Transcript, Degree progress, Requests, Help, or the official portal. |
 
 ## Layout
 
@@ -40,11 +42,12 @@ Example screen `/#/`. Append `?state=` and the state name for the forced variant
 
 | State | What the user sees | Text shown |
 | --- | --- | --- |
-| Default | Screen content | “Hello, Ayesha Kamran” followed by Computer Architecture, “3 classes short of 80%; the remaining classes cannot make it up.”, and “Below threshold”. |
+| Default | Screen content | “Hello, Ayesha Kamran” followed by Computer Architecture, “3 classes short of 80%; the remaining classes cannot make it up.”, and “Urgent”. |
+| No attention items | Positive message and official-record link | “Nothing needs your attention today.” |
 | Empty | Named empty state and a way forward | “No records to show” · “No records are available for Home. They come from ReFlex.” |
 | Loading | 600 ms first-load skeleton or forced loading | “Loading Home…” |
 | Error | Try again | “Couldn’t reach ReFlex” · “We couldn’t load Home from ReFlex. Try loading it again.” |
-| Offline | Offline banner with loaded records still available | “You are offline. This is the record as it was yesterday.” |
+| Offline | Offline banner with loaded records still available; fee and registration items show recorded dates without day countdowns | “You are offline. This is the record as it was yesterday.” |
 | Success | Generic forced-state acknowledgement | “Home is ready.” |
 | Disabled | Unavailable control and next step | “The action for Home is unavailable. Wait for the record from ReFlex.” |
 
@@ -53,6 +56,7 @@ Example screen `/#/`. Append `?state=` and the state name for the forced variant
 | Field | Source | Derived? |
 | --- | --- | --- |
 | Greeting and latest statuses | student, enrolments, lectures, notifications, challans, semesters, gradeRecords, requests | src/lib/selectors.js: buildDashboard |
+| All attention items | dashboard attendance, challans, semesters, notifications, preferences and seededNow | src/lib/homeAttention.js: buildHomeAttention |
 | Registration window | semesters.json and seededNow | src/lib/prototype.js: registrationWindow |
 | Time since sync | meta.json | src/lib/selectors.js: buildSyncLabel |
 
@@ -65,6 +69,9 @@ This screen is read-only. Navigation does not alter a record.
 | Element | Type | What it does | Rules / validation | Feedback to user |
 | --- | --- | --- | --- | --- |
 | Check attendance | Primary link | Opens the highlighted attendance record | Shown when there is a highlighted course | Attendance detail opens |
+| View fees / View registration / View marks | Primary link | Opens the first item's destination | Shown when that type leads the list | Relevant screen opens |
+| Attention rows | Links | Open each additional item's destination | Each shows a title, reason and text status | Relevant screen opens |
+| Show more / Show less | Button | Expands or collapses additional rows | Shown when there are more than three rows; exposes expanded state to assistive technology | Remaining links appear or are hidden |
 | View the official record | Text link | Opens the official student portal | Located beside the Estimate label | Official portal opens |
 | Attendance | Wide tile link | Opens course attendance and shows risk counts | Status count comes from enrollment records | Attendance list opens |
 | Marks | Tile link | Opens course marks and surfaces an unread update | Opened marks suppress the update | Marks list opens |
