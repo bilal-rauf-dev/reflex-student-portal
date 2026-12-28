@@ -25,6 +25,8 @@ await withPreview(async (browser, base) => {
     assert.match(await page.locator('.home-attention__row').first().innerText(), /42,000/);
     const expand = named(page, 'button', 'Show more');
     assert.equal(await expand.getAttribute('aria-expanded'), 'false');
+    assert.equal(await expand.evaluate((element) => Math.round(element.getBoundingClientRect().width)),
+      await page.locator('.home-attention__row').first().evaluate((element) => Math.round(element.getBoundingClientRect().width)));
     await keyActivate(expand, 'Space');
     assert.equal(await page.locator('.home-attention__row').count() > 3, true);
     assert.equal(await named(page, 'button', 'Show less').getAttribute('aria-expanded'), 'true');
@@ -144,6 +146,10 @@ await withPreview(async (browser, base) => {
   await screenReady(urduPage, 'S-04');
   assert.match(await urduPage.locator('.attention-card').innerText(), /3[\s\S]*80% سے کم/);
   assert.equal(await urduPage.locator('.attention-card a').getAttribute('href'), '#/attendance/EE3009');
+  const urduExpand = named(urduPage, 'button', 'مزید دکھائیں');
+  assert.equal(await urduExpand.getAttribute('aria-expanded'), 'false');
+  await keyActivate(urduExpand, 'Space');
+  assert.equal(await named(urduPage, 'button', 'کم دکھائیں').getAttribute('aria-expanded'), 'true');
   await urdu.close();
 
   for (const width of [375, 1280]) await checkPersistentChrome(browser, base, failures, width);

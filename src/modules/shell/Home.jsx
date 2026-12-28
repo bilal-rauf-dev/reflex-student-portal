@@ -1,6 +1,7 @@
 import { BookOpen, CalendarDays, CircleHelp, ClipboardList, FileText, GraduationCap, Inbox, ReceiptText } from 'lucide-react';
 import { useState } from 'react';
 import { NeedsAttentionCard } from '../../components/NeedsAttentionCard/NeedsAttentionCard.jsx';
+import { Button } from '../../components/Button/Button.jsx';
 import { MotionLink } from '../../components/Motion/MotionLink.jsx';
 import { StatusMark } from '../../components/StatusMark/StatusMark.jsx';
 import { SyncLabel } from '../../components/SyncLabel/SyncLabel.jsx';
@@ -80,10 +81,10 @@ export function Home({ offline = false }) {
               </MotionLink>
             </li>)}
           </ul>}
-          {rest.length > 3 && <button type="button" className="home-attention__toggle" aria-expanded={expanded}
+          {rest.length > 3 && <Button variant="secondary" className="home-attention__toggle" aria-expanded={expanded}
             aria-controls="home-attention-list" onClick={() => setExpanded(!expanded)}>
             {t(expanded ? 'home.attention.showLess' : 'home.attention.showMore')}
-          </button>}
+          </Button>}
         </div>}
         {!first && <div className="home-attention"><p>{t('home.nothingNeedsAttention')}</p>
           <p className="type-caption">{t('common.estimate')} · <a href="https://flexstudent.nu.edu.pk/">{t('common.viewRecord')}</a></p>
